@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-BXGZWz2gakWFdIrHsF6b12nmGuEHbhm52iCoTKzj2Sg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-ERemfDVRx+0U4vH9ryD3BvSTcSmBRYIs4R1mU2F2b4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -872,7 +872,7 @@ function renderChrome(path) {
     ${curSelect('hide-m')}<a class="btn gold sm" href="#/book">Book now</a>
     <button class="icon-btn menu-btn" data-act="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">${icon('menu')}</button></nav>`);
   const socials = [['instagram_url', 'instagram', 'Instagram'], ['facebook_url', 'facebook', 'Facebook'], ['tiktok_url', 'tiktok', 'TikTok']].filter(s => safeUrl(set(s[0])));
-  const addr1 = String(set('address') || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean).join(', ');
+  const addr1 = addrLines().join(', ');
   $('#ftr').innerHTML = String(html`<div class="wrap"><div class="foot-top">
     <div class="foot-brand">${logoHtml()}<span class="small">${addr1}</span></div>
     <nav class="foot-links" aria-label="Footer"><a href="#/book">Make a booking</a><a href="#/packages">Packages &amp; pricing</a><a href="#/faq">FAQ</a><a href="https://www.google.com/maps/dir/?api=1&destination=${mapsQ()}" target="_blank" rel="noopener noreferrer">Get directions</a><a href="#/feedback">Share your feedback</a></nav>
@@ -1333,10 +1333,11 @@ const PUB_ACT = {
   'cookie-essential': () => { ls.set('gb_consent', 'essential:' + Date.now()); $('#cookie').hidden = true; toast('Only essential storage will be used.'); },
   'cookie-open': () => showCookie(true)
 };
+function addrLines() { const name = String(set('business_name') || '').trim().toLowerCase(); return String(set('address') || '').split(/\r?\n/).map(x => x.trim()).filter(x => x && x.toLowerCase() !== name); }
 function printDoc(body) {
   const logo = safeUrl(set('logo_url'));
   const p = $('#print-area');
-  p.innerHTML = String(html`<div class="doc"><header class="doc-head">${logo ? html`<img src="${logo}" alt="">` : logoSvg()}<div class="doc-biz"><b>${set('business_name')}</b>\n${set('address')}\n${phones().join(' | ')}${set('email') ? '\n' + set('email') : ''}</div></header>${body}<footer class="doc-foot"><span>${set('receipt_footer')}</span><span class="doc-qr" aria-hidden="true"></span></footer></div>`);
+  p.innerHTML = String(html`<div class="doc"><header class="doc-head">${logo ? html`<img src="${logo}" alt="">` : logoSvg()}<div class="doc-biz"><b>${set('business_name')}</b>\n${addrLines().join('\n')}\n${phones().join(' | ')}${set('email') ? '\n' + set('email') : ''}</div></header>${body}<footer class="doc-foot"><span>${set('receipt_footer')}</span><span class="doc-qr" aria-hidden="true"></span></footer></div>`);
   const doc = $('.doc', p), title = $('h1', doc)?.textContent.trim() || '', no = $('.doc-no', doc)?.textContent.trim() || '';
   const ref = (doc.textContent.match(/GB-[A-Z0-9]{8}/) || [])[0];
   const text = [set('business_name'), `${title}: ${no}`, ref && !no.includes(ref) ? `Booking ${ref}` : '', phones()[0] ? `Questions: ${phones()[0]}` : '', location.origin + location.pathname].filter(Boolean).join('\n');
