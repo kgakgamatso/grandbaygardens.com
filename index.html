@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js 'sha256-fa7zIkcWZP8HkeIkbo2YBOk8JfJDFzvTN3Eo34op9nU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js 'sha256-t3RuwA+tykUnNj1h0adTH4Zlk8390Kxc0sd2ZZS/OGY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -358,6 +358,47 @@ input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--fore
 .vm-k .oi,.values .oi{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line-2);color:var(--brass);flex:none}
 .vm-k .oi svg,.values .oi svg{width:22px;height:22px}
 .site-footer,.band,.side,.nav-links.open,.mo-tray,.lightbox,body.has-hero:not(.scrolled) .site-header{--ring:var(--accent)}
+/* Booking cart as an invoice */
+.cart-inv{margin-bottom:18px;padding:12px 14px;border:1px solid var(--line);background:var(--paper)}
+.ci-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:6px;border-bottom:2px solid var(--forest)}
+.tbl.ci{width:100%;margin:0}
+.tbl.ci td,.tbl.ci th{padding:9px 4px;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl.ci .num{white-space:nowrap;text-align:right}
+.tbl.ci .ci-x{width:1%;text-align:right;white-space:nowrap}
+.tbl.ci tr.now td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.tbl.ci tr.new td{animation:ciIn .7s ease-out}
+.tbl.ci tfoot th{border-top:2px solid var(--forest);border-bottom:0;text-align:left;font-size:1.02rem}
+.tbl.ci tfoot th.num{text-align:right}
+@keyframes ciIn{from{opacity:0;transform:translateY(-8px);background:color-mix(in srgb,var(--accent) 50%,transparent)}to{opacity:1;transform:none}}
+/* Specials pop now and then, one after another */
+@keyframes sPop{0%,84%,100%{transform:none}89%{transform:scale(1.035) rotate(-.4deg)}94%{transform:scale(.995)}}
+@keyframes bPop{0%,84%,100%{transform:none}89%{transform:scale(1.15)}}
+.rail .promo{animation:sPop 10s ease-in-out infinite}
+.rail .promo .badge{animation:bPop 10s ease-in-out infinite;transform-origin:left bottom}
+.rail .promo:nth-child(2),.rail .promo:nth-child(2) .badge{animation-delay:3.3s}
+.rail .promo:nth-child(3),.rail .promo:nth-child(3) .badge{animation-delay:6.6s}
+.specials .menu-item{animation:sPop 9s ease-in-out infinite;transform-origin:left center}
+.specials .menu-item:nth-of-type(2){animation-delay:3s}
+.specials .menu-item:nth-of-type(3){animation-delay:6s}
+.rail .promo:hover,.rail .promo:hover .badge,.specials .menu-item:hover{animation-play-state:paused}
+/* Menu book: cover, contents, page numbers, two-page spread */
+.mb-cover{display:none;place-items:center;text-align:center;gap:8px;min-height:340px;padding:40px 20px;background:var(--forest);color:#fff;box-shadow:inset 18px 0 24px -16px rgba(0,0,0,.5);border-left:10px solid color-mix(in srgb,var(--primary) 70%,#000)}
+.mb-cover h3{color:#fff;font-size:2.6rem;margin:0}
+.mb-cover .kicker{color:var(--accent)}
+.mb-cover p{color:color-mix(in srgb,var(--accent) 40%,#fff);margin:0 0 10px}
+.mbook.closed .mb-cover{display:grid}
+.mbook.closed .mb-page,.mbook.closed .mb-nav,.mbook.closed .mb-tabs,.mbook.closed .mo-tray{display:none}
+.mbook.opening .mb-page{animation:pageN .7s ease-out}
+.mb-toc ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px}
+.mb-toc button{display:flex;align-items:baseline;gap:8px;width:100%;padding:10px 0;background:none;border:0;font:500 1.05rem/1.3 var(--sans);color:var(--ink);cursor:pointer;text-align:left}
+.mb-toc button i{flex:1;border-bottom:2px dotted var(--line-2);transform:translateY(-4px)}
+.mb-toc button:hover span:first-child{color:var(--secondary);text-decoration:underline}
+.mb-page{position:relative;padding-bottom:34px}
+.mb-pno{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:.875rem;color:var(--faint)}
+@media (min-width:1100px){.mbook:not(.closed) .mb-pages-wrap{display:grid}.mbook .mb-page:not([hidden]) .mb-grid{grid-template-columns:1fr}
+  .mbook:not(.closed){display:grid;grid-template-columns:1fr 1fr;column-gap:0}
+  .mbook:not(.closed)>.mb-top,.mbook:not(.closed)>.mb-none,.mbook:not(.closed)>.mo-tray,.mbook:not(.closed)>.mb-nav,.mbook>.mb-cover{grid-column:1/-1}
+  .mbook .mb-page:not([hidden])+.mb-page:not([hidden]){box-shadow:inset 14px 0 20px -18px rgba(0,0,0,.35),inset 1px 0 0 var(--line)}}
 /* Menu book: paper pages that turn */
 .mbook{perspective:1600px}
 .mb-page{background:var(--paper);box-shadow:inset 14px 0 20px -18px rgba(0,0,0,.35);padding:4px 14px 10px;transform-origin:left center}
@@ -1191,14 +1232,16 @@ function pageRestaurant() {
       <div class="mi-act">${u ? html`<button type="button" class="linkbtn mi-photo" data-act="menu-photo" data-src="${u}" data-name="${m.name}">View photo</button>` : ''}${m.price != null && Number(m.price) > 0 ? html`<span class="mo-q" data-q="${m.id}">${moQtyCtl(m.id, q)}</span>` : ''}</div></div></div>`; };
   return html`${pageHead('Dining', 'The restaurant and bar', set('restaurant_intro'), [[0, 'Dining']])}
   <section style="padding-top:30px"><div class="wrap book-grid">
-    <div class="stack">${specials.length ? html`<div class="card pad" style="border-color:var(--brass)"><span class="kicker">This week</span><h2>Specials</h2>${specials.map(item)}</div>` : ''}
-      ${secs.length ? html`<div class="mbook card pad" data-page="0">
+    <div class="stack">${specials.length ? html`<div class="card pad specials" style="border-color:var(--brass)"><span class="kicker">This week</span><h2>Specials</h2>${specials.map(item)}</div>` : ''}
+      ${secs.length ? html`<div class="mbook card pad closed" data-page="0">
+        <div class="mb-cover"><span class="kicker">${set('short_name', 'Grand Bay Resort')}</span><h3>Our menu</h3><p class="muted">${secs.length} sections, ${S.menu.length} dishes</p><button type="button" class="btn gold" data-act="mb-open">Open the menu ${icon('arrow')}</button></div>
         <div class="mb-top"><input type="search" data-menu-q placeholder="Search the menu, for example ribs" aria-label="Search the menu" maxlength="60">
-          <div class="mb-tabs" role="group" aria-label="Menu sections">${secs.map((sec, i) => html`<button type="button" data-act="mb-go" data-p="${i}" aria-pressed="${tf(i === 0)}">${sec}</button>`)}</div></div>
-        ${secs.map((sec, i) => html`<section class="mb-page" data-p="${i}" ${i ? raw('hidden') : ''}><h3>${sec}</h3><div class="mb-grid">${S.menu.filter(m => m.section === sec).map(item)}</div></section>`)}
+          <div class="mb-tabs" role="group" aria-label="Menu sections"><button type="button" data-act="mb-go" data-p="0" aria-pressed="true">Contents</button>${secs.map((sec, i) => html`<button type="button" data-act="mb-go" data-p="${i + 1}" aria-pressed="false">${sec}</button>`)}</div></div>
+        <section class="mb-page mb-toc" data-p="0"><h3>Contents</h3><ol>${secs.map((sec, i) => html`<li><button type="button" data-act="mb-go" data-p="${i + 1}"><span>${sec}</span><i aria-hidden="true"></i><span>${i + 1}</span></button></li>`)}</ol></section>
+        ${secs.map((sec, i) => html`<section class="mb-page" data-p="${i + 1}" hidden><h3>${sec}</h3><div class="mb-grid">${S.menu.filter(m => m.section === sec).map(item)}</div><span class="mb-pno">${i + 1}</span></section>`)}
         <p class="mb-none muted" hidden>No dishes match your search.</p>
         <div class="mo-tray" ${moCount() ? '' : raw('hidden')}>${moTray()}</div>
-        <div class="mb-nav"><button type="button" class="btn sm ghost" data-act="mb-go" data-p="prev" aria-label="Previous page">${icon('back')}<span class="mb-t"> Previous</span></button><span class="mb-count">Page 1 of ${secs.length}</span><button type="button" class="btn sm ghost" data-act="mb-go" data-p="next" aria-label="Next page"><span class="mb-t">Next page </span>${icon('arrow')}</button></div></div>`
+        <div class="mb-nav"><button type="button" class="btn sm ghost" data-act="mb-go" data-p="prev" aria-label="Previous page">${icon('back')}<span class="mb-t"> Previous</span></button><span class="mb-count">Contents</span><button type="button" class="btn sm ghost" data-act="mb-go" data-p="next" aria-label="Next page"><span class="mb-t">Next page </span>${icon('arrow')}</button></div></div>`
         : html`<div class="empty">${icon('dish')}<p>Our menu is being updated. Ask us on WhatsApp for today's menu.</p></div>`}</div>
     <aside class="card pad sticky"><span class="kicker">Opening hours</span><p class="lead" style="color:var(--forest)">${set('restaurant_hours')}</p>
       <div class="stack">${r ? html`<a class="btn" style="width:100%" href="#/book?service=restaurant">Reserve a table</a>` : ''}<a class="btn wa" style="width:100%" href="${waLink(r ? r.whatsapp_message : 'Hello Grand Bay Resort, may I see your menu?')}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} Ask about the menu</a></div></aside></div></section>`;
@@ -1455,37 +1498,43 @@ function moReview() {
     <div class="row end"><button type="button" class="btn ghost" data-act="mo-clear">Clear order</button><button class="btn wa" type="submit">${icon('whatsapp')} Send order on WhatsApp</button></div></form>`);
 }
 const MENU_FORMS = { 'menu-order': f => { const v = Object.fromEntries(new FormData(f)); window.open(waLink(moText(v)), '_blank', 'noopener'); toast('Your order is ready to send in WhatsApp.'); } };
+const mbPer = () => matchMedia('(min-width:1100px)').matches ? 2 : 1;
+const mbShown = (i, at) => i === at || (mbPer() === 2 && i === at + 1);
+function mbOpen() { const bk = $('.mbook'); if (bk && bk.classList.contains('closed')) { bk.classList.remove('closed'); bk.classList.add('opening'); setTimeout(() => bk.classList.remove('opening'), 700); menuGo(0); } }
 function menuGo(p) {
   const bk = $('.mbook'); if (!bk) return;
-  const pages = $$('.mb-page', bk), n = pages.length, cur = Number(bk.dataset.page) || 0;
-  const to = p === 'next' ? (cur + 1) % n : p === 'prev' ? (cur - 1 + n) % n : Math.max(0, Math.min(n - 1, Number(p) || 0));
+  const pages = $$('.mb-page', bk), n = pages.length, cur = Number(bk.dataset.page) || 0, per = mbPer();
+  let to = p === 'next' ? cur + per : p === 'prev' ? cur - per : Math.max(0, Math.min(n - 1, Number(p) || 0));
+  if (to >= n) to = 0; if (to < 0) to = (n - 1) - ((n - 1) % per);
+  if (per === 2) to -= to % 2;
   const q = $('[data-menu-q]', bk); if (q && q.value) { q.value = ''; menuSearch(''); }
   bk.dataset.page = to;
-  pages.forEach((pg, i) => { pg.hidden = i !== to; pg.classList.remove('turn-n', 'turn-p'); });
+  pages.forEach((pg, i) => { pg.hidden = !mbShown(i, to); pg.classList.remove('turn-n', 'turn-p'); });
   if (to !== cur) { void pages[to].offsetWidth; pages[to].classList.add(p === 'prev' || (p !== 'next' && to < cur) ? 'turn-p' : 'turn-n'); }
-  $$('.mb-tabs button', bk).forEach((b, i) => b.setAttribute('aria-pressed', tf(i === to)));
+  $$('.mb-tabs button', bk).forEach((b, i) => b.setAttribute('aria-pressed', tf(mbShown(i, to))));
   $('.mb-tabs button[aria-pressed=true]', bk)?.scrollIntoView({ block: 'nearest', inline: 'center' });
-  $('.mb-count', bk).textContent = `Page ${to + 1} of ${n}`;
+  const last = n - 1; $('.mb-count', bk).textContent = to === 0 ? (per === 2 ? 'Contents and page 1' : 'Contents') : per === 2 && to + 1 <= last ? `Pages ${to} and ${to + 1} of ${last}` : `Page ${to} of ${last}`;
   if (bk.getBoundingClientRect().top < 0) bk.scrollIntoView({ block: 'start' });
 }
 let mbX = null, mbY = 0;
 document.addEventListener('touchstart', e => { mbX = e.target.closest('.mb-page') ? e.touches[0].clientX : null; mbY = e.touches[0].clientY; }, { passive: true });
-document.addEventListener('touchend', e => { if (mbX == null) return; const dx = e.changedTouches[0].clientX - mbX, dy = e.changedTouches[0].clientY - mbY; mbX = null; if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) menuGo(dx < 0 ? 'next' : 'prev'); }, { passive: true });
-document.addEventListener('keydown', e => { if (!$('.mbook') || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || $('#modal')?.open) return; if (e.key === 'ArrowRight') menuGo('next'); else if (e.key === 'ArrowLeft') menuGo('prev'); });
+document.addEventListener('touchend', e => { if (mbX == null) return; const dx = e.changedTouches[0].clientX - mbX, dy = e.changedTouches[0].clientY - mbY; mbX = null; if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy) && !$('.mbook.closed')) menuGo(dx < 0 ? 'next' : 'prev'); }, { passive: true });
+document.addEventListener('keydown', e => { if (!$('.mbook') || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || $('#modal')?.open) return; if ($('.mbook.closed')) return; if (e.key === 'ArrowRight') menuGo('next'); else if (e.key === 'ArrowLeft') menuGo('prev'); });
 function menuSearch(v) {
-  const bk = $('.mbook'); if (!bk) return;
+  const bk = $('.mbook'); if (!bk) return; if (v) mbOpen();
   const q = String(v || '').trim().toLowerCase(), cur = Number(bk.dataset.page) || 0;
   let hits = 0;
   $$('.mb-page', bk).forEach((pg, i) => {
     let any = 0;
     $$('.menu-item', pg).forEach(it => { const ok = !q || it.textContent.toLowerCase().includes(q) || pg.querySelector('h3').textContent.toLowerCase().includes(q); it.hidden = !ok; any += ok; });
-    pg.hidden = q ? !any : i !== cur; hits += any;
+    pg.hidden = q ? !any : !mbShown(i, cur); hits += any;
   });
   $('.mb-none', bk).hidden = !q || hits > 0;
   $('.mb-nav', bk).hidden = !!q;
 }
 const PUB_ACT = {
-  'mb-go': b => menuGo(b.dataset.p),
+  'mb-go': b => { mbOpen(); menuGo(b.dataset.p); },
+  'mb-open': () => { mbOpen(); $('.mb-toc button')?.focus(); },
   'mo-qty': b => { const id = b.dataset.id, m = S.menu.find(x => x.id === id); if (!m) return; MO.items[id] = Math.max(0, Math.min(50, (MO.items[id] || 0) + Number(b.dataset.d))); if (!MO.items[id]) delete MO.items[id]; moSave(); moRedraw(id); const tt = $('[data-mo-total]'); if (tt) { tt.textContent = moneyP(moTotal()); const ln = $(`[data-mo-line="${id}"]`); if (ln) { if (MO.items[id]) ln.textContent = moneyP(MO.items[id] * Number(m.price)); else ln.closest('tr').remove(); } if (!moCount()) closeModal(); } const sel = `${tt ? '#modal' : '.mbook'} [data-q="${id}"] button`; ($(`${sel}[data-d="${b.dataset.d}"]`) || $(sel))?.focus(); },
   'mo-review': () => moReview(),
   'mo-clear': () => { MO.items = {}; moSave(); closeModal(); $$('[data-q]').forEach(el => { el.innerHTML = String(moQtyCtl(el.dataset.q, 0)); }); moRedraw(); },
@@ -1540,17 +1589,20 @@ const itemEst = c => { const s = svcById(c.sid); if (!s) return null; return est
 
 function bookSummary() {
   const s = svcById(B.sid), p = S.packages.find(x => x.id === B.pid);
-  const cart = B.cart.length ? html`<span class="kicker">Already in your booking</span><ul class="list-plain" style="margin-bottom:12px">${B.cart.map((c, i) => { const cs = svcById(c.sid), est = itemEst(c); return html`<li><div><b>${cs ? cs.name : ''}</b><br><span class="small muted">${fmtDay(c.date)}${c.end ? ` to ${fmtDay(c.end)}` : ''}${c.time ? `, ${c.time}` : ''}, ${c.guests} guest(s)${est ? `, about ${money(est.amount)}` : ''}</span></div><button class="linkbtn" data-act="b-cart-del" data-i="${i}" aria-label="Remove ${cs ? cs.name : 'item'}">${icon('close')}</button></li>`; })}</ul>` : '';
-  const ests = [...B.cart.map(itemEst), s && B.date ? estimate(s, p, B.guests, s.stay_mode && B.date && B.end ? nights(B.date, B.end) : 0, null) : null].filter(Boolean);
-  const grand = B.cart.length && ests.length ? html`<p style="margin:10px 0 0"><b>Estimated total for everything: ${money(ests.reduce((a, e) => a + e.amount, 0))}</b></p>${fxNote()}` : '';
-  const picks = B.picks.length ? html`<span class="kicker">In your cart</span><ul class="list-plain">${B.picks.map(id => html`<li><b>${svcById(id)?.name}</b></li>`)}</ul><p class="small muted">You choose dates and guests next.</p>` : '';
-  if (!s) return html`${cart}${picks || (B.cart.length ? html`<p class="muted">Add more experiences, or continue to your details.</p>` : html`<span class="kicker">Your cart</span><p class="muted">Add the experiences you would like.</p>`)}${grand}`;
-  return html`${cart}${B.queue.length ? html`<p class="small muted" style="margin:0 0 10px">Still to come: ${B.queue.map(id => svcById(id)?.name).join(', ')}</p>` : ''}<div class="sum-img">${media(s.image_url, '', s.icon)}</div><span class="kicker">${B.cart.length ? 'Adding now' : 'Your booking'}</span><h3>${s.name}</h3><dl>
+  const cur = s ? { sid: B.sid, pid: B.pid, date: B.date, end: B.end, time: B.time, guests: B.guests } : null, fresh = Date.now() - (B.addedAt || 0) < 1500;
+  const row = (c, i, now) => { const x = estParts(c); if (!x) return ''; return html`<tr class="${now ? 'now' : fresh && i === B.cart.length - 1 ? 'new' : ''}"><td><b>${x.s.name}</b>${x.p ? html` <span class="muted">(${x.p.name})</span>` : ''}<br><span class="small muted">${c.date ? itemWhen(c) : 'Date to choose'}${c.guests ? `, ${c.guests} guest${Number(c.guests) === 1 ? '' : 's'}` : ''}${x.amount != null && x.qtyText !== '1' ? `, ${money(x.rate, x.s.stay_mode)} × ${x.qtyText}` : ''}</span></td><td class="num">${x.amount != null ? money(x.amount, x.s.stay_mode) : 'On request'}</td><td class="ci-x">${now ? html`<span class="small muted">Adding</span>` : html`<button class="linkbtn" data-act="b-cart-del" data-i="${i}" aria-label="Remove ${x.s.name}">${icon('close')}</button>`}</td></tr>`; };
+  const priced = [...B.cart, ...(cur && B.date ? [cur] : [])].map(estParts).filter(Boolean), sum = priced.reduce((a, x) => a + (x.amount || 0), 0), open = priced.some(x => x.amount == null);
+  const count = B.cart.length + (cur ? 1 : 0) + B.picks.length;
+  const inv = count ? html`<div class="cart-inv"><div class="ci-head"><span class="kicker">Your booking</span><span class="small muted">${count} item${count > 1 ? 's' : ''}</span></div>
+    <table class="tbl ci"><tbody>${B.cart.map((c, i) => row(c, i, false))}${cur ? row(cur, -1, true) : ''}${B.picks.map(id => html`<tr class="now"><td><b>${svcById(id)?.name}</b><br><span class="small muted">Dates and guests next</span></td><td class="num"></td><td class="ci-x"></td></tr>`)}</tbody>
+    <tfoot><tr><th>Estimated total${open ? ' (items on request not included)' : ''}</th><th class="num">${money(sum)}</th><th></th></tr></tfoot></table>${fxNote()}</div>` : html`<span class="kicker">Your cart</span><p class="muted">Add the experiences you would like.</p>`;
+  if (!s) return html`${inv}${B.picks.length ? html`<p class="small muted">You choose dates and guests next.</p>` : B.cart.length ? html`<p class="small muted">Add more experiences, or continue to your details.</p>` : ''}`;
+  return html`${inv}${B.queue.length ? html`<p class="small muted" style="margin:0 0 10px">Still to come: ${B.queue.map(id => svcById(id)?.name).join(', ')}</p>` : ''}<div class="sum-img">${media(s.image_url, '', s.icon)}</div><span class="kicker">${B.cart.length ? 'Adding now' : 'Your booking'}</span><h3>${s.name}</h3><dl>
       ${p ? html`<dt>Package</dt><dd>${p.name}</dd>` : ''}
       <dt>${s.stay_mode ? 'Check-in' : 'Date'}</dt><dd>${B.date ? fmtDay(B.date) : 'Not chosen'}</dd>
       ${s.stay_mode ? html`<dt>Check-out</dt><dd>${B.end ? fmtDay(B.end) : 'Not chosen'}</dd>${B.date && B.end ? html`<dt>Nights</dt><dd>${nights(B.date, B.end)}</dd>` : ''}` : ''}
       ${s.time_slots ? html`<dt>Time</dt><dd>${B.time || 'Not chosen'}</dd>` : ''}
-      <dt>Guests</dt><dd>${B.guests || 'Not set'}</dd>${estRow(s, p)}</dl>${grand}
+      <dt>Guests</dt><dd>${B.guests || 'Not set'}</dd>${estRow(s, p)}</dl>
     <p class="faint small" style="margin:8px 0 0">${s.stay_mode ? `Check-in from ${set('checkin_time', '14:00')}, check-out by ${set('checkout_time', '10:00')}. ` : ''}Prefer to talk? <a href="${waLink(s.whatsapp_message)}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>.</p>`;
 }
 const allItems = () => [...B.cart, { sid: B.sid, pid: B.pid, date: B.date, end: B.end, time: B.time, guests: B.guests }].filter(c => c.sid);
@@ -1754,7 +1806,7 @@ const GUEST_ACT = {
     if (B.step === 2 && !validateStep()) return redrawStep(true);
     const s = svcById(B.sid);
     if (!s.stay_mode && B.cart.some(c => c.sid === B.sid && c.date === B.date)) { toast('This experience and date is already in your booking.', 'error'); return; }
-    B.cart.push({ sid: B.sid, pid: B.pid, date: B.date, end: B.end, time: B.time, guests: B.guests });
+    B.cart.push({ sid: B.sid, pid: B.pid, date: B.date, end: B.end, time: B.time, guests: B.guests }); B.addedAt = Date.now();
     Object.assign(B, { sid: null, pid: null, date: null, end: null, time: '', guests: '', month: s.stay_mode && B.cart.at(-1)?.date ? (d => new Date(d.getFullYear(), d.getMonth(), 1))(parseISO(B.cart.at(-1).date)) : null, avail: {}, availKey: '', step: 1, errors: {} });
     redrawStep(); toast(`${s.name} added. Now choose the next experience.`);
     const h = $('#step h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
@@ -1857,7 +1909,7 @@ GUEST_ACT['b-add-room'] = () => {
   if (B.cart.length + B.queue.length >= 4) return;
   if (B.step === 2 && !validateStep()) return redrawStep(true);
   const s = svcById(B.sid);
-  B.cart.push({ sid: B.sid, pid: B.pid, date: B.date, end: B.end, time: B.time, guests: B.guests });
+  B.cart.push({ sid: B.sid, pid: B.pid, date: B.date, end: B.end, time: B.time, guests: B.guests }); B.addedAt = Date.now();
   Object.assign(B, { guests: '', step: 2, errors: {} });
   redrawStep(); toast(`Room added. Enter the guests for the next ${s.name.toLowerCase()} room.`);
   $('#b-guests')?.focus();
@@ -3575,7 +3627,7 @@ const ACT = {
       B.errors = { sid: 'Please add at least one experience.' }; return redrawStep(true);
     }
     if (!validateStep()) return redrawStep(true);
-    if (B.step === 2 && B.queue.length) { B.cart.push(curItem()); nextInQueue(); redrawStep(); return focusStep(); }
+    if (B.step === 2 && B.queue.length) { B.cart.push(curItem()); B.addedAt = Date.now(); nextInQueue(); redrawStep(); return focusStep(); }
     B.step++; redrawStep(); focusStep();
   },
   'b-new': () => { resetBooking(); location.hash = '#/book'; render(); },
