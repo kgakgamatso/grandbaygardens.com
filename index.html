@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-XWZ/yIe5a7tP2ap9T1BH3YAG7Cc0hS9ipyJgT5dypDM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-q3WiYsONeV8LGY3JDP1U2RGvZHcSjaTEqZkXNZ4nCQA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -349,8 +349,9 @@ input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--fore
 /* Our values with icons */
 .values{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:14px 40px}
 .values li{display:flex;align-items:center;gap:12px;font:500 1.4rem/1.2 var(--serif);color:var(--forest)}
-.values .oi{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line-2);color:var(--brass);flex:none}
-.values .oi svg{width:22px;height:22px}
+.vm-k{display:flex!important;align-items:center;gap:12px}
+.vm-k .oi,.values .oi{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line-2);color:var(--brass);flex:none}
+.vm-k .oi svg,.values .oi svg{width:22px;height:22px}
 /* Menu book: paper pages that turn */
 .mbook{perspective:1600px}
 .mb-page{background:var(--paper);box-shadow:inset 14px 0 20px -18px rgba(0,0,0,.35);padding:4px 14px 10px;transform-origin:left center}
@@ -816,6 +817,8 @@ const ICONS = {
   upload:'<path d="M12 20V9M7 13l5-5 5 5M4 4h16"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
   minus:'<path d="M5 12h14"/>',
+  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
   trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
   search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
@@ -1098,8 +1101,8 @@ function pageAbout() {
   <section style="padding-top:30px"><div class="wrap split">
     <div class="reveal"><h2>How it began</h2><p class="lead" style="white-space:pre-line">${set('about_story')}</p>${set('about_environment') ? html`<h3 style="margin-top:28px">The garden</h3><p class="muted" style="white-space:pre-line">${set('about_environment')}</p>` : ''}</div>
     <div class="collage reveal">${g[0] ? html`<img src="${g[0]}" alt="The lapa at Grand Bay Resort" loading="lazy">` : ''}${g[1] ? html`<img src="${g[1]}" alt="Poolside at Grand Bay Resort" loading="lazy">` : ''}</div></div></section>
-  <section class="alt"><div class="wrap grid g2"><div class="reveal"><span class="kicker">Our vision</span><p style="font:500 1.6rem/1.4 var(--serif);color:var(--forest)">${set('vision')}</p></div>
-    <div class="reveal"><span class="kicker">Our mission</span><p style="font:500 1.6rem/1.4 var(--serif);color:var(--forest)">${set('mission')}</p></div>
+  <section class="alt"><div class="wrap grid g2"><div class="reveal"><span class="kicker vm-k"><span class="oi">${icon('eye')}</span>Our vision</span><p style="font:500 1.6rem/1.4 var(--serif);color:var(--forest)">${set('vision')}</p></div>
+    <div class="reveal"><span class="kicker vm-k"><span class="oi">${icon('target')}</span>Our mission</span><p style="font:500 1.6rem/1.4 var(--serif);color:var(--forest)">${set('mission')}</p></div>
     ${vals.length ? html`<div class="reveal" style="grid-column:1/-1"><span class="kicker">Our values</span><ul class="values">${vals.map(v => { const [name, ic] = v.split('|').map(x => x.trim()); return html`<li><span class="oi">${icon(ICONS[ic] ? ic : valIcon(name))}</span>${name}</li>`; })}</ul></div>` : ''}</div></section>
   ${why.length ? html`<section><div class="wrap">${secHead('Why Grand Bay Resort', 'Reasons guests return', '')}
     <ol class="grid g4" style="list-style:none;padding:0;margin:0">${why.map(([t, d], i) => html`<li class="reveal"><span style="font:600 2rem/1 var(--sans);color:var(--brass)">${String(i + 1).padStart(2, '0')}</span><h3 style="margin-top:12px">${t}</h3><p class="muted" style="margin:0">${d || ''}</p></li>`)}</ol></div></section>` : ''}
