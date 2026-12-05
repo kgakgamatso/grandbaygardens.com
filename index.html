@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js 'sha256-ixmjSzymjK0y7KVeUS8SsbnWdZVCzpyp/I7AU4NrGRk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js 'sha256-AoGt/RtldZl6R6shXo8tKkZJt2Z60vvwGm9hcBRHKMc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -947,7 +947,7 @@ function renderChrome(path) {
   $('#ftr').innerHTML = String(html`<div class="wrap"><div class="foot-top">
     <div class="foot-brand">${logoHtml()}</div>
     <div class="foot-contact">${ph ? html`<a href="${telHref(ph)}">${ph}</a>` : ''}${set('email') ? html`<a href="mailto:${set('email')}">${set('email')}</a>` : ''}<span class="socials">${socials.map(s => html`<a href="${safeUrl(set(s[0]))}" target="_blank" rel="noopener noreferrer" aria-label="${s[2]}">${icon(s[1])}</a>`)}</span></div></div>
-  <div class="foot-bottom"><span>© ${new Date().getFullYear()} ${legal}</span><span class="foot-legal"><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><button class="linkbtn" style="color:inherit" data-act="cookie-open">Cookies</button><a href="#/admin">Staff login</a>${curSelect()}</span><span>Developed by <a href="https://www.cyberjayainvest.com/" target="_blank" rel="noopener noreferrer">Cyberjaya Investments</a></span></div></div>`);
+  <div class="foot-bottom"><span>© ${new Date().getFullYear()} ${legal}</span><span class="foot-legal"><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><button class="linkbtn" style="color:inherit" data-act="cookie-open">Cookies</button>${curSelect()}</span><span>Developed by <a href="https://www.cyberjayainvest.com/" target="_blank" rel="noopener noreferrer">Cyberjaya Investments</a></span></div></div>`);
 }
 function setFab(msg) { const f = $('#fab'); f.href = waLink(msg); f.innerHTML = String(icon('whatsapp')); }
 const pageHead = (kicker, title, lead, crumbs) => html`<header class="page-head"><div class="wrap">
@@ -3744,7 +3744,7 @@ const FORMS = {
     btn.disabled = true; btn.textContent = 'Creating';
     try { await staffCall({ action: 'create', email: v.email.trim(), full_name: v.name.trim(), role: v.role, password: v.password }); }
     catch (e) { btn.disabled = false; btn.textContent = 'Create login'; err.textContent = errText(e); return; }
-    openModal('Login created', html`<p><b>${v.name}</b> can now sign in at <b>Staff login</b> with:</p><dl class="hours" style="grid-template-columns:auto 1fr"><dt>Email</dt><dd>${v.email}</dd><dt>Temporary password</dt><dd class="mono">${v.password}</dd><dt>Role</dt><dd>${ROLE_LABEL[v.role]}</dd></dl><p class="muted small" style="margin-top:14px">Share these privately. This password is not shown again.</p><div class="row end"><button class="btn" data-act="modal-close">Done</button></div>`);
+    openModal('Login created', html`<p><b>${v.name}</b> can now sign in at <b>${location.origin + location.pathname}#/staff</b> with:</p><dl class="hours" style="grid-template-columns:auto 1fr"><dt>Email</dt><dd>${v.email}</dd><dt>Temporary password</dt><dd class="mono">${v.password}</dd><dt>Role</dt><dd>${ROLE_LABEL[v.role]}</dd></dl><p class="muted small" style="margin-top:14px">Share these privately. This password is not shown again.</p><div class="row end"><button class="btn" data-act="modal-close">Done</button></div>`);
     ADM.staff();
   },
   'staff-pass': async f => {
@@ -3861,6 +3861,7 @@ let publicReady = null;
 async function render() {
   const r = parseHash(); if (!r) return;
   const { path, q } = r;
+  if (path[0] === 'staff') { history.replaceState(null, '', '#/admin' + (path[1] ? '/' + path[1] : '')); path[0] = 'admin'; }
   if (path[0] === 'admin') { clearInterval(heroTimer); if (modal.open) closeModal(); if (!S.settings.business_name) await loadSettings().catch(() => {}); renderAdmin(path[1]); return; }
   renderToken++;
   if (!S.loaded) { publicReady ||= loadPublic(); try { await publicReady; } catch (e) { publicReady = null; $('#main').innerHTML = String(html`<div class="wrap" style="padding:120px 16px"><div class="empty">${icon('ban')}<p>We could not load the website right now. Please check your connection.</p><button class="btn sm" data-act="reload">Try again</button></div></div>`); ACT.reload = () => location.reload(); return; } }
