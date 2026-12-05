@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-ERemfDVRx+0U4vH9ryD3BvSTcSmBRYIs4R1mU2F2b4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Mvr1pPA2eEq+xIzsWdGn3wCaei7sVfj+94flTdXRCss='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -656,6 +656,28 @@ section{padding:clamp(26px,3.2vw,46px) 0}
 .step-2{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:8px 28px;align-items:start}
 .step-2 > .full{grid-column:1/-1}
 @media (max-width:900px){.step-2{grid-template-columns:1fr}}
+/* Approved logo image */
+.logo img{height:64px;width:auto;display:block}
+@media (max-width:600px){.logo img{height:50px}}
+.site-footer .logo img,.side .logo img,.login .ph .logo img,body.has-hero:not(.scrolled) .site-header .logo img{filter:brightness(0) invert(1) drop-shadow(0 1px 6px rgba(0,0,0,.35))}
+.site-header .logo img{transition:filter .3s}
+.foot-brand .logo img{height:48px}
+.side .logo img{height:56px}
+/* Animated logo layers */
+.logo-anim{position:relative;display:block;height:64px}
+.logo .logo-anim img{height:100%;width:auto;display:block}
+.logo-anim .lp,.logo-anim .lb{position:absolute;left:0;top:0}
+.logo-anim .lp{transform-origin:54% 78%;animation:palmSway 4.6s ease-in-out infinite alternate}
+.logo-anim .lb{animation:birdsDrift 7s ease-in-out infinite alternate}
+.logo:hover .logo-anim .lp{animation-duration:1.6s}
+@keyframes palmSway{from{transform:rotate(-2.4deg)}to{transform:rotate(2.2deg)}}
+@keyframes birdsDrift{0%{transform:translate(0,0)}50%{transform:translate(-5px,-3px)}100%{transform:translate(4px,-1px)}}
+@media (max-width:600px){.logo-anim{height:50px}}
+.foot-brand .logo-anim{height:48px}
+.side .logo-anim{height:56px}
+/* Gallery videos: a play badge */
+.masonry button.is-video{cursor:pointer}
+.masonry button.is-video::after{content:"";position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(20,27,23,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%23fff'/%3E%3C/svg%3E") center/28px no-repeat;pointer-events:none}
 </style>
 </head>
 <body>
@@ -805,7 +827,7 @@ async function loadPublic() {
     sb.from('packages').select('*').eq('active', true).order('sort'),
     sb.from('promotions').select('*').eq('active', true).lte('start_date', t).gte('end_date', t).order('sort'),
     sb.from('gallery').select('*').eq('published', true).order('sort').order('created_at', { ascending: false }),
-    sb.from('menu_items').select('*').eq('available', true).order('section').order('sort'),
+    sb.from('menu_items').select('*').eq('available', true).order('sort'),
     sb.from('faqs').select('*').eq('published', true).order('sort'),
     sb.from('testimonials').select('*').eq('published', true).order('sort'),
     sb.from('ads').select('*').eq('active', true).lte('start_date', t).gte('end_date', t).order('sort')
@@ -859,8 +881,9 @@ const toCSV = (rows, cols) => [cols.map(c => csvCell(c[0])).join(','), ...rows.m
 /* Layout */
 const NAV = [['#/about', 'Our story'], ['#/services', 'Experiences'], ['#/packages', 'Packages'], ['#/restaurant', 'Dining'], ['#/gallery', 'Gallery'], ['#/faq', 'FAQ'], ['#/contact', 'Visit']];
 function logoHtml(href = '#/') {
-  const img = safeUrl(set('logo_url'));
-  return html`<a class="logo" href="${href}" aria-label="${set('business_name', 'Grand Bay Resort')}, home">${img ? html`<img src="${img}" alt="">` : logoSvg()}</a>`;
+  const img = safeUrl(set('logo_url')), base = safeUrl(set('logo_base_url')), palms = safeUrl(set('logo_palms_url')), birds = safeUrl(set('logo_birds_url'));
+  const inner = base && palms ? html`<span class="logo-anim"><img src="${base}" alt=""><img class="lp" src="${palms}" alt="">${birds ? html`<img class="lb" src="${birds}" alt="">` : ''}</span>` : img ? html`<img src="${img}" alt="">` : logoSvg();
+  return html`<a class="logo" href="${href}" aria-label="${set('business_name', 'Grand Bay Resort')}, home">${inner}</a>`;
 }
 function phones() { return [set('phone'), set('phone_alt')].filter(Boolean); }
 function renderChrome(path) {
@@ -919,7 +942,7 @@ function bannerAds() {
 }
 function galleryGrid(items) {
   if (!items.length) return html`<div class="empty">${icon('image')}<p>New photos are on their way.</p></div>`;
-  return html`<div class="masonry">${items.map((g, i) => { const u = safeUrl(g.image_url); if (!u) return ''; return html`<figure class="reveal"><button data-act="lightbox" data-i="${i}" aria-label="Open photo: ${g.caption || g.category}">${g.media_type === 'video' ? html`<video src="${u}" muted playsinline preload="metadata"></video>` : html`<img src="${u}" alt="${g.caption || g.category}" loading="lazy" decoding="async">`}</button>${g.caption ? html`<figcaption>${g.caption}</figcaption>` : ''}</figure>`; })}</div>`;
+  return html`<div class="masonry">${items.map((g, i) => { const u = safeUrl(g.image_url); if (!u) return ''; return html`<figure class="reveal"><button data-act="lightbox" data-i="${i}" class="${g.media_type === 'video' ? 'is-video' : ''}" aria-label="${g.media_type === 'video' ? 'Play video' : 'Open photo'}: ${g.caption || g.category}">${g.media_type === 'video' ? html`<video src="${u}" muted playsinline preload="metadata"></video>` : html`<img src="${u}" alt="${g.caption || g.category}" loading="lazy" decoding="async">`}</button>${g.caption ? html`<figcaption>${g.caption}</figcaption>` : ''}</figure>`; })}</div>`;
 }
 function faqSec() {
   if (!S.faqs.length) return '';
