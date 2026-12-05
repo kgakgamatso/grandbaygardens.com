@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Mvr1pPA2eEq+xIzsWdGn3wCaei7sVfj+94flTdXRCss='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Bebt+3BVFDmpoNmYbK/lMNUTXje3Q6CskMGpDjljQQU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -675,6 +675,13 @@ section{padding:clamp(26px,3.2vw,46px) 0}
 @media (max-width:600px){.logo-anim{height:50px}}
 .foot-brand .logo-anim{height:48px}
 .side .logo-anim{height:56px}
+/* Logo badge over videos */
+.vwrap{position:relative;display:inline-block;max-width:100%}
+.vwrap video{display:block;max-width:100%;max-height:78vh}
+.v-logo{position:absolute;left:10px;top:10px;height:auto;background:rgba(255,255,255,.7);border-radius:6px;padding:3px 5px;pointer-events:none;opacity:.92}
+.masonry button.is-video{position:relative}
+.masonry .v-logo{left:8px;top:8px}
+.vwrap .v-logo,.lightbox .vwrap .v-logo,.masonry .v-logo{width:clamp(48px,11%,84px)!important;max-width:none!important;max-height:none!important;height:auto!important;object-fit:contain}
 /* Gallery videos: a play badge */
 .masonry button.is-video{cursor:pointer}
 .masonry button.is-video::after{content:"";position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(20,27,23,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%23fff'/%3E%3C/svg%3E") center/28px no-repeat;pointer-events:none}
@@ -901,7 +908,7 @@ function renderChrome(path) {
     <nav class="foot-links" aria-label="Footer"><a href="#/book">Make a booking</a><a href="#/packages">Packages &amp; pricing</a><a href="#/faq">FAQ</a><a href="https://www.google.com/maps/dir/?api=1&destination=${mapsQ()}" target="_blank" rel="noopener noreferrer">Get directions</a><a href="#/feedback">Share your feedback</a></nav>
     <div class="foot-contact">${phones().map(p => html`<a href="${telHref(p)}">${p}</a>`)}${set('email') ? html`<a href="mailto:${set('email')}">${set('email')}</a>` : ''}<span class="socials">${socials.map(s => html`<a href="${safeUrl(set(s[0]))}" target="_blank" rel="noopener noreferrer" aria-label="${s[2]}">${icon(s[1])}</a>`)}</span></div></div>
   ${pairs('hours').length ? html`<p class="foot-hours small">Open ${pairs('hours').map(([d, h]) => `${d}: ${h || ''}`).join('  |  ')}</p>` : ''}
-  <div class="foot-bottom"><span>© ${new Date().getFullYear()} ${set('business_name')}. Developed by <a href="https://www.cyberjayainvest.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Cyberjaya Investments</a></span><span class="row"><a href="#/privacy">Privacy</a><a href="#/terms">Terms and policies</a>${curSelect()}<button class="linkbtn" style="color:inherit" data-act="cookie-open">Cookie settings</button><a href="#/admin">Staff login</a></span></div></div>`);
+  <div class="foot-bottom"><span>© ${new Date().getFullYear()} ${set('business_name')}. Developed by <a href="https://www.cyberjayainvest.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Cyberjaya Investments</a></span><span class="row"><a href="#/privacy">Privacy</a><a href="#/terms">Terms, refunds and cancellations</a>${curSelect()}<button class="linkbtn" style="color:inherit" data-act="cookie-open">Cookie settings</button><a href="#/admin">Staff login</a></span></div></div>`);
 }
 function setFab(msg) { const f = $('#fab'); f.href = waLink(msg); f.innerHTML = String(icon('whatsapp')); }
 const pageHead = (kicker, title, lead, crumbs) => html`<header class="page-head"><div class="wrap">
@@ -942,7 +949,7 @@ function bannerAds() {
 }
 function galleryGrid(items) {
   if (!items.length) return html`<div class="empty">${icon('image')}<p>New photos are on their way.</p></div>`;
-  return html`<div class="masonry">${items.map((g, i) => { const u = safeUrl(g.image_url); if (!u) return ''; return html`<figure class="reveal"><button data-act="lightbox" data-i="${i}" class="${g.media_type === 'video' ? 'is-video' : ''}" aria-label="${g.media_type === 'video' ? 'Play video' : 'Open photo'}: ${g.caption || g.category}">${g.media_type === 'video' ? html`<video src="${u}" muted playsinline preload="metadata"></video>` : html`<img src="${u}" alt="${g.caption || g.category}" loading="lazy" decoding="async">`}</button>${g.caption ? html`<figcaption>${g.caption}</figcaption>` : ''}</figure>`; })}</div>`;
+  return html`<div class="masonry">${items.map((g, i) => { const u = safeUrl(g.image_url); if (!u) return ''; return html`<figure class="reveal"><button data-act="lightbox" data-i="${i}" class="${g.media_type === 'video' ? 'is-video' : ''}" aria-label="${g.media_type === 'video' ? 'Play video' : 'Open photo'}: ${g.caption || g.category}">${g.media_type === 'video' ? html`<video src="${u}" muted playsinline preload="metadata"></video>${safeUrl(set('logo_url')) ? html`<img class="v-logo" src="${safeUrl(set('logo_url'))}" alt="">` : ''}` : html`<img src="${u}" alt="${g.caption || g.category}" loading="lazy" decoding="async">`}</button>${g.caption ? html`<figcaption>${g.caption}</figcaption>` : ''}</figure>`; })}</div>`;
 }
 function faqSec() {
   if (!S.faqs.length) return '';
@@ -1079,12 +1086,46 @@ function pageGallery(q) {
   <section style="padding-top:20px"><div class="wrap">${cats.length > 1 ? html`<div class="chips" role="group" aria-label="Filter photos"><a class="chip-btn" href="#/gallery" aria-pressed="${tf(!cat)}">All</a>${cats.map(c => html`<a class="chip-btn" href="#/gallery?cat=${encodeURIComponent(c)}" aria-pressed="${tf(c === cat)}">${c}</a>`)}</div>` : ''}
   ${galleryGrid(galleryView)}${safeUrl(set('instagram_url')) ? html`<p style="margin-top:30px"><a class="link" href="${safeUrl(set('instagram_url'))}" target="_blank" rel="noopener noreferrer">More on Instagram ${icon('arrow')}</a></p>` : ''}</div></section>`;
 }
+/* Nature ambience for gallery videos: soft breeze and birdsong, generated in the browser (no audio files) */
+const Ambience = (() => {
+  let ctx = null, nodes = [], timer = 0, bound = false;
+  function stop() { clearTimeout(timer); nodes.forEach(n => { try { n.stop && n.stop(); } catch {} try { n.disconnect(); } catch {} }); nodes = []; }
+  function start() {
+    try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); } catch { return; }
+    if (!bound) { document.getElementById('modal')?.addEventListener('close', stop); bound = true; }
+    stop();
+    const t0 = ctx.currentTime, master = ctx.createGain(); master.gain.setValueAtTime(0, t0); master.gain.linearRampToValueAtTime(.5, t0 + 1.5); master.connect(ctx.destination);
+    const len = ctx.sampleRate * 3, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0); let last = 0;
+    for (let i = 0; i < len; i++) { last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.2; }
+    const wind = ctx.createBufferSource(); wind.buffer = buf; wind.loop = true;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520;
+    const wg = ctx.createGain(); wg.gain.value = .22; wind.connect(lp); lp.connect(wg); wg.connect(master); wind.start();
+    const gust = ctx.createOscillator(), gg = ctx.createGain(); gust.frequency.value = .07; gg.gain.value = .1; gust.connect(gg); gg.connect(wg.gain); gust.start();
+    nodes = [wind, gust, lp, wg, gg, master];
+    const chirp = () => {
+      const t = ctx.currentTime + .02, n = 2 + Math.floor(Math.random() * 4), base = 2300 + Math.random() * 1900, pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+      if (pan) { pan.pan.value = Math.random() * 1.6 - .8; pan.connect(master); }
+      for (let k = 0; k < n; k++) {
+        const st = t + k * (.08 + Math.random() * .07), o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine';
+        o.frequency.setValueAtTime(base, st); o.frequency.exponentialRampToValueAtTime(base * (1.15 + Math.random() * .45), st + .05); o.frequency.exponentialRampToValueAtTime(base * .82, st + .11);
+        g.gain.setValueAtTime(.0001, st); g.gain.exponentialRampToValueAtTime(.06, st + .015); g.gain.exponentialRampToValueAtTime(.0001, st + .12);
+        o.connect(g); g.connect(pan || master); o.start(st); o.stop(st + .14);
+      }
+      timer = setTimeout(chirp, 600 + Math.random() * 2600);
+    };
+    timer = setTimeout(chirp, 500);
+  }
+  return { start, stop };
+})();
 function openLightbox(i) {
   const list = galleryView.length ? galleryView : S.gallery;
   const g = list[i]; if (!g) return;
   const u = safeUrl(g.image_url);
-  openModal(g.caption || g.category, html`${g.media_type === 'video' ? html`<video src="${u}" controls autoplay playsinline></video>` : html`<img src="${u}" alt="${g.caption || g.category}">`}
+  Ambience.stop();
+  openModal(g.caption || g.category, html`${g.media_type === 'video' ? html`<div class="vwrap"><video src="${u}" controls autoplay muted playsinline></video>${safeUrl(set('logo_url')) ? html`<img class="v-logo" src="${safeUrl(set('logo_url'))}" alt="">` : ''}</div>` : html`<img src="${u}" alt="${g.caption || g.category}">`}
     <div class="row between lb-cap" style="width:100%"><button class="btn sm light" data-act="lightbox" data-i="${(i - 1 + list.length) % list.length}">${icon('back')} Previous</button><span>${i + 1} of ${list.length}</span><button class="btn sm light" data-act="lightbox" data-i="${(i + 1) % list.length}">Next ${icon('arrow')}</button></div>`, { cls: 'lightbox', noFocus: true });
+  const v = document.querySelector('#modal video');
+  if (v) { v.muted = true; v.addEventListener('play', Ambience.start); v.addEventListener('pause', Ambience.stop); v.addEventListener('ended', Ambience.stop); if (!v.paused) Ambience.start(); }
 }
 function pageRestaurant() {
   const specials = S.menu.filter(m => m.is_special), secs = [...new Set(S.menu.map(m => m.section))], r = svcBySlug('restaurant');
@@ -1223,7 +1264,7 @@ function stepHtml() {
   }
   return html`<h2>Review your quotation</h2><p class="muted">Please check everything is correct. You can download this as a quotation before sending.</p>
     ${reviewQuote()}
-    <div class="notice-hold" role="note">${icon('info')}<p><b>This is not a confirmed booking yet.</b> Your booking is only secured once your payment is received or the resort confirms it. We will contact you to confirm availability and any deposit.</p></div>
+    <div class="notice-hold" role="note">${icon('info')}<p><b>This is not a confirmed booking yet.</b> Your booking is only secured once your payment is received or the resort confirms it. We will contact you to confirm availability and any deposit. Please read our <a href="#/terms">cancellation, refund and returns policies</a>.</p></div>
     ${reviewExtras()}<p class="err" role="alert" id="b-err" tabindex="-1">${B.errors.submit || ''}</p>
     ${navBtns('Send booking request')}`;
 }
@@ -1529,7 +1570,7 @@ function bookDone() {
       ${stay ? html`<li>${icon('clock')}<span>Check-in is from <b>${set('checkin_time', '14:00')}</b> and check-out is by <b>${set('checkout_time', '10:00')}</b>.</span></li>` : ''}
       <li>${icon('help')}<span>${set('welcome_note')}</span></li><li>${icon('phone')}<span>To change or cancel, send your reference to us on WhatsApp or call us.</span></li></ul></div>
     <div class="card pad" style="text-align:left;margin-top:14px"><h2 class="h-sm">Payment</h2><p>${set('payment_instructions')}</p>${set('bank_details') ? html`<pre class="bank">${set('bank_details')}</pre>` : ''}
-      <p class="small muted">Please use ${items[0].reference} as your payment reference.</p>${onlinePayOn() || paypalOn() ? html`<div class="row" style="margin:8px 0">${onlinePayOn() ? html`<button class="btn gold" data-act="pay-online" data-p="fnb">Pay online with ${set('payment_gateway_name', 'card')}</button>` : ''}${paypalOn() ? html`<button class="btn ghost" data-act="pay-online" data-p="paypal">Pay with PayPal (charged in ${set('paypal_currency', 'USD')})</button>` : ''}</div><p class="small muted">Online payments open on the provider's secure page. Only the amount still owing is charged, and it can only be paid once your booking has been priced.</p>` : ''}<div id="proof-status">${proofStatus()}</div>
+      <p class="small muted">Please use ${items[0].reference} as your payment reference.</p>${onlinePayOn() || paypalOn() ? html`<div class="row" style="margin:8px 0">${onlinePayOn() ? html`<button class="btn gold" data-act="pay-online" data-p="fnb">Pay online with ${set('payment_gateway_name', 'card')}${payMode() === 'test' ? ' (test mode)' : ''}</button>` : ''}${paypalOn() ? html`<button class="btn ghost" data-act="pay-online" data-p="paypal">Pay with PayPal (charged in ${set('paypal_currency', 'USD')})</button>` : ''}</div><p class="small muted">Online payments open on the provider's secure page. Only the amount still owing is charged, and it can only be paid once your booking has been priced.</p>` : ''}<div id="proof-status">${proofStatus()}</div>
       <label class="btn sm ghost">${icon('upload')} Upload proof of payment<input type="file" class="sr" accept="image/jpeg,image/png,image/webp,application/pdf" data-proof-later></label></div>
     <div class="row center" style="margin-top:18px"><a class="btn wa" href="${waLink(msg)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} Send to us on WhatsApp</a>
       <button class="btn ghost" data-act="ics">${icon('calendar')} Add to calendar</button><button class="btn ghost" data-act="print">${icon('print')} Print</button></div>
@@ -1655,9 +1696,9 @@ const GUEST_FORMS = { va: f => { const q = f.elements.q.value; f.elements.q.valu
 function policyHtml(text) {
   return String(text || '').split(/\n\s*\n/).map(b => b.trim()).filter(Boolean).map(b => { const ln = b.split('\n'); return ln.length > 1 && ln[0].length < 70 && !/[.:]$/.test(ln[0]) ? html`<h3 style="margin:18px 0 6px">${ln[0]}</h3><p style="white-space:pre-line">${ln.slice(1).join('\n')}</p>` : html`<p style="white-space:pre-line">${b}</p>`; });
 }
-const POLICIES = [['booking-terms', 'Booking terms and conditions', 'terms'], ['cancellation', 'Cancellation and refund policy', 'cancellation_policy'], ['payment', 'Payment policy', 'payment_policy'], ['privacy', 'Privacy policy', 'privacy_policy']];
+const POLICIES = [['booking-terms', 'Booking terms and conditions', 'terms'], ['cancellation', 'Cancellation policy', 'cancellation_policy'], ['refunds', 'Refund policy', 'refund_policy'], ['returns', 'Returns policy', 'returns_policy'], ['payment', 'Payment policy', 'payment_policy'], ['privacy', 'Privacy policy', 'privacy_policy']];
 function pageLegal(kind) {
-  const list = kind === 'privacy' ? POLICIES.slice(3) : POLICIES;
+  const list = kind === 'privacy' ? POLICIES.filter(p => p[0] === 'privacy') : POLICIES;
   return html`${pageHead('Policies', kind === 'privacy' ? 'Privacy policy' : 'Terms and policies', kind === 'privacy' ? '' : 'Please read these before you book. They apply to every booking with Grand Bay Resort.', [[0, kind === 'privacy' ? 'Privacy policy' : 'Terms and policies']])}
   <section style="padding-top:20px"><div class="wrap" style="max-width:880px">
     ${list.length > 1 ? html`<nav class="card pad" aria-label="On this page"><b>On this page</b><ol style="margin:8px 0 0;padding-left:20px">${list.map(([id, t]) => html`<li><a href="#/terms" data-act="policy-jump" data-id="${id}">${t}</a></li>`)}</ol></nav>` : ''}
@@ -1694,19 +1735,46 @@ function curSelect(cls = '') {
 function fxNote() { return FX.code === 'BWP' ? '' : html`<p class="small muted" style="margin:6px 0 0">Amounts in ${FX.code} are approximate. You pay in Botswana Pula (BWP).</p>`; }
 
 /* Online payment (switched on later, for example with FNB Botswana) */
-const onlinePayOn = () => set('online_payments_enabled').trim().toLowerCase() === 'yes';
+const payMode = () => set('online_payments_enabled').trim().toLowerCase();
+const payTest = () => { try { return sessionStorage.getItem('gb_paytest') === '1'; } catch { return false; } };
+const onlinePayOn = () => payMode() === 'yes' || (payMode() === 'test' && payTest());
 const paypalOn = () => set('paypal_enabled').trim().toLowerCase() === 'yes';
-async function payOnline(btn) {
-  const r = B.result; if (!r) return;
-  btn.disabled = true;
+async function startOnlinePay(ref, email, provider, btn) {
+  if (btn) btn.disabled = true;
   try {
-    const resp = await fetch(`${SUPABASE_URL}/functions/v1/create-payment`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY }, body: JSON.stringify({ action: 'start', provider: btn.dataset.p || 'fnb', reference: (r.items ? r.items[0] : r).reference, email: r.email, display_currency: FX.code }) });
+    const resp = await fetch(`${SUPABASE_URL}/functions/v1/create-payment`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY }, body: JSON.stringify({ action: 'start', provider: provider || 'fnb', reference: ref, email }) });
     const j = await resp.json().catch(() => ({}));
+    if (j.post && j.post.action === 'https://secure.paygate.co.za/payweb3/process.trans') {
+      if (j.test) toast(`Test mode: no real money moves. You will pay ${j.currency} ${Number(j.amount).toFixed(2)} on the FNB PayGate test page.`, 'ok', 5000);
+      const f = document.createElement('form'); f.method = 'POST'; f.action = j.post.action; f.style.display = 'none';
+      for (const [k, v] of Object.entries(j.post.fields)) { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = String(v); f.append(i); }
+      document.body.append(f); setTimeout(() => f.submit(), j.test ? 1200 : 0); return;
+    }
     if (j.url && safeUrl(j.url)) { location.href = safeUrl(j.url); return; }
     toast(j.message || j.error || 'Online payment is not available right now.', j.error ? 'error' : 'ok', 6000);
   } catch { toast('Online payment is not available right now. Please use the payment details shown.', 'error'); }
-  btn.disabled = false;
+  if (btn) btn.disabled = false;
 }
+async function payOnline(btn) {
+  const r = B.result; if (!r) return;
+  return startOnlinePay((r.items ? r.items[0] : r).reference, r.email, btn.dataset.p || 'fnb', btn);
+}
+function pagePay(q) {
+  return html`${pageHead('Payments', 'Pay for your booking', 'Pay your booking balance securely by card on FNB\'s payment page. Your card details go only to FNB, never to us.', [[0, 'Pay online']])}
+  <section style="padding-top:20px"><div class="wrap" style="max-width:640px">${onlinePayOn() ? html`<form class="card pad" data-form="pay-online" novalidate>
+    ${payMode() === 'test' ? html`<p class="small" style="background:#fdf3dc;padding:8px 10px;margin:0 0 12px"><b>Test mode.</b> No real money moves. Use the FNB PayGate test card 4000 0000 0000 0002, any future expiry date and any CVV.</p>` : ''}
+    <div class="form-grid"><div class="field"><label for="po-r">Booking reference</label><input id="po-r" name="ref" class="mono" maxlength="11" placeholder="GB-XXXXXXXX" value="${String(q.ref || '').toUpperCase().slice(0, 11)}" required></div>
+    <div class="field"><label for="po-e">Email you booked with</label><input id="po-e" name="email" type="email" maxlength="200" autocomplete="email" required></div></div>
+    <p class="small muted">You pay the balance still owing on your booking. We confirm the payment and send your receipt. By paying you accept our <a href="#/terms">cancellation, refund and returns policies</a>.</p>
+    <p class="err" data-err role="alert"></p><button class="btn gold" type="submit">Continue to secure payment</button></form>`
+    : html`<div class="card pad"><p>Online card payment is not available yet. ${set('payment_instructions')}</p><a class="btn wa" href="${waLink()}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} Ask us on WhatsApp</a></div>`}</div></section>`;
+}
+GUEST_FORMS['pay-online'] = f => {
+  const v = Object.fromEntries(new FormData(f)), err = $('[data-err]', f), ref = String(v.ref || '').trim().toUpperCase(), email = String(v.email || '').trim().toLowerCase();
+  if (!/^GB-[A-Z0-9]{8}$/.test(ref)) { err.textContent = 'Enter your booking reference, for example GB-1A2B3C4D.'; return; }
+  { const em = emailIssue(email); if (em) { err.textContent = em; return; } }
+  err.textContent = ''; startOnlinePay(ref, email, 'fnb', $('button[type=submit]', f));
+};
 GUEST_ACT['pay-online'] = b => payOnline(b);
 GUEST_ACT['b-add-room'] = () => {
   if (B.cart.length + B.queue.length >= 4) return;
@@ -1841,20 +1909,32 @@ function collect(fields, form) {
   return o;
 }
 const ALLOWED = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'video/mp4': 'mp4', 'video/webm': 'webm' };
-async function shrink(file) {
+let logoImgP = null;
+function stampLogoImg() {
+  const u = safeUrl(set('logo_url')); if (!u) return Promise.resolve(null);
+  return logoImgP ??= new Promise(res => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => { logoImgP = null; res(null); }; i.src = u; });
+}
+async function shrink(file, stamp = false) {
   if (!/^image\/(jpeg|png|webp)$/.test(file.type) || !window.createImageBitmap) return file;
   try {
     const bmp = await createImageBitmap(file), s = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
-    if (s === 1 && file.size < 900 * 1024) return file;
+    if (!stamp && s === 1 && file.size < 900 * 1024) return file;
     const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
-    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-    const b = await new Promise(r => c.toBlob(r, 'image/jpeg', .84));
+    const g = c.getContext('2d'); g.drawImage(bmp, 0, 0, c.width, c.height);
+    const logo = stamp ? await stampLogoImg() : null;
+    if (logo) {
+      const lw = Math.max(70, Math.round(Math.min(c.width, c.height) * .14)), lh = Math.round(lw * logo.height / logo.width), pad = Math.round(lw * .08), m = Math.round(Math.min(c.width, c.height) * .025);
+      const bw = lw + pad * 2, bh = lh + pad * 2, x = m, y = m, r = Math.round(bh * .14);
+      g.save(); g.globalAlpha = .74; g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + bw, y, x + bw, y + bh, r); g.arcTo(x + bw, y + bh, x, y + bh, r); g.arcTo(x, y + bh, x, y, r); g.arcTo(x, y, x + bw, y, r); g.closePath(); g.fill(); g.restore();
+      g.drawImage(logo, x + pad, y + pad, lw, lh);
+    }
+    const b = await new Promise(r => c.toBlob(r, 'image/jpeg', .88));
     return b ? new File([b], 'photo.jpg', { type: 'image/jpeg' }) : file;
   } catch { return file; }
 }
-async function uploadFile(file, folder = 'uploads') {
+async function uploadFile(file, folder = 'uploads', stamp = true) {
   if (!ALLOWED[file.type]) throw new Error('Unsupported file type. Use JPG, PNG, WebP, GIF, MP4 or WebM.');
-  file = await shrink(file);
+  file = await shrink(file, stamp && folder !== 'memories');
   if (file.size > 10 * 1024 * 1024) throw new Error('File is larger than 10 MB. Please use a smaller file.');
   const path = `${folder}/${Date.now()}-${crypto.getRandomValues(new Uint32Array(2)).join('')}.${ALLOWED[file.type]}`;
   const { error } = await sb.storage.from(BUCKET).upload(path, file, { contentType: file.type, cacheControl: '31536000', upsert: false });
@@ -3621,7 +3701,7 @@ document.addEventListener('change', async e => {
     const file = t.files[0]; if (!file) return;
     const wrap = t.closest('.field'), inp = $('input[type=url]', wrap);
     toast('Uploading');
-    try { inp.value = await uploadFile(file, 'content'); let th = $('.thumb', wrap); if (!th) { th = document.createElement('img'); th.className = 'thumb'; th.alt = 'Uploaded image'; wrap.append(th); } if (file.type.startsWith('image/')) th.src = inp.value; const mt = t.form?.elements.media_type; if (mt) mt.value = file.type.startsWith('video/') ? 'video' : 'image'; toast('Uploaded.'); }
+    try { inp.value = await uploadFile(file, 'content', !/logo/i.test(`${inp.name || ''} ${wrap.querySelector('label')?.textContent || ''}`)); let th = $('.thumb', wrap); if (!th) { th = document.createElement('img'); th.className = 'thumb'; th.alt = 'Uploaded image'; wrap.append(th); } if (file.type.startsWith('image/')) th.src = inp.value; const mt = t.form?.elements.media_type; if (mt) mt.value = file.type.startsWith('video/') ? 'video' : 'image'; toast('Uploaded.'); }
     catch (er) { toast(errText(er), 'error'); }
     t.value = '';
   }
@@ -3680,7 +3760,7 @@ sb.auth.onAuthStateChange(event => {
 
 /* ================= Router ================= */
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -6% 0px' }) : null;
-const TITLES = { feedback: 'Share your experience', faq: 'Frequently asked questions', about: 'Our story', services: 'Experiences', packages: 'Packages and pricing', book: 'Book online', gallery: 'Gallery', restaurant: 'Dining', contact: 'Visit us', privacy: 'Privacy policy', terms: 'Terms' };
+const TITLES = { pay: 'Pay online', feedback: 'Share your experience', faq: 'Frequently asked questions', about: 'Our story', services: 'Experiences', packages: 'Packages and pricing', book: 'Book online', gallery: 'Gallery', restaurant: 'Dining', contact: 'Visit us', privacy: 'Privacy policy', terms: 'Terms' };
 const onScroll = () => document.body.classList.toggle('scrolled', window.scrollY > 40);
 window.addEventListener('scroll', onScroll, { passive: true });
 function parseHash() {
@@ -3720,6 +3800,7 @@ async function render() {
     case 'privacy': case 'terms': view = pageLegal(pg); break;
     case 'faq': view = pageFaq(); break;
     case 'feedback': view = pageFeedback(q); break;
+    case 'pay': view = pagePay(q); break;
     default: view = page404();
   }
   const main = $('#main');
@@ -3739,6 +3820,18 @@ async function render() {
 window.addEventListener('hashchange', render);
 (async () => {
   const qs = new URLSearchParams(location.search);
+  if (qs.get('paytest') === '1') { try { sessionStorage.setItem('gb_paytest', '1'); } catch {} history.replaceState(null, '', location.pathname + (location.hash || '#/pay')); }
+  if (qs.get('pg')) {
+    const st = qs.get('pg'), ref = (qs.get('ref') || '').replace(/[^A-Z0-9-]/g, ''), rc = (qs.get('rc') || '').replace(/[^A-Z0-9-]/g, '');
+    history.replaceState(null, '', location.pathname + '#/');
+    await render();
+    const msg = { paid: ['Payment received', `Thank you. Your card payment for booking ${ref} was successful${rc ? `. Receipt ${rc}` : ''}. We will be in touch to confirm the details.`],
+      declined: ['Payment declined', 'The bank declined the card payment, so nothing was charged. You can try another card, or use the payment details shown on our website.'],
+      cancelled: ['Payment cancelled', 'You cancelled the card payment, so nothing was charged.'],
+      pending: ['Payment being confirmed', `We are still waiting for the bank to confirm your payment for booking ${ref}. You will receive your receipt once it is confirmed.`] }[st] || ['Payment not confirmed', 'We could not confirm this payment. Please contact us on WhatsApp with your booking reference, and do not pay twice.'];
+    openModal(msg[0], html`<p>${msg[1]}</p><div class="row end"><a class="btn ghost" href="${waLink(`Hello Grand Bay Resort, about my payment for booking ${ref}.`)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} WhatsApp us</a><button class="btn" data-act="modal-close">Done</button></div>`);
+    return;
+  }
   if (qs.get('pp')) {
     const back = qs.get('pp'), order = qs.get('token');
     history.replaceState(null, '', location.pathname + '#/');
