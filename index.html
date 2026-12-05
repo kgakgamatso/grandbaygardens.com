@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-q3WiYsONeV8LGY3JDP1U2RGvZHcSjaTEqZkXNZ4nCQA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-D6vJk8dBWYodJ28dVJUVydvGT3wKhtTGE4eIKm0i5Lc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -849,7 +849,8 @@ const fmtDate = (s, o) => s ? parseISO(s).toLocaleDateString('en-GB', o || { day
 const fmtDay = s => fmtDate(s, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
 const fmtDT = s => s ? new Date(s).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
 const moneyP = n => n == null || n === '' ? '' : 'P' + Number(n).toLocaleString('en-GB', { maximumFractionDigits: 2 });
-const money = n => { const s = moneyP(n); return s && FX.code !== 'BWP' && !document.body.classList.contains('is-admin') ? `${s} (about ${fxFmt(n)})` : s; };
+const fxScope = () => String(set('currency_display') || 'all').trim().toLowerCase();
+const money = (n, stay) => { const s = moneyP(n), sc = fxScope(); return s && FX.code !== 'BWP' && !document.body.classList.contains('is-admin') && (sc === 'all' || (sc === 'accommodation' && stay)) ? `${s} (about ${fxFmt(n)})` : s; };
 const nights = (a, b) => Math.round((parseISO(b) - parseISO(a)) / 864e5);
 const digits = p => { let d = String(p || '').replace(/\D/g, ''); if (d.length === 8) d = '267' + d; return d; };
 const firstName = n => String(n || '').trim().split(/\s+/)[0] || '';
@@ -866,7 +867,7 @@ const S = { settings: {}, services: [], packages: [], promos: [], gallery: [], m
 const set = (k, f = '') => (S.settings[k] ?? '').trim() || f;
 const lines = k => set(k).split(/\r?\n/).map(s => s.trim()).filter(Boolean);
 const pairs = k => lines(k).map(l => l.split('|').map(s => s.trim()));
-const priceText = s => s.price_from != null ? `From ${money(s.price_from)}${s.price_unit ? ' ' + s.price_unit : ''}` : (s.price_note || 'Price on request');
+const priceText = s => s.price_from != null ? `From ${money(s.price_from, s.stay_mode)}${s.price_unit ? ' ' + s.price_unit : ''}` : (s.price_note || 'Price on request');
 const svcById = id => S.services.find(s => s.id === id);
 const svcBySlug = sl => S.services.find(s => s.slug === sl);
 const waLink = (msg, num) => { const d = String(num ?? set('whatsapp')).replace(/\D/g, ''); return d ? `https://wa.me/${d}?text=${encodeURIComponent(msg || set('whatsapp_default'))}` : '#/contact'; };
@@ -1130,7 +1131,7 @@ function pageService(slug) {
       <div><h2>About this experience</h2><p class="lead" style="white-space:pre-line">${s.description}</p>
         ${feats.length ? html`<h3 style="margin-top:26px">Included</h3><ul class="ticks">${feats.map(f => html`<li>${icon('check')}<span>${f}</span></li>`)}</ul>` : ''}</div>
       ${pk.length ? html`<div><h2 style="margin-top:20px">Packages</h2><div class="grid g2">${pk.map(p => html`<article class="card pad"><h3>${p.name}</h3>
-        <p class="price" style="font-size:1.6rem;margin-bottom:6px">${p.price != null ? money(p.price) : (p.price_note || 'Price on request')}${p.price != null && p.price_note ? html` <span class="muted small" style="font-family:var(--sans)">${p.price_note}</span>` : ''}</p>
+        <p class="price" style="font-size:1.6rem;margin-bottom:6px">${p.price != null ? money(p.price, (svcById(p.service_id) || {}).stay_mode) : (p.price_note || 'Price on request')}${p.price != null && p.price_note ? html` <span class="muted small" style="font-family:var(--sans)">${p.price_note}</span>` : ''}</p>
         <p class="muted">${p.description}</p>${p.inclusions ? html`<ul class="ticks">${p.inclusions.split(/\r?\n/).filter(Boolean).map(x => html`<li>${icon('check')}<span>${x}</span></li>`)}</ul>` : ''}
         <a class="btn sm" href="#/book?service=${s.slug}&package=${p.id}">Choose this package</a></article>`)}</div></div>` : ''}
       <div class="card pad" id="enquire"><h2>Ask us anything</h2><p class="muted">Send a question or request a quotation and we will reply quickly.</p>${enquiryForm(s.id, `${s.name} enquiry`)}</div>
@@ -1147,7 +1148,7 @@ function pagePackages() {
   <section style="padding-top:20px"><div class="wrap">${S.services.map(s => { const pk = S.packages.filter(p => p.service_id === s.id); return html`<article class="reveal pkg-row">
     <a href="#/services/${s.slug}" class="svc-media" style="aspect-ratio:4/3">${media(s.image_url, '', s.icon)}</a>
     <div><div class="row between"><h3 style="margin:0"><a href="#/services/${s.slug}" style="color:inherit;text-decoration:none">${s.name}</a></h3><span class="price">${priceText(s)}</span></div><p class="muted">${s.tagline}</p>
-    ${pk.length ? html`<div class="tbl-wrap"><table><thead><tr><th>Package</th><th>Includes</th><th>Price</th><th><span class="sr">Book</span></th></tr></thead><tbody>${pk.map(p => html`<tr><td><b>${p.name}</b><br><span class="muted small">${p.description}</span></td><td class="small muted">${p.inclusions.split(/\r?\n/).filter(Boolean).join(', ')}</td><td class="price" style="white-space:nowrap">${p.price != null ? money(p.price) : (p.price_note || 'On request')}${p.price != null && p.price_note ? html`<br><span class="muted small" style="font-family:var(--sans)">${p.price_note}</span>` : ''}</td><td><a class="btn xs" href="#/book?service=${s.slug}&package=${p.id}">Book</a></td></tr>`)}</tbody></table></div>`
+    ${pk.length ? html`<div class="tbl-wrap"><table><thead><tr><th>Package</th><th>Includes</th><th>Price</th><th><span class="sr">Book</span></th></tr></thead><tbody>${pk.map(p => html`<tr><td><b>${p.name}</b><br><span class="muted small">${p.description}</span></td><td class="small muted">${p.inclusions.split(/\r?\n/).filter(Boolean).join(', ')}</td><td class="price" style="white-space:nowrap">${p.price != null ? money(p.price, (svcById(p.service_id) || {}).stay_mode) : (p.price_note || 'On request')}${p.price != null && p.price_note ? html`<br><span class="muted small" style="font-family:var(--sans)">${p.price_note}</span>` : ''}</td><td><a class="btn xs" href="#/book?service=${s.slug}&package=${p.id}">Book</a></td></tr>`)}</tbody></table></div>`
       : html`<p style="margin:0">Tailored to you. <a href="#/book?service=${s.slug}">Request a booking</a> or <a href="${waLink(s.whatsapp_message)}" target="_blank" rel="noopener noreferrer">ask on WhatsApp</a>.</p>`}</div></article>`; })}</div></section>`;
 }
 let galleryView = [];
@@ -1321,7 +1322,7 @@ function stepHtml() {
     return html`${total > 1 ? html`<p class="small muted" style="margin:0 0 4px"><b>Experience ${B.cart.length + 1} of ${total}</b></p>` : ''}<h2>${s.name}</h2>
       ${pk.length ? html`<h3 style="margin-top:6px">Package <span class="muted small" style="font-family:var(--sans)">(optional)</span></h3><div class="opt-grid" role="radiogroup" aria-label="Package">
         <button class="opt slot" role="radio" aria-checked="${tf(!B.pid)}" data-act="b-pkg" data-id=""><span><b>Not sure yet</b><small>We will help you choose</small></span></button>
-        ${pk.map(p => html`<button class="opt slot" role="radio" aria-checked="${tf(p.id === B.pid)}" data-act="b-pkg" data-id="${p.id}"><span><b>${p.name}</b><small>${p.price != null ? money(p.price) + (p.price_note ? ' ' + p.price_note : '') : (p.price_note || 'On request')}</small></span></button>`)}</div>` : ''}
+        ${pk.map(p => html`<button class="opt slot" role="radio" aria-checked="${tf(p.id === B.pid)}" data-act="b-pkg" data-id="${p.id}"><span><b>${p.name}</b><small>${p.price != null ? money(p.price, (svcById(p.service_id) || {}).stay_mode) + (p.price_note ? ' ' + p.price_note : '') : (p.price_note || 'On request')}</small></span></button>`)}</div>` : ''}
       <div class="step-2"><div><h3 style="margin-top:14px">${s.stay_mode ? 'Arrival and departure' : 'Date'}</h3>
       <p class="muted">${s.stay_mode ? 'Select your check-in date, then your check-out date.' : 'Dates that are fully booked are crossed out.'}</p>
       <div id="cal">${calHtml()}</div>${fErr('date')}</div><div>
@@ -1455,7 +1456,7 @@ function estimate(s, p, guests, n, room) {
   if (room && room.rate != null) {
     const base = Math.min(...((typeof A !== 'undefined' && A.rooms) || []).filter(r => r.rate != null).map(r => Number(r.rate)), Number(room.rate));
     const night = p && p.price != null && s.stay_mode ? Number(p.price) + Math.max(0, Number(room.rate) - base) : Number(room.rate);
-    return { amount: night * nn, text: `${money(night)} a night × ${nn} night(s)` };
+    return { amount: night * nn, text: `${money(night, true)} a night × ${nn} night(s)` };
   }
   const price = p && p.price != null ? Number(p.price) : s.price_from != null ? Number(s.price_from) : null;
   if (price == null) return null;
@@ -1463,11 +1464,11 @@ function estimate(s, p, guests, n, room) {
   let qty = 1;
   if (/person|guest|pp\b|each/i.test(unit)) { qty *= g; parts.push(`${g} guest(s)`); }
   if (/night/i.test(unit) || (s.stay_mode && !/person/i.test(unit))) { qty *= nn; parts.push(`${nn} night(s)`); }
-  return { amount: price * qty, text: parts.length ? `${money(price)} × ${parts.join(' × ')}` : `${money(price)} ${unit}`.trim() };
+  return { amount: price * qty, text: parts.length ? `${money(price, s.stay_mode)} × ${parts.join(' × ')}` : `${money(price, s.stay_mode)} ${unit}`.trim() };
 }
 function estRow(s, p) {
   const est = estimate(s, p, B.guests, s.stay_mode && B.date && B.end ? nights(B.date, B.end) : 0, null);
-  return est ? html`<dt>Estimated total</dt><dd class="price">${money(est.amount)}</dd><dt></dt><dd class="faint small">${est.text}. Final price confirmed by our team.</dd>` : html`<dt>Price</dt><dd class="price">${priceText(s)}</dd>`;
+  return est ? html`<dt>Estimated total</dt><dd class="price">${money(est.amount, s.stay_mode)}</dd><dt></dt><dd class="faint small">${est.text}. Final price confirmed by our team.</dd>` : html`<dt>Price</dt><dd class="price">${priceText(s)}</dd>`;
 }
 /* Cookie and privacy notice */
 const ls = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
@@ -1638,7 +1639,7 @@ function reviewQuote() {
   return html`<div class="card pad rq"><div class="rq-head"><div><b>Prepared for</b><br>${B.name}<br>${B.phone}${B.email ? html`<br>${B.email}` : ''}</div><div><b>Date</b><br>${fmtDate(todayISO())}<br><span class="small muted">Prices valid for 14 days</span></div></div>
     <div class="tbl-wrap"><table class="rq-tbl"><thead><tr><th>Service</th><th>Details</th><th class="num">Rate</th><th class="num">Qty</th><th class="num">Amount</th></tr></thead>
       <tbody>${rows.map(({ c, x }) => html`<tr><td><b>${x.s.name}</b>${x.p ? html`<br><span class="small muted">${x.p.name}</span>` : ''}</td><td>${itemWhen(c)}<br><span class="small muted">${c.guests} guest${Number(c.guests) === 1 ? '' : 's'}</span></td>
-        <td class="num">${x.rate != null ? html`${money(x.rate)}${x.unit ? html`<br><span class="small muted">${x.unit}</span>` : ''}` : 'On request'}</td><td class="num ${x.rate != null ? '' : 'nq'}">${x.rate != null ? x.qtyText : '-'}</td><td class="num"><b>${x.amount != null ? money(x.amount) : 'On request'}</b></td></tr>`)}</tbody>
+        <td class="num">${x.rate != null ? html`${money(x.rate, x.s.stay_mode)}${x.unit ? html`<br><span class="small muted">${x.unit}</span>` : ''}` : 'On request'}</td><td class="num ${x.rate != null ? '' : 'nq'}">${x.rate != null ? x.qtyText : '-'}</td><td class="num"><b>${x.amount != null ? money(x.amount, x.s.stay_mode) : 'On request'}</b></td></tr>`)}</tbody>
       <tfoot><tr><td colspan="4" class="num"><b>${open ? 'Estimated total (excluding items on request)' : 'Estimated total'}</b></td><td class="num"><b class="rq-total">${money(total)}</b></td></tr></tfoot></table></div>
     ${B.notes ? html`<p class="small" style="margin:10px 0 0;white-space:pre-line"><b>Your notes:</b> ${B.notes}</p>` : ''}${fxNote()}
     ${quoteBox()}</div>`;
@@ -1876,9 +1877,11 @@ function fxDetect() {
   fxSet(code);
 }
 function curSelect(cls = '') {
-  return html`<label class="cur ${cls}"><span class="sr">Show prices in</span><select data-change="cur" aria-label="Show prices in">${fxRates().map(r => html`<option value="${r[0]}" ${r[0] === FX.code ? 'selected' : ''}>${r[0]}${r[0] === 'BWP' ? ' (Pula)' : ''}</option>`)}</select></label>`;
+  if (fxScope() === 'off') return '';
+  const lab = fxScope() === 'accommodation' ? 'Show room prices in' : 'Show prices in';
+  return html`<label class="cur ${cls}" title="${lab}"><span class="sr">${lab}</span><select data-change="cur" aria-label="${lab}">${fxRates().map(r => html`<option value="${r[0]}" ${r[0] === FX.code ? 'selected' : ''}>${r[0]}${r[0] === 'BWP' ? ' (Pula)' : ''}</option>`)}</select></label>`;
 }
-function fxNote() { return FX.code === 'BWP' ? '' : html`<p class="small muted" style="margin:6px 0 0">Amounts in ${FX.code} are approximate. You pay in Botswana Pula (BWP).</p>`; }
+function fxNote() { return FX.code === 'BWP' || fxScope() === 'off' ? '' : html`<p class="small muted" style="margin:6px 0 0">Amounts in ${FX.code} are approximate. You pay in Botswana Pula (BWP).</p>`; }
 
 /* Online payment (switched on later, for example with FNB Botswana) */
 const payMode = () => set('online_payments_enabled').trim().toLowerCase();
@@ -2480,7 +2483,9 @@ const dur = m => m < 60 ? `${m} min` : m < 1440 ? `${Math.floor(m / 60)} h${m % 
 const slaMins = e => Number(set(e.phone ? 'reply_whatsapp_minutes' : 'reply_email_minutes')) || (e.phone ? 60 : 120);
 const inDay = (b, d) => d >= b.booking_date && d <= (b.end_date ? addDays(b.end_date, -1) : b.booking_date);
 const roomName = b => ((A.rooms || []).find(r => r.id === b.room_id) || {}).name || '';
-const MM = { orange_money: 'Orange Money', myzaka: 'MyZaka', smega: 'Smega' };
+const MM_ALL = { orange_money: 'Orange Money', myzaka: 'MyZaka', smega: 'Smega' };
+const MM = new Proxy({}, { get: (_, k) => MM_ALL[k], ownKeys: () => mmKeys(), getOwnPropertyDescriptor: (_, k) => mmKeys().includes(k) ? { enumerable: true, configurable: true, value: MM_ALL[k] } : undefined });
+function mmKeys() { const on = lines('mobile_money_services').map(x => x.toLowerCase().replace(/s+/g, '_')).filter(k => MM_ALL[k]); return on.length ? on : Object.keys(MM_ALL); }
 const payMethod = p => p.method === 'mobile_money' ? (p.mm_provider ? `Mobile Money (${MM[p.mm_provider]})` : 'Mobile Money') : (payMethod(p) || MM[p.method] || p.method);
 const methodSelect = (id, val = 'cash') => html`<div class="field"><label for="${id}">Paid by</label><select id="${id}" name="method" data-method>${Object.entries(METHOD).map(([v, l]) => html`<option value="${v}" ${v === val ? 'selected' : ''}>${l}</option>`)}</select></div>
   <div class="field mm-field" ${val === 'mobile_money' ? '' : 'hidden'}><label for="${id}-mm">Mobile money service</label><select id="${id}-mm" name="mm_provider"><option value="">Choose one</option>${Object.entries(MM).map(([v, l]) => html`<option value="${v}">${l}</option>`)}</select></div>`;
@@ -3825,7 +3830,7 @@ Object.assign(ACT, RX_ACT, MORE_ACT, PUB_ACT, FIN_ACT, GUEST_ACT, OPS_ACT, FB_AC
 document.addEventListener('submit', e => {
   const f = e.target.closest('form[data-form]'); if (!f) return; e.preventDefault();
   const m = f.querySelector('[data-method]'), mm = f.querySelector('[name="mm_provider"]');
-  if (m && m.value === 'mobile_money' && mm && !mm.value) { const er = $('[data-err]', f); if (er) er.textContent = 'Choose the mobile money service: Orange Money, MyZaka or Smega.'; else toast('Choose the mobile money service.', 'error'); mm.focus(); return; }
+  if (m && m.value === 'mobile_money' && mm && !mm.value) { const er = $('[data-err]', f); if (er) er.textContent = `Choose the mobile money service: ${Object.values(MM).join(', ')}.`; else toast('Choose the mobile money service.', 'error'); mm.focus(); return; }
   FORMS[f.dataset.form]?.(f, e);
 });
 document.addEventListener('change', e => { const t = e.target; if (!t.matches || !t.matches('[data-method]')) return; const box = t.closest('form')?.querySelector('.mm-field'); if (box) { box.hidden = t.value !== 'mobile_money'; if (box.hidden) box.querySelector('select').value = ''; } });
