@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-yMlUL+AMEWD7Z9vivh4L6aU9i4YMkIPlQCid7Ghme4Q='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-sE98bLIK+DGI1DTuGFZuRM7WQbWf9hndZUtP06PARfI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -675,6 +675,14 @@ section{padding:clamp(26px,3.2vw,46px) 0}
 @media (max-width:600px){.logo-anim{height:50px}}
 .foot-brand .logo-anim{height:48px}
 .side .logo-anim{height:56px}
+/* Rotating tagline */
+.tag-rot{position:relative;height:1.25em}
+.tag-rot span{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;animation-name:tagCycle;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+@keyframes tagCycle{0%{opacity:0;transform:translateY(10px)}6%{opacity:1;transform:none}28%{opacity:1;transform:none}34%{opacity:0;transform:translateY(-8px)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.tag-rot{height:auto}.tag-rot span{position:static;opacity:1;display:inline;margin-right:.3em}}
+/* Our story photos: soft crossfade */
+.collage img{transition:opacity .7s ease}
+.collage img.fade{opacity:0}
 /* Logo badge over videos */
 .vwrap{position:relative;display:inline-block;max-width:100%}
 .vwrap video{display:block;max-width:100%;max-height:78vh}
@@ -908,7 +916,7 @@ function renderChrome(path) {
     <nav class="foot-links" aria-label="Footer"><a href="#/book">Make a booking</a><a href="#/packages">Packages &amp; pricing</a><a href="#/faq">FAQ</a><a href="https://www.google.com/maps/dir/?api=1&destination=${mapsQ()}" target="_blank" rel="noopener noreferrer">Get directions</a><a href="#/feedback">Share your feedback</a></nav>
     <div class="foot-contact">${phones().map(p => html`<a href="${telHref(p)}">${p}</a>`)}${set('email') ? html`<a href="mailto:${set('email')}">${set('email')}</a>` : ''}<span class="socials">${socials.map(s => html`<a href="${safeUrl(set(s[0]))}" target="_blank" rel="noopener noreferrer" aria-label="${s[2]}">${icon(s[1])}</a>`)}</span></div></div>
   ${pairs('hours').length ? html`<p class="foot-hours small">Open ${pairs('hours').map(([d, h]) => `${d}: ${h || ''}`).join('  |  ')}</p>` : ''}
-  <div class="foot-bottom"><span>© ${new Date().getFullYear()} ${set('business_name')}. Developed by <a href="https://www.cyberjayainvest.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Cyberjaya Investments</a></span><span class="row"><a href="#/privacy">Privacy</a><a href="#/terms">Terms, refunds and cancellations</a>${curSelect()}<button class="linkbtn" style="color:inherit" data-act="cookie-open">Cookie settings</button><a href="#/admin">Staff login</a></span></div></div>`);
+  <div class="foot-bottom"><span>© ${new Date().getFullYear()} ${set('legal_name') || set('business_name')}. Developed by <a href="https://www.cyberjayainvest.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Cyberjaya Investments</a></span><span class="row"><a href="#/privacy">Privacy</a><a href="#/terms">Terms, refunds and cancellations</a>${curSelect()}<button class="linkbtn" style="color:inherit" data-act="cookie-open">Cookie settings</button><a href="#/admin">Staff login</a></span></div></div>`);
 }
 function setFab(msg) { const f = $('#fab'); f.href = waLink(msg); f.innerHTML = String(icon('whatsapp')); }
 const pageHead = (kicker, title, lead, crumbs) => html`<header class="page-head"><div class="wrap">
@@ -970,7 +978,7 @@ function pageHome() {
   const featured = [...S.services].sort((a, b) => (!!safeUrl(b.image_url)) - (!!safeUrl(a.image_url))).slice(0, S.services.length >= 9 ? 9 : Math.min(6, S.services.length));
   const specials = S.menu.filter(m => m.is_special).concat(S.menu.filter(m => !m.is_special)).slice(0, 3);
   return html`<section class="hero" aria-label="Welcome">${imgs.map((u, i) => html`<img class="slide ${i === 0 ? 'on' : ''}" src="${u}" alt="" ${i === 0 ? raw('fetchpriority="high"') : raw('loading="lazy"')}>`)}
-    <div class="wrap hero-inner"><span class="kicker">${set('hero_eyebrow')}</span><span class="script">${set('tagline').split('.')[0]}</span>
+    <div class="wrap hero-inner"><span class="kicker">${set('hero_eyebrow')}</span>${(() => { const ph = set('tagline').split('.').map(x => x.trim()).filter(Boolean); return ph.length > 1 ? html`<span class="script tag-rot" role="text" aria-label="${set('tagline')}">${ph.map((x, i) => html`<span aria-hidden="true" style="animation-duration:${ph.length * 3.2}s;animation-delay:${i * 3.2}s">${x}.</span>`)}</span>` : html`<span class="script">${set('tagline')}</span>`; })()}
       <h1 tabindex="-1">${set('hero_title')}</h1><p class="lead">${set('hero_subtitle')}</p>
       <div class="row"><a class="btn gold" href="#/book">Book your visit</a><a class="btn light" href="${waLink()}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} WhatsApp us</a></div></div>
     ${imgs.length > 1 ? html`<div class="dots" role="group" aria-label="Slideshow">${imgs.map((_, i) => html`<button data-act="slide" data-i="${i}" aria-label="Show photo ${i + 1}" aria-current="${tf(i === 0)}"></button>`)}</div>` : ''}</section>
@@ -1000,6 +1008,21 @@ function pageHome() {
     <div class="strip">${S.gallery.slice(0, 6).map(x => html`<a href="#/gallery" aria-label="${x.caption || 'Gallery photo'}"><img src="${safeUrl(x.image_url)}" alt="" loading="lazy"></a>`)}</div></section>` : ''}
 `;
 }
+function startCollage() {
+  clearInterval(heroTimer);
+  const imgs = $$('.collage img'), pool = S.gallery.filter(x => x.media_type !== 'video').map(x => safeUrl(x.image_url)).filter(Boolean);
+  if (!imgs.length || pool.length <= imgs.length) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let next = imgs.length, turn = 0;
+  heroTimer = setInterval(() => {
+    if (document.hidden) return;
+    const el = imgs[turn++ % imgs.length], u = pool[next++ % pool.length];
+    if (!el.isConnected) { clearInterval(heroTimer); return; }
+    const pre = new Image();
+    pre.onload = () => { if (calm) { el.src = u; return; } el.classList.add('fade'); setTimeout(() => { el.src = u; el.classList.remove('fade'); }, 700); };
+    pre.src = u;
+  }, 4000);
+}
 function startHero() {
   clearInterval(heroTimer);
   const slides = $$('.hero .slide');
@@ -1024,13 +1047,14 @@ function maybePopupAd() {
 }
 
 function pageAbout() {
-  const why = pairs('why_choose'), g = S.gallery.map(x => safeUrl(x.image_url)).filter(Boolean);
+  const why = pairs('why_choose'), vals = lines('core_values'), g = S.gallery.filter(x => x.media_type !== 'video').map(x => safeUrl(x.image_url)).filter(Boolean);
   return html`${pageHead('About Grand Bay Resort', 'Our story', set('tagline'), [[0, 'Our story']])}
   <section style="padding-top:30px"><div class="wrap split">
     <div class="reveal"><h2>How it began</h2><p class="lead" style="white-space:pre-line">${set('about_story')}</p>${set('about_environment') ? html`<h3 style="margin-top:28px">The garden</h3><p class="muted" style="white-space:pre-line">${set('about_environment')}</p>` : ''}</div>
     <div class="collage reveal">${g[0] ? html`<img src="${g[0]}" alt="The lapa at Grand Bay Resort" loading="lazy">` : ''}${g[1] ? html`<img src="${g[1]}" alt="Poolside at Grand Bay Resort" loading="lazy">` : ''}</div></div></section>
   <section class="alt"><div class="wrap grid g2"><div class="reveal"><span class="kicker">Our vision</span><p style="font:500 1.6rem/1.4 var(--serif);color:var(--forest)">${set('vision')}</p></div>
-    <div class="reveal"><span class="kicker">Our mission</span><p style="font:500 1.6rem/1.4 var(--serif);color:var(--forest)">${set('mission')}</p></div></div></section>
+    <div class="reveal"><span class="kicker">Our mission</span><p style="font:500 1.6rem/1.4 var(--serif);color:var(--forest)">${set('mission')}</p></div>
+    ${vals.length ? html`<div class="reveal" style="grid-column:1/-1"><span class="kicker">Our values</span><p style="font:500 1.4rem/1.4 var(--serif);color:var(--forest);margin:0">${vals.join('  ·  ')}</p></div>` : ''}</div></section>
   ${why.length ? html`<section><div class="wrap">${secHead('Why Grand Bay Resort', 'Reasons guests return', '')}
     <ol class="grid g4" style="list-style:none;padding:0;margin:0">${why.map(([t, d], i) => html`<li class="reveal"><span style="font:600 2rem/1 var(--sans);color:var(--brass)">${String(i + 1).padStart(2, '0')}</span><h3 style="margin-top:12px">${t}</h3><p class="muted" style="margin:0">${d || ''}</p></li>`)}</ol></div></section>` : ''}
   ${set('management_intro') ? html`<section style="padding-top:0"><div class="wrap"><span class="kicker">Our team</span><p class="lead" style="white-space:pre-line">${set('management_intro')}</p></div></section>` : ''}`;
@@ -1371,7 +1395,11 @@ function emailIssue(e) {
 /* Price estimate from the room rate, package or experience price */
 function estimate(s, p, guests, n, room) {
   const g = Math.max(1, Number(guests) || 1), nn = Math.max(1, Number(n) || 1);
-  if (room && room.rate != null) return { amount: Number(room.rate) * nn, text: `${money(room.rate)} a night × ${nn} night(s)` };
+  if (room && room.rate != null) {
+    const base = Math.min(...((typeof A !== 'undefined' && A.rooms) || []).filter(r => r.rate != null).map(r => Number(r.rate)), Number(room.rate));
+    const night = p && p.price != null && s.stay_mode ? Number(p.price) + Math.max(0, Number(room.rate) - base) : Number(room.rate);
+    return { amount: night * nn, text: `${money(night)} a night × ${nn} night(s)` };
+  }
   const price = p && p.price != null ? Number(p.price) : s.price_from != null ? Number(s.price_from) : null;
   if (price == null) return null;
   const unit = (p ? p.price_note : s.price_unit) || '', parts = [];
@@ -1401,7 +1429,7 @@ function addrLines() { const name = String(set('business_name') || '').trim().to
 function printDoc(body) {
   const logo = safeUrl(set('logo_url'));
   const p = $('#print-area');
-  p.innerHTML = String(html`<div class="doc"><header class="doc-head">${logo ? html`<img src="${logo}" alt="">` : logoSvg()}<div class="doc-biz"><b>${set('business_name')}</b>\n${addrLines().join('\n')}\n${phones().join(' | ')}${set('email') ? '\n' + set('email') : ''}</div></header>${body}<footer class="doc-foot"><span>${set('receipt_footer')}</span><span class="doc-qr" aria-hidden="true"></span></footer></div>`);
+  p.innerHTML = String(html`<div class="doc"><header class="doc-head">${logo ? html`<img src="${logo}" alt="">` : logoSvg()}<div class="doc-biz"><b>${set('business_name')}</b>${set('legal_name') ? '\n' + set('legal_name') : ''}\n${addrLines().join('\n')}\n${phones().join(' | ')}${set('email') ? '\n' + set('email') : ''}</div></header>${body}<footer class="doc-foot"><span>${set('receipt_footer')}</span><span class="doc-qr" aria-hidden="true"></span></footer></div>`);
   const doc = $('.doc', p), title = $('h1', doc)?.textContent.trim() || '', no = $('.doc-no', doc)?.textContent.trim() || '';
   const ref = (doc.textContent.match(/GB-[A-Z0-9]{8}/) || [])[0];
   const text = [set('business_name'), `${title}: ${no}`, ref && !no.includes(ref) ? `Booking ${ref}` : '', phones()[0] ? `Questions: ${phones()[0]}` : '', location.origin + location.pathname].filter(Boolean).join('\n');
@@ -2166,7 +2194,7 @@ ADM.enquiries = async () => {
       <td class="small">${fmtDT(e.created_at)}<br>${slaCell(e)}</td><td><b>${e.name}</b><br><span class="muted small">${e.phone}${e.email ? html`<br>${e.email}` : ''}</span></td>
       <td style="min-width:260px">${e.services?.name ? html`${pill('info', e.services.name)} ` : ''}${e.subject ? html`<b>${e.subject}</b><br>` : ''}<span style="white-space:pre-line">${e.message}</span>${e.admin_notes ? html`<br><span class="faint small">Note: ${e.admin_notes}</span>` : ''}</td>
       <td><select data-change="enq-status" data-id="${e.id}" aria-label="Status for ${e.name}" style="min-width:140px">${[['new', 'New'], ['in_progress', 'In progress'], ['closed', 'Closed']].map(([v, l]) => html`<option value="${v}" ${e.status === v ? 'selected' : ''}>${l}</option>`)}</select></td>
-      <td><div class="row">${digits(e.phone) ? html`<a class="icon-btn" data-act="enq-reply" data-id="${e.id}" data-via="whatsapp" style="width:34px;height:34px;color:var(--wa)" href="https://wa.me/${digits(e.phone)}?text=${encodeURIComponent(`Hello ${firstName(e.name)}, thank you for contacting ${set('business_name')}. `)}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ${e.name}">${icon('whatsapp')}</a>` : ''}
+      <td><div class="row">${digits(e.phone) ? html`<a class="icon-btn" data-act="enq-reply" data-id="${e.id}" data-via="whatsapp" style="width:34px;height:34px;color:var(--wa)" href="https://wa.me/${digits(e.phone)}?text=${encodeURIComponent(set('whatsapp_reply_template') ? fillTpl(set('whatsapp_reply_template'), { name: firstName(e.name), business: set('business_name') }) : `Hello ${firstName(e.name)}, thank you for contacting ${set('business_name')}. `)}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ${e.name}">${icon('whatsapp')}</a>` : ''}
         ${e.email ? html`<a class="icon-btn" data-act="enq-reply" data-id="${e.id}" data-via="email" style="width:34px;height:34px" href="${raw(esc(`mailto:${encodeURIComponent(e.email)}?subject=${encodeURIComponent('Re: ' + (e.subject || 'Your enquiry'))}`))}" aria-label="Email ${e.name}">${icon('mail')}</a>` : ''}
         ${e.responded_at ? '' : html`<button class="btn xs ghost" data-act="enq-reply" data-id="${e.id}" data-via="phone">Called</button>`}<button class="icon-btn" style="width:34px;height:34px" data-act="enq-note" data-id="${e.id}" aria-label="Add a note">${icon('edit')}</button>
         ${can(CAT) ? html`<button class="icon-btn" style="width:34px;height:34px" data-act="enq-del" data-id="${e.id}" aria-label="Delete enquiry">${icon('trash')}</button>` : ''}</div></td></tr>`)}</tbody></table></div>`
@@ -3226,7 +3254,14 @@ async function maintForm(roomId) {
 }
 
 /* Booking file: purpose, payment proofs, invoices, receipts and welcome message */
+function fillTpl(t, v) { return String(t || '').replace(/\{(\w+)\}/g, (m, k) => v[k] ?? ''); }
 function welcomeText(b) {
+  const tpl = set('whatsapp_confirm_template');
+  if (tpl) {
+    const t = A.file && A.file.b && A.file.b.id === b.id ? fileTotals() : null;
+    const pay = t ? (t.total > 0 && t.bal <= 0 ? 'Paid in full' : t.paid > 0 ? `Deposit received, balance ${pm(t.bal)}` : 'Awaiting deposit') : (b.status === 'confirmed' ? 'Confirmed' : '');
+    return fillTpl(tpl, { name: firstName(b.customer_name), reference: b.reference, date: fmtDate(b.booking_date) + (b.end_date ? ' to ' + fmtDate(b.end_date) : ''), time: b.start_time ? String(b.start_time).slice(0, 5) : (b.end_date ? 'Check-in from ' + set('checkin_time', '14:00') : ''), guests: b.guests || '', service: (b.services && b.services.name) || svcName(b.service_id), payment: pay, business: set('business_name') });
+  }
   const svc = (b.services && b.services.name) || svcName(b.service_id), stay = !!b.end_date;
   return `Hello ${firstName(b.customer_name)}, welcome to ${set('business_name')}! Your booking ${b.reference} for ${svc} on ${fmtDate(b.booking_date)}${b.start_time ? ' at ' + String(b.start_time).slice(0, 5) : ''} is confirmed.${stay ? ` Check-in is from ${set('checkin_time', '14:00')} and check-out is by ${set('checkout_time', '10:00')}.` : ''} ${set('welcome_note')} We look forward to welcoming you.`;
 }
@@ -3813,6 +3848,7 @@ async function render() {
   const md = document.querySelector('meta[name=description]'); if (md && svc && pg === 'services') md.content = `${svc.name} at ${name}: ${svc.tagline}`;
   $$('.reveal', main).forEach(el => io ? io.observe(el) : el.classList.add('in'));
   if (pg === '') { startHero(); maybePopupAd(); }
+  if (pg === 'about') startCollage();
   if (pg === 'book' && B.step === 2) loadAvail();
   window.scrollTo(0, 0); onScroll();
   const h1 = $('h1', main); if (h1 && document.activeElement !== document.body) h1.focus({ preventScroll: true });
