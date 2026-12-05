@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-sE98bLIK+DGI1DTuGFZuRM7WQbWf9hndZUtP06PARfI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-zN/72AiK+QgBW/48IcjrAn86gdJvr42nCOG73gm69hU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
-<meta name="theme-color" content="#1f3d2b">
+<meta name="theme-color" content="#4a2e1f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Grand Bay Botanical Gardens &amp; Resort">
 <meta property="og:description" content="Experience Nature. Celebrate Life. Create Memories. A garden venue, spa, restaurant and pool 25 km from Gaborone.">
@@ -21,21 +21,22 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness","TouristAttraction","EventVenue"],"name":"Grand Bay Botanical Gardens & Resort","description":"Botanical garden, events venue, spa, restaurant and leisure resort in Fikeng, along the Boatle Mmankgodi Road, about 25 km from Gaborone, Botswana.","address":{"@type":"PostalAddress","streetAddress":"Boatle Mmankgodi Road","addressLocality":"Fikeng","addressRegion":"Kweneng","addressCountry":"BW"},"telephone":["+26773933993","+26771789213"],"image":"https://cvopffgpgbjlokmoegld.supabase.co/storage/v1/object/public/media/site/press-gardens.jpg","sameAs":["https://www.instagram.com/grand.baybotanicalgardens/"]}</script>
 <style>
 :root{
-  --cream:#f6f1e6;--paper:#fffdf8;--sand:#ebe2cf;--sand-2:#ddd0b5;
-  --forest:#1f3d2b;--forest-2:#2d5940;--moss:#6f8f5f;--sage:#dfe7d6;
-  --brass:#6b4f1d;--brass-2:#d4b680;--ink:#141b17;--muted:#3e4a43;--faint:#525e57;
-  --line:rgba(31,61,43,.18);--line-2:rgba(31,61,43,.34);
+  --primary:#4a2e1f;--accent:#c3b091;--secondary:#1d3557;
+  --cream:color-mix(in srgb,var(--accent) 13%,#fff);--paper:#fffdf9;--sand:color-mix(in srgb,var(--accent) 32%,#fff);--sand-2:color-mix(in srgb,var(--accent) 50%,#fff);
+  --forest:var(--primary);--forest-2:color-mix(in srgb,var(--primary) 78%,#fff);--moss:color-mix(in srgb,var(--accent) 68%,#000);--sage:color-mix(in srgb,var(--accent) 22%,#fff);
+  --brass:color-mix(in srgb,var(--accent) 46%,#000);--brass-2:var(--accent);--navy:var(--secondary);--ink:#1e1612;--muted:#463b34;--faint:#574b43;
+  --line:color-mix(in srgb,var(--primary) 18%,transparent);--line-2:color-mix(in srgb,var(--primary) 34%,transparent);
   --rose:#b5483d;--amber:#b7791f;--sky:#2f6f8f;--wa:#1faa59;
   --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--script:'Great Vibes',cursive;--sans:'Libre Franklin',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
   --r:2px;--r-sm:2px;--max:1240px;--gut:clamp(16px,4vw,40px);
-  --shadow:0 40px 70px -50px rgba(20,35,26,.55);--shadow-sm:none;
+  --shadow:0 40px 70px -50px color-mix(in srgb,var(--primary) 70%,transparent);--shadow-sm:none;
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;scroll-padding-top:90px}
 body{margin:0;background:var(--cream);color:var(--ink);font:400 16.5px/1.7 var(--sans);overflow-x:hidden}
 img,video{max-width:100%;display:block}
-a{color:var(--forest-2)}
+a{color:var(--secondary)}
 a:hover{color:var(--brass)}
 h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0 0 .45em;color:var(--forest);letter-spacing:-.005em}
 h1{font-size:clamp(2.3rem,5.2vw,4.2rem)}
@@ -62,7 +63,7 @@ p{margin:0 0 1em}
 .btn:hover{background:var(--forest-2);color:#fff;transform:translateY(-1px)}
 .btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
 .btn.gold{background:var(--brass);border-color:var(--brass)}.btn.gold:hover{background:#8f6e3c}
-.btn.ghost{background:transparent;color:var(--forest);border-color:var(--line-2)}.btn.ghost:hover{border-color:var(--forest);background:rgba(31,61,43,.05);color:var(--forest)}
+.btn.ghost{background:transparent;color:var(--forest);border-color:var(--line-2)}.btn.ghost:hover{border-color:var(--forest);background:color-mix(in srgb,var(--primary) 5%,transparent);color:var(--forest)}
 .btn.light{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.7);backdrop-filter:blur(4px)}.btn.light:hover{background:#fff;color:var(--forest)}
 .btn.wa{background:var(--wa);border-color:var(--wa)}.btn.wa:hover{background:#178a48}
 .btn.danger{background:var(--rose);border-color:var(--rose)}
@@ -89,8 +90,8 @@ body.has-hero:not(.scrolled) .announce+.site-header{top:auto}
 .menu-btn{display:none;background:transparent;color:inherit;border-color:currentColor}
 @media (max-width:1100px){
   .menu-btn{display:inline-grid}
-  .nav-links{position:fixed;inset:0 0 0 auto;width:min(86vw,360px);flex-direction:column;gap:0;padding:96px 28px 28px;background:var(--forest);color:#f6f1e6;transform:translateX(100%);transition:transform .3s;z-index:-1;box-shadow:-20px 0 60px rgba(0,0,0,.25)}
-  .nav-links.open{transform:none}
+  .nav-links{position:fixed;inset:0 0 0 auto;width:min(86vw,360px);flex-direction:column;gap:0;padding:96px 28px 28px;background:var(--navy);color:#f6f1e6;transform:translateX(100%);visibility:hidden;transition:transform .3s,visibility 0s .3s;z-index:-1;box-shadow:-20px 0 60px rgba(0,0,0,.25)}
+  .nav-links.open{transform:none;visibility:visible;transition:transform .3s}
   .nav-links a{padding:16px 4px;font-size:.9rem;border-bottom:1px solid rgba(255,255,255,.12)!important;color:#f6f1e6}
   .nav .hide-m{display:none}
   .m-only{display:block!important}
@@ -166,7 +167,7 @@ section{padding:clamp(40px,5.5vw,76px) 0}
 .exp:first-child .cap h3{font-size:clamp(1.9rem,3vw,2.6rem)}
 .exp .cap p{margin:0;color:rgba(255,255,255,.85);font-size:.95rem}
 .exp .cap .price{color:#ecd9b0;font-family:var(--serif);font-size:1.15rem;margin-top:8px;display:block}
-.art{display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#3d6b4f,#1f3d2b 70%)}
+.art{display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,var(--forest-2),var(--forest) 70%)}
 .art .ic{width:30%;max-width:84px;height:auto;color:rgba(236,217,176,.85);stroke-width:1.1}
 
 /* Generic cards */
@@ -271,7 +272,7 @@ section{padding:clamp(40px,5.5vw,76px) 0}
 input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line-2);border-radius:var(--r-sm);padding:12px 14px;min-height:50px;transition:border-color .2s,box-shadow .2s}
 textarea{min-height:120px;resize:vertical}
 select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--forest) 50%),linear-gradient(135deg,var(--forest) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 4px rgba(31,61,43,.1)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 10%,transparent)}
 input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--forest);flex:none;margin:3px 0 0}
 [aria-invalid=true]{border-color:var(--rose)!important}
 .err{color:var(--rose);font-size:.9rem}
@@ -321,7 +322,7 @@ input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--fore
 .day{all:unset;box-sizing:border-box;aspect-ratio:1;display:grid;place-items:center;font-weight:500;cursor:pointer;position:relative;min-height:36px;color:var(--ink)}
 .day:hover:not([disabled]){background:var(--sage)}
 .day:focus-visible{outline:2px solid var(--brass)}
-.day[disabled]{color:#7d857f;cursor:not-allowed;background:repeating-linear-gradient(135deg,transparent 0 4px,rgba(31,61,43,.05) 4px 6px)}
+.day[disabled]{color:#7d857f;cursor:not-allowed;background:repeating-linear-gradient(135deg,transparent 0 4px,color-mix(in srgb,var(--primary) 5%,transparent) 4px 6px)}
 .day.full,.day.blocked{text-decoration:line-through;color:#9b3a30}
 .day.limited::after{content:"";position:absolute;bottom:4px;width:5px;height:5px;border-radius:50%;background:var(--amber)}
 .day.today{box-shadow:inset 0 0 0 1px var(--line-2)}
@@ -345,6 +346,37 @@ input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--fore
 .hours{display:grid;grid-template-columns:1fr auto;gap:8px 18px;margin:0}
 .hours dt{color:var(--muted)}.hours dd{margin:0;font-weight:500}
 .band .hours dt{color:rgba(239,230,210,.75)}
+/* Menu book: paper pages that turn */
+.mbook{perspective:1600px}
+.mb-page{background:var(--paper);box-shadow:inset 14px 0 20px -18px rgba(0,0,0,.35);padding:4px 14px 10px;transform-origin:left center}
+.mb-page.turn-n{animation:pageN .55s ease-out}
+.mb-page.turn-p{animation:pageP .55s ease-out}
+@keyframes pageN{from{transform:rotateY(-70deg);opacity:.2}to{transform:none;opacity:1}}
+@keyframes pageP{from{transform:rotateY(70deg);opacity:.2;transform-origin:right center}to{transform:none;opacity:1}}
+.mi-img{flex:none;padding:0;border:0;background:none;cursor:zoom-in}
+.mi-img img{width:78px;height:78px;object-fit:cover;display:block}
+.mi-act{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;min-height:34px}
+.mo-q{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
+.mo-q b{min-width:1.4em;text-align:center}
+.mo-b{width:34px;height:34px;display:inline-grid;place-items:center;border:1px solid var(--line-2);background:var(--paper);color:var(--forest);cursor:pointer}
+.mo-tray{position:sticky;bottom:10px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:10px 14px;background:var(--forest);color:#fff;box-shadow:var(--shadow)}
+.mo-tray[hidden]{display:none}
+@media (max-width:480px){.mb-page{padding:4px 8px 8px}.menu-item .mt{flex-wrap:wrap;column-gap:8px}}
+/* Menu book */
+.mb-top{display:grid;gap:12px;margin-bottom:8px}
+.mb-tabs{display:flex;gap:4px 18px;overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid var(--line);padding-bottom:2px}
+.mb-tabs button{flex:none;background:none;border:0;border-bottom:2px solid transparent;padding:8px 0;font:500 .9rem/1.2 var(--sans);color:var(--muted);cursor:pointer}
+.mb-tabs button[aria-pressed=true]{color:var(--forest);border-bottom-color:var(--brass)}
+.mb-page h3{font-size:1.7rem;margin:14px 0 4px}
+.mb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px}
+@media (max-width:760px){.mb-grid{grid-template-columns:1fr}}
+.mb-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+.mb-count{font-size:.9rem;color:var(--faint);white-space:nowrap}
+@media (max-width:480px){.mb-t{display:none}.mb-nav .btn{min-width:44px;justify-content:center}}
+.foot-legal .linkbtn{text-decoration:none}
+
+.mi-photo{font-size:.875rem;color:var(--secondary);text-decoration:underline}
+.menu-item[hidden],.mb-page[hidden],.mb-nav[hidden]{display:none}
 .menu-sec h3{font-size:1.9rem;border-bottom:1px solid var(--line);padding-bottom:10px;margin-top:10px}
 .menu-item{display:flex;gap:16px;padding:16px 0;border-bottom:1px dashed var(--line)}
 .menu-item img{width:78px;height:78px;object-fit:cover;flex:none}
@@ -354,7 +386,7 @@ input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--fore
 .menu-item p{margin:2px 0 0;color:var(--muted);font-size:.93rem}
 
 /* Footer */
-.site-footer{background:var(--forest);color:#d9d0bb;padding:48px 0 96px}
+.site-footer{background:var(--navy);color:#d9d0bb;padding:48px 0 96px}
 .site-footer .logo{color:#f3e7cc;margin-bottom:16px}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:36px}
 .foot-grid h4{font:italic 500 1.3rem/1 var(--serif);color:var(--brass-2);margin-bottom:16px}
@@ -389,8 +421,8 @@ dialog::backdrop{background:rgba(15,28,20,.55);backdrop-filter:blur(3px)}
 .m-body{padding:24px}
 dialog.ad-pop .m-head{position:absolute;border:0;background:transparent;right:0;left:auto;padding:12px}
 dialog.ad-pop .m-head h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.lightbox{width:min(96vw,1100px);background:#0f1a14}
-.lightbox .m-head{background:#0f1a14;border-color:rgba(255,255,255,.1)}
+.lightbox{width:min(96vw,1100px);background:color-mix(in srgb,var(--secondary) 55%,#000)}
+.lightbox .m-head{background:color-mix(in srgb,var(--secondary) 55%,#000);border-color:rgba(255,255,255,.1)}
 .lightbox .m-head h2{color:#fff;font-size:1.2rem}
 .lightbox .m-body{padding:0;display:grid;place-items:center}
 .lightbox img,.lightbox video{max-height:76vh;width:auto;margin:auto}
@@ -408,14 +440,14 @@ dialog.ad-pop .m-head h2{position:absolute;width:1px;height:1px;overflow:hidden;
 body.is-admin .site-header,body.is-admin .site-footer,body.is-admin .fab,body.is-admin .announce{display:none}
 body.is-admin{font-size:15px;background:#f3efe5}
 .adm{display:grid;grid-template-columns:256px minmax(0,1fr);min-height:100vh}
-.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--forest);color:#e6dcc5;padding:20px 14px;display:flex;flex-direction:column;gap:2px}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--navy);color:#e6dcc5;padding:20px 14px;display:flex;flex-direction:column;gap:2px}
 .side .logo{color:#f3e7cc;margin:0 8px 18px}
 .side .logo svg{height:50px}
 .side h5{font:italic 500 1.05rem/1 var(--serif);color:var(--brass-2);margin:18px 12px 6px}
 .side a{display:flex;gap:10px;align-items:center;padding:9px 12px;color:#e6dcc5;font-weight:500;font-size:.93rem;text-decoration:none}
 .side a:hover{background:rgba(255,255,255,.07);color:#fff}
-.side a[aria-current=page]{background:#f6f1e6;color:#1f3d2b;font-weight:600}
-.side a[aria-current=page] .ic{color:#1f3d2b}
+.side a[aria-current=page]{background:#f6f1e6;color:var(--forest);font-weight:600}
+.side a[aria-current=page] .ic{color:var(--forest)}
 .side .count{margin-left:auto;background:var(--brass-2);color:var(--forest);border-radius:999px;font-size:.875rem;font-weight:700;padding:1px 8px}
 .side-foot{margin-top:auto;padding:14px 12px 4px;border-top:1px solid rgba(255,255,255,.14);font-size:.875rem}
 .side-foot .btn.ghost{color:#e6dcc5;border-color:rgba(255,255,255,.3)}
@@ -453,7 +485,7 @@ body.is-admin .field{margin-bottom:12px}
 .mcal .dow{font-size:.875rem;color:var(--muted);padding:2px 4px}
 .mcal .cell{background:#f8f4ea;min-height:84px;padding:3px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .mcal .cell.out{background:transparent}
-.mcal .cell.today{background:#e7eee2}
+.mcal .cell.today{background:var(--sage)}
 .mcal .dn{font-size:.875rem;color:var(--muted)}
 .cb{all:unset;box-sizing:border-box;cursor:pointer;display:block;font-size:.875rem;line-height:1.3;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .cb:focus-visible{outline:2px solid var(--brass)}
@@ -598,27 +630,27 @@ body.is-admin .cookie{display:none}
 .mcal .cell:hover .cell-add,.cell-add:focus-visible{opacity:1;background:var(--paper)}
 .rb td{padding:0;height:26px}
 .rb td:first-child{padding:3px 6px}
-.rb th.tday{background:#e1ead9}.rb th.wknd{color:var(--brass)}
+.rb th.tday{background:var(--sage)}.rb th.wknd{color:var(--brass)}
 .cell-new{all:unset;cursor:pointer;display:block;width:100%;height:26px;min-width:22px}
-.cell-new:hover,.cell-new:focus-visible{background:#eef3ea;outline:1px dashed var(--moss);outline-offset:-2px}
+.cell-new:hover,.cell-new:focus-visible{background:var(--sage);outline:1px dashed var(--moss);outline-offset:-2px}
 .rb td .linkbtn{display:block;padding:4px 2px;text-decoration:none;font-weight:600;min-height:18px}
 .est{background:#f6f1e6;padding:10px 12px;margin-bottom:12px}
 .choice{border:1px solid var(--line);padding:10px 12px;margin:0 0 12px}
 .doc{font:14px/1.5 var(--sans);color:#1c2420;max-width:760px;margin:0 auto}
-.doc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:12px;margin-bottom:16px;color:#1f3d2b;border-bottom:1px solid #c9bfa8}
+.doc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:12px;margin-bottom:16px;color:var(--forest);border-bottom:1px solid #c9bfa8}
 .doc-head svg{height:74px;width:auto}.doc-head img{height:70px}
 .doc-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
 .doc-qr{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px}
 .doc-qr svg{width:22mm;height:22mm}
-.doc-qr small{font-size:8pt;color:#5d6a61}
+.doc-qr small{font-size:8pt;color:var(--faint)}
 .doc-biz{text-align:right;font-size:14px;white-space:pre-line}
 .doc h1{font-size:26px;margin:0 0 2px}
-.doc .doc-no{margin:0 0 10px;color:#5d6a61}
+.doc .doc-no{margin:0 0 10px;color:var(--faint)}
 .doc table{width:100%;border-collapse:collapse;margin:12px 0}
 .doc th,.doc td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left;background:none}
 .doc .num{text-align:right}
 .doc-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin:8px 0}
-.doc-foot{margin-top:26px;font-size:14px;color:#5d6a61}
+.doc-foot{margin-top:26px;font-size:14px;color:var(--faint)}
 @media print{body>*:not(#print-area){display:none!important}#print-area{display:block!important}body{background:#fff}@page{margin:14mm}}
 /* Compact layout */
 section{padding:clamp(26px,3.2vw,46px) 0}
@@ -643,6 +675,9 @@ section{padding:clamp(26px,3.2vw,46px) 0}
 .foot-contact .socials{display:inline-flex;gap:8px;margin:0}
 .foot-hours{margin:10px 0 0;color:#ece3cf;opacity:.85}
 .foot-bottom{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14)}
+.foot-bottom{align-items:center;font-size:.875rem}
+.foot-legal{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
+.foot-legal a,.foot-bottom a{text-decoration:none}.foot-legal a:hover,.foot-bottom a:hover{text-decoration:underline}
 @media (max-width:700px){.foot-top{flex-direction:column;align-items:flex-start}}
 /* Compact booking calendar */
 .cal{max-width:420px;padding:10px 12px}
@@ -775,6 +810,7 @@ const ICONS = {
   download:'<path d="M12 4v11M7 10l5 5 5-5M4 20h16"/>',
   upload:'<path d="M12 20V9M7 13l5-5 5 5M4 4h16"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
+  minus:'<path d="M5 12h14"/>',
   edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
   trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
   search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
@@ -829,10 +865,15 @@ const waLink = (msg, num) => { const d = String(num ?? set('whatsapp')).replace(
 const telHref = p => 'tel:' + String(p).replace(/[^\d+]/g, '');
 const mapsQ = () => encodeURIComponent(set('map_query', set('business_name')));
 
+function applyTheme() {
+  const r = document.documentElement.style, hex = v => /^#[0-9a-f]{6}$/i.test(String(v || '').trim()) ? String(v).trim() : '';
+  [['brand_primary', '--primary'], ['brand_accent', '--accent'], ['brand_secondary', '--secondary']].forEach(([k, v]) => { const c = hex(set(k)); if (c) r.setProperty(v, c); else r.removeProperty(v); });
+  const m = document.querySelector('meta[name=theme-color]'), p = hex(set('brand_primary')); if (m && p) m.content = p;
+}
 async function loadSettings() {
   const { data, error } = await sb.from('settings').select('key,value');
   if (error) throw error;
-  S.settings = Object.fromEntries(data.map(r => [r.key, r.value]));
+  S.settings = Object.fromEntries(data.map(r => [r.key, r.value])); applyTheme();
 }
 async function loadPublic() {
   const t = todayISO();
@@ -849,7 +890,7 @@ async function loadPublic() {
   ]);
   const bad = q.find(r => r.error);
   if (bad) throw bad.error;
-  S.settings = Object.fromEntries(q[0].data.map(r => [r.key, r.value]));
+  S.settings = Object.fromEntries(q[0].data.map(r => [r.key, r.value])); applyTheme();
   [S.services, S.packages, S.promos, S.gallery, S.menu, S.faqs, S.testimonials, S.ads] = q.slice(1).map(r => r.data);
   S.loaded = true;
 }
@@ -910,13 +951,11 @@ function renderChrome(path) {
     ${curSelect('hide-m')}<a class="btn gold sm" href="#/book">Book now</a>
     <button class="icon-btn menu-btn" data-act="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">${icon('menu')}</button></nav>`);
   const socials = [['instagram_url', 'instagram', 'Instagram'], ['facebook_url', 'facebook', 'Facebook'], ['tiktok_url', 'tiktok', 'TikTok']].filter(s => safeUrl(set(s[0])));
-  const addr1 = addrLines().join(', ');
+  const ph = phones()[0], legal = String(set('legal_name') || set('business_name')).split(/ trading as /i)[0];
   $('#ftr').innerHTML = String(html`<div class="wrap"><div class="foot-top">
-    <div class="foot-brand">${logoHtml()}<span class="small">${addr1}</span></div>
-    <nav class="foot-links" aria-label="Footer"><a href="#/book">Make a booking</a><a href="#/packages">Packages &amp; pricing</a><a href="#/faq">FAQ</a><a href="https://www.google.com/maps/dir/?api=1&destination=${mapsQ()}" target="_blank" rel="noopener noreferrer">Get directions</a><a href="#/feedback">Share your feedback</a></nav>
-    <div class="foot-contact">${phones().map(p => html`<a href="${telHref(p)}">${p}</a>`)}${set('email') ? html`<a href="mailto:${set('email')}">${set('email')}</a>` : ''}<span class="socials">${socials.map(s => html`<a href="${safeUrl(set(s[0]))}" target="_blank" rel="noopener noreferrer" aria-label="${s[2]}">${icon(s[1])}</a>`)}</span></div></div>
-  ${pairs('hours').length ? html`<p class="foot-hours small">Open ${pairs('hours').map(([d, h]) => `${d}: ${h || ''}`).join('  |  ')}</p>` : ''}
-  <div class="foot-bottom"><span>© ${new Date().getFullYear()} ${set('legal_name') || set('business_name')}. Developed by <a href="https://www.cyberjayainvest.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Cyberjaya Investments</a></span><span class="row"><a href="#/privacy">Privacy</a><a href="#/terms">Terms, refunds and cancellations</a>${curSelect()}<button class="linkbtn" style="color:inherit" data-act="cookie-open">Cookie settings</button><a href="#/admin">Staff login</a></span></div></div>`);
+    <div class="foot-brand">${logoHtml()}</div>
+    <div class="foot-contact">${ph ? html`<a href="${telHref(ph)}">${ph}</a>` : ''}${set('email') ? html`<a href="mailto:${set('email')}">${set('email')}</a>` : ''}<span class="socials">${socials.map(s => html`<a href="${safeUrl(set(s[0]))}" target="_blank" rel="noopener noreferrer" aria-label="${s[2]}">${icon(s[1])}</a>`)}</span></div></div>
+  <div class="foot-bottom"><span>© ${new Date().getFullYear()} ${legal}</span><span class="foot-legal"><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><button class="linkbtn" style="color:inherit" data-act="cookie-open">Cookies</button><a href="#/admin">Staff login</a>${curSelect()}</span><span>Developed by <a href="https://www.cyberjayainvest.com/" target="_blank" rel="noopener noreferrer">Cyberjaya Investments</a></span></div></div>`);
 }
 function setFab(msg) { const f = $('#fab'); f.href = waLink(msg); f.innerHTML = String(icon('whatsapp')); }
 const pageHead = (kicker, title, lead, crumbs) => html`<header class="page-head"><div class="wrap">
@@ -1153,11 +1192,19 @@ function openLightbox(i) {
 }
 function pageRestaurant() {
   const specials = S.menu.filter(m => m.is_special), secs = [...new Set(S.menu.map(m => m.section))], r = svcBySlug('restaurant');
-  const item = m => html`<div class="menu-item">${safeUrl(m.image_url) ? html`<img src="${safeUrl(m.image_url)}" alt="" loading="lazy">` : ''}<div class="mi"><div class="mt"><span>${m.name}</span><span>${m.price != null ? money(m.price) : ''}</span></div>${m.description ? html`<p>${m.description}</p>` : ''}</div></div>`;
+  const item = m => { const u = safeUrl(m.image_url), q = MO.items[m.id] || 0;
+    return html`<div class="menu-item" data-mid="${m.id}">${u ? html`<button type="button" class="mi-img" data-act="menu-photo" data-src="${u}" data-name="${m.name}" aria-label="View photo of ${m.name}"><img src="${u}" alt="" loading="lazy"></button>` : ''}<div class="mi"><div class="mt"><span>${m.name}</span><span>${m.price != null ? money(m.price) : ''}</span></div>${m.description ? html`<p>${m.description}</p>` : ''}
+      <div class="mi-act">${u ? html`<button type="button" class="linkbtn mi-photo" data-act="menu-photo" data-src="${u}" data-name="${m.name}">View photo</button>` : ''}${m.price != null && Number(m.price) > 0 ? html`<span class="mo-q" data-q="${m.id}">${moQtyCtl(m.id, q)}</span>` : ''}</div></div></div>`; };
   return html`${pageHead('Dining', 'The restaurant and bar', set('restaurant_intro'), [[0, 'Dining']])}
   <section style="padding-top:30px"><div class="wrap book-grid">
     <div class="stack">${specials.length ? html`<div class="card pad" style="border-color:var(--brass)"><span class="kicker">This week</span><h2>Specials</h2>${specials.map(item)}</div>` : ''}
-      ${secs.length ? html`<div class="menu-sec">${secs.map(sec => html`<h3>${sec}</h3><div style="margin-bottom:26px">${S.menu.filter(m => m.section === sec).map(item)}</div>`)}</div>`
+      ${secs.length ? html`<div class="mbook card pad" data-page="0">
+        <div class="mb-top"><input type="search" data-menu-q placeholder="Search the menu, for example ribs" aria-label="Search the menu" maxlength="60">
+          <div class="mb-tabs" role="group" aria-label="Menu sections">${secs.map((sec, i) => html`<button type="button" data-act="mb-go" data-p="${i}" aria-pressed="${tf(i === 0)}">${sec}</button>`)}</div></div>
+        ${secs.map((sec, i) => html`<section class="mb-page" data-p="${i}" ${i ? raw('hidden') : ''}><h3>${sec}</h3><div class="mb-grid">${S.menu.filter(m => m.section === sec).map(item)}</div></section>`)}
+        <p class="mb-none muted" hidden>No dishes match your search.</p>
+        <div class="mo-tray" ${moCount() ? '' : raw('hidden')}>${moTray()}</div>
+        <div class="mb-nav"><button type="button" class="btn sm ghost" data-act="mb-go" data-p="prev" aria-label="Previous page">${icon('back')}<span class="mb-t"> Previous</span></button><span class="mb-count">Page 1 of ${secs.length}</span><button type="button" class="btn sm ghost" data-act="mb-go" data-p="next" aria-label="Next page"><span class="mb-t">Next page </span>${icon('arrow')}</button></div></div>`
         : html`<div class="empty">${icon('dish')}<p>Our menu is being updated. Ask us on WhatsApp for today's menu.</p></div>`}</div>
     <aside class="card pad sticky"><span class="kicker">Opening hours</span><p class="lead" style="color:var(--forest)">${set('restaurant_hours')}</p>
       <div class="stack">${r ? html`<a class="btn" style="width:100%" href="#/book?service=restaurant">Reserve a table</a>` : ''}<a class="btn wa" style="width:100%" href="${waLink(r ? r.whatsapp_message : 'Hello Grand Bay Resort, may I see your menu?')}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} Ask about the menu</a></div></aside></div></section>`;
@@ -1420,7 +1467,68 @@ function showCookie(force) {
   el.innerHTML = String(html`<p><b>Cookies and privacy</b><br>${set('cookie_notice', 'We use only essential cookies and browser storage to keep this website working.')}</p><p class="small"><a href="#/privacy">Read our privacy policy</a></p><div class="row"><button class="btn sm" data-act="cookie-accept">Accept</button><button class="btn sm ghost" data-act="cookie-essential">Essential only</button></div>`);
   el.hidden = false;
 }
+/* Menu order: kept in this browser tab only, sent to the restaurant on WhatsApp. */
+const MO = (() => { try { return JSON.parse(sessionStorage.getItem('gb_order')) || { items: {} }; } catch { return { items: {} }; } })();
+const moSave = () => { try { sessionStorage.setItem('gb_order', JSON.stringify(MO)); } catch {} };
+const moLines = () => Object.entries(MO.items).map(([id, q]) => ({ m: S.menu.find(x => x.id === id), q })).filter(x => x.m && x.q > 0);
+const moCount = () => moLines().reduce((a, x) => a + x.q, 0);
+const moTotal = () => moLines().reduce((a, x) => a + x.q * Number(x.m.price || 0), 0);
+function moQtyCtl(id, q) { return q ? html`<button type="button" class="mo-b" data-act="mo-qty" data-id="${id}" data-d="-1" aria-label="One less">${icon('minus')}</button><b aria-live="polite">${q}</b><button type="button" class="mo-b" data-act="mo-qty" data-id="${id}" data-d="1" aria-label="One more">${icon('plus')}</button>` : html`<button type="button" class="btn xs" data-act="mo-qty" data-id="${id}" data-d="1">${icon('plus')} Add</button>`; }
+function moTray() { const n = moCount(); return html`<span><b>${n} item${n === 1 ? '' : 's'}</b> · ${money(moTotal())}</span><button type="button" class="btn sm gold" data-act="mo-review">Review order</button>`; }
+function moRedraw(id) {
+  if (id) $$(`[data-q="${id}"]`).forEach(el => { el.innerHTML = String(moQtyCtl(id, MO.items[id] || 0)); });
+  const t = $('.mo-tray'); if (t) { t.hidden = !moCount(); t.innerHTML = String(moTray()); }
+}
+function moText(v) {
+  return [`Hello ${set('short_name', 'Grand Bay Resort')}, I would like to order:`, ...moLines().map(x => `${x.q} x ${x.m.name} (${moneyP(x.m.price)})`), `Total: ${moneyP(moTotal())}`,
+    v.when ? `For: ${v.when}` : '', v.name ? `Name: ${v.name}` : '', v.note ? `Note: ${v.note}` : ''].filter(Boolean).join('\n');
+}
+function moReview() {
+  const ls = moLines(); if (!ls.length) return;
+  openModal('Your order', html`<form data-form="menu-order" novalidate><table class="tbl"><tbody>${ls.map(x => html`<tr><td>${x.m.name}</td><td class="num"><span class="mo-q" data-q="${x.m.id}">${moQtyCtl(x.m.id, x.q)}</span></td><td class="num">${moneyP(x.q * Number(x.m.price))}</td></tr>`)}</tbody>
+    <tfoot><tr><th colspan="2">Total</th><th class="num" data-mo-total>${moneyP(moTotal())}</th></tr></tfoot></table>
+    <div class="form-grid" style="margin-top:12px"><div class="field"><label for="mo-n">Your name</label><input id="mo-n" name="name" maxlength="80" autocomplete="name"></div>
+    <div class="field"><label for="mo-w">When</label><select id="mo-w" name="when"><option>Eating in now</option><option>Takeaway</option><option>With my table booking</option></select></div>
+    <div class="field full"><label for="mo-x">Note for the kitchen</label><input id="mo-x" name="note" maxlength="200" placeholder="Allergies, sides, flavours"></div></div>
+    <p class="small muted">Prices are from our current menu. We confirm your order and any payment on WhatsApp.</p>
+    <div class="row end"><button type="button" class="btn ghost" data-act="mo-clear">Clear order</button><button class="btn wa" type="submit">${icon('whatsapp')} Send order on WhatsApp</button></div></form>`);
+}
+const MENU_FORMS = { 'menu-order': f => { const v = Object.fromEntries(new FormData(f)); window.open(waLink(moText(v)), '_blank', 'noopener'); toast('Your order is ready to send in WhatsApp.'); } };
+function menuGo(p) {
+  const bk = $('.mbook'); if (!bk) return;
+  const pages = $$('.mb-page', bk), n = pages.length, cur = Number(bk.dataset.page) || 0;
+  const to = p === 'next' ? (cur + 1) % n : p === 'prev' ? (cur - 1 + n) % n : Math.max(0, Math.min(n - 1, Number(p) || 0));
+  const q = $('[data-menu-q]', bk); if (q && q.value) { q.value = ''; menuSearch(''); }
+  bk.dataset.page = to;
+  pages.forEach((pg, i) => { pg.hidden = i !== to; pg.classList.remove('turn-n', 'turn-p'); });
+  if (to !== cur) { void pages[to].offsetWidth; pages[to].classList.add(p === 'prev' || (p !== 'next' && to < cur) ? 'turn-p' : 'turn-n'); }
+  $$('.mb-tabs button', bk).forEach((b, i) => b.setAttribute('aria-pressed', tf(i === to)));
+  $('.mb-tabs button[aria-pressed=true]', bk)?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  $('.mb-count', bk).textContent = `Page ${to + 1} of ${n}`;
+  if (bk.getBoundingClientRect().top < 0) bk.scrollIntoView({ block: 'start' });
+}
+let mbX = null;
+document.addEventListener('touchstart', e => { mbX = e.target.closest('.mb-page') ? e.touches[0].clientX : null; }, { passive: true });
+document.addEventListener('touchend', e => { if (mbX == null) return; const dx = e.changedTouches[0].clientX - mbX; mbX = null; if (Math.abs(dx) > 60) menuGo(dx < 0 ? 'next' : 'prev'); }, { passive: true });
+document.addEventListener('keydown', e => { if (!$('.mbook') || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || $('#modal')?.open) return; if (e.key === 'ArrowRight') menuGo('next'); else if (e.key === 'ArrowLeft') menuGo('prev'); });
+function menuSearch(v) {
+  const bk = $('.mbook'); if (!bk) return;
+  const q = String(v || '').trim().toLowerCase(), cur = Number(bk.dataset.page) || 0;
+  let hits = 0;
+  $$('.mb-page', bk).forEach((pg, i) => {
+    let any = 0;
+    $$('.menu-item', pg).forEach(it => { const ok = !q || it.textContent.toLowerCase().includes(q) || pg.querySelector('h3').textContent.toLowerCase().includes(q); it.hidden = !ok; any += ok; });
+    pg.hidden = q ? !any : i !== cur; hits += any;
+  });
+  $('.mb-none', bk).hidden = !q || hits > 0;
+  $('.mb-nav', bk).hidden = !!q;
+}
 const PUB_ACT = {
+  'mb-go': b => menuGo(b.dataset.p),
+  'mo-qty': b => { const id = b.dataset.id, m = S.menu.find(x => x.id === id); if (!m) return; MO.items[id] = Math.max(0, Math.min(50, (MO.items[id] || 0) + Number(b.dataset.d))); if (!MO.items[id]) delete MO.items[id]; moSave(); moRedraw(id); const tt = $('[data-mo-total]'); if (tt) { tt.textContent = moneyP(moTotal()); if (!moCount()) closeModal(); } },
+  'mo-review': () => moReview(),
+  'mo-clear': () => { MO.items = {}; moSave(); closeModal(); $$('[data-q]').forEach(el => { el.innerHTML = String(moQtyCtl(el.dataset.q, 0)); }); moRedraw(); },
+  'menu-photo': b => { const u = safeUrl(b.dataset.src); if (u) openModal(b.dataset.name || 'Menu', html`<img src="${u}" alt="${b.dataset.name || ''}">`, { cls: 'lightbox', noFocus: true }); },
   'cookie-accept': () => { ls.set('gb_consent', 'all:' + Date.now()); $('#cookie').hidden = true; toast('Thank you. Your choice is saved.'); },
   'cookie-essential': () => { ls.set('gb_consent', 'essential:' + Date.now()); $('#cookie').hidden = true; toast('Only essential storage will be used.'); },
   'cookie-open': () => showCookie(true)
@@ -1919,7 +2027,7 @@ function fieldHtml(f, v) {
   else if (t === 'select') { const o = typeof f.opts === 'function' ? f.opts() : f.opts; ctl = html`<select id="${id}" name="${f.k}" ${req}>${o.map(x => html`<option value="${x.v}" ${String(x.v) === String(val ?? '') ? 'selected' : ''}>${x.l}</option>`)}</select>`; }
   else if (t === 'number' || t === 'money') ctl = html`<input id="${id}" name="${f.k}" type="number" inputmode="decimal" step="${t === 'money' ? '0.01' : '1'}" min="${f.min ?? 0}" value="${val}" ${req}>`;
   else if (t === 'image') { const u = safeUrl(val); ctl = html`<div class="img-field"><input id="${id}" name="${f.k}" type="url" placeholder="https:// link, or upload" value="${val}" ${req}><label class="btn sm ghost">${icon('upload')} Upload<input type="file" class="sr" accept="image/jpeg,image/png,image/webp,image/gif${f.video ? ',video/mp4,video/webm' : ''}" data-upload="${f.k}"></label></div>${u ? html`<img class="thumb" src="${u}" alt="Current image">` : ''}`; }
-  else ctl = html`<input id="${id}" name="${f.k}" type="${['date', 'time', 'email', 'url'].includes(t) ? t : 'text'}" value="${val}" maxlength="${f.max || 300}" ${f.pattern ? raw(`pattern="${esc(f.pattern)}"`) : ''} ${f.list ? raw(`list="dl_${f.k}"`) : ''} ${req}>${f.list ? html`<datalist id="dl_${f.k}">${f.list.map(x => html`<option value="${x}">`)}</datalist>` : ''}`;
+  else ctl = html`<input id="${id}" name="${f.k}" type="${['date', 'time', 'email', 'url', 'color'].includes(t) ? t : 'text'}" value="${val}" maxlength="${f.max || 300}" ${f.pattern ? raw(`pattern="${esc(f.pattern)}"`) : ''} ${f.list ? raw(`list="dl_${f.k}"`) : ''} ${req}>${f.list ? html`<datalist id="dl_${f.k}">${f.list.map(x => html`<option value="${x}">`)}</datalist>` : ''}`;
   return html`<div class="${cls}"><label for="${id}">${f.l}${f.req ? html`<span class="req" aria-hidden="true">*</span>` : ''}</label>${ctl}${help}</div>`;
 }
 function collect(fields, form) {
@@ -2300,7 +2408,7 @@ ADM.settings = async () => {
   A.rows.settings = data;
   const groups = [...new Set(data.map(s => s.grp))];
   A.setTab = groups.includes(A.setTab) ? A.setTab : groups[0];
-  const kindT = { text: 'text', textarea: 'textarea', url: 'url', phone: 'text', email: 'email', list: 'textarea', image: 'image' };
+  const kindT = { color: 'color', text: 'text', textarea: 'textarea', url: 'url', phone: 'text', email: 'email', list: 'textarea', image: 'image' };
   fill(html`${admTop('Site content & contact', 'Every heading, paragraph, phone number and link on the public website is edited here.')}
     <div class="tabs chips" role="tablist">${groups.map(g => html`<button class="chip-btn" role="tab" aria-selected="${tf(g === A.setTab)}" aria-pressed="${tf(g === A.setTab)}" data-act="set-tab" data-g="${g}">${g}</button>`)}</div>
     <form class="card pad" data-form="settings" novalidate>${data.filter(s => s.grp === A.setTab).map(s => fieldHtml({ k: s.key, l: s.label, t: kindT[s.kind], help: s.help, full: true, rows: s.kind === 'list' ? 5 : 4, max: 8000 }, s.value))}
@@ -3676,7 +3784,8 @@ const FORMS = {
   settings: async f => {
     const err = $('[data-err]', f), changed = A.rows.settings.filter(s => f.elements[s.key] && f.elements[s.key].value !== s.value);
     if (!changed.length) { toast('No changes to save.'); return; }
-    for (const s of changed) { const v = f.elements[s.key].value; if ((s.kind === 'url' || s.kind === 'image') && v && !safeUrl(v)) { err.textContent = `${s.label}: links must start with https://`; return; } }
+    for (const s of changed) { const v = f.elements[s.key].value; if (s.kind === 'color' && !/^#[0-9a-f]{6}$/i.test(v.trim())) { err.textContent = `${s.label}: choose a colour.`; return; }
+      if ((s.kind === 'url' || s.kind === 'image') && v && !safeUrl(v)) { err.textContent = `${s.label}: links must start with https://`; return; } }
     const btn = $('button[type=submit]', f); btn.disabled = true;
     const res = await Promise.all(changed.map(s => sb.from('settings').update({ value: f.elements[s.key].value.trim() }).eq('key', s.key)));
     btn.disabled = false;
@@ -3702,7 +3811,7 @@ const FORMS = {
     closeModal(); toast('Password updated. Share it privately with the staff member.');
   }
 };
-Object.assign(ACT, RX_ACT, MORE_ACT, PUB_ACT, FIN_ACT, GUEST_ACT, OPS_ACT, FB_ACT); Object.assign(FORMS, RX_FORMS, MORE_FORMS, FIN_FORMS, GUEST_FORMS, OPS_FORMS, FB_FORMS);
+Object.assign(ACT, RX_ACT, MORE_ACT, PUB_ACT, FIN_ACT, GUEST_ACT, OPS_ACT, FB_ACT); Object.assign(FORMS, RX_FORMS, MORE_FORMS, FIN_FORMS, GUEST_FORMS, OPS_FORMS, FB_FORMS, MENU_FORMS);
 document.addEventListener('submit', e => {
   const f = e.target.closest('form[data-form]'); if (!f) return; e.preventDefault();
   const m = f.querySelector('[data-method]'), mm = f.querySelector('[name="mm_provider"]');
@@ -3719,6 +3828,7 @@ document.addEventListener('input', e => {
   if (t.dataset.b) { B[t.dataset.b] = t.type === 'checkbox' ? t.checked : t.value; if (B.errors[t.dataset.b]) { delete B.errors[t.dataset.b]; t.removeAttribute('aria-invalid'); $('#err-' + t.dataset.b)?.remove(); } if (t.dataset.b === 'guests') $('#bsum').innerHTML = String(bookSummary()); }
   if (t.dataset.bf) { A.bf[t.dataset.bf] = t.value; redrawBk(); }
   if (t.hasAttribute('data-cust-q')) redrawCust(t.value);
+  if (t.hasAttribute('data-menu-q')) menuSearch(t.value);
   if (t.dataset.crudQ) redrawCrud(t.dataset.crudQ, t.value);
   if (t.dataset.item) fileItemInput(t);
   if (t.hasAttribute('data-rc')) rcTotals();
