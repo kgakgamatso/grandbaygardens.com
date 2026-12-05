@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'sha256-D6vJk8dBWYodJ28dVJUVydvGT3wKhtTGE4eIKm0i5Lc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js 'sha256-DeviyUOySDJ0d3o15zJkcTTADTEQu2EYOHXGQlq8g4E='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -3986,7 +3986,7 @@ window.addEventListener('hashchange', render);
     const st = qs.get('pg'), ref = (qs.get('ref') || '').replace(/[^A-Z0-9-]/g, ''), rc = (qs.get('rc') || '').replace(/[^A-Z0-9-]/g, '');
     history.replaceState(null, '', location.pathname + '#/');
     await render();
-    const msg = { paid: ['Payment received', `Thank you. Your card payment for booking ${ref} was successful${rc ? `. Receipt ${rc}` : ''}. We will be in touch to confirm the details.`],
+    const msg = { paid: ['Thank you', 'Your card payment was sent to FNB. We record it once FNB confirms it, and then send you a receipt. Our team will be in touch.'],
       declined: ['Payment declined', 'The bank declined the card payment, so nothing was charged. You can try another card, or use the payment details shown on our website.'],
       cancelled: ['Payment cancelled', 'You cancelled the card payment, so nothing was charged.'],
       pending: ['Payment being confirmed', `We are still waiting for the bank to confirm your payment for booking ${ref}. You will receive your receipt once it is confirmed.`] }[st] || ['Payment not confirmed', 'We could not confirm this payment. Please contact us on WhatsApp with your booking reference, and do not pay twice.'];
