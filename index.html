@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-R3QmJmdYGQrbTkzaeh6da/TJuDGUEuSvw5/KyMuHH9M='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-qE9VdUO0/1BHjh3nu13OSYVekJQ1EFJJqEA28MU+jyQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -759,6 +759,9 @@ section{padding:clamp(26px,3.2vw,46px) 0}
 .hero-inner{padding-top:104px;padding-bottom:104px}
 .hero .row{margin-top:20px}
 .promo-top{padding:22px 0 8px}
+.promo>button.pm{display:block;padding:0;border:0;cursor:pointer;background:none;width:100%}.promo-top .promo>button.pm{width:38%}
+.pt-t{font:inherit;color:inherit;text-align:left;text-decoration:none}.pt-t:hover{text-decoration:underline}
+.promo-full img{width:100%;max-height:52vh;object-fit:contain;background:var(--sand);margin-bottom:12px}
 .pt-head{display:flex;align-items:baseline;gap:14px;margin-bottom:12px}.pt-head h2{margin:0;font-size:clamp(1.4rem,2.2vw,1.8rem)}.pt-head .kicker{margin:0}
 .promo-top .rail{grid-auto-columns:min(88%,420px);gap:14px}
 .promo-top .promo{flex-direction:row;min-height:150px}
@@ -1050,11 +1053,19 @@ function quickBook() {
     <div class="field"><label for="qb-g">Guests</label><input id="qb-g" type="number" name="guests" min="1" max="5000" inputmode="numeric" placeholder="2"></div>
     <button class="btn" type="submit">Check availability</button></form></div>`;
 }
+function promoUrl(p) { return (set('site_url') || location.origin + location.pathname).replace(/\/?$/, '/') + '#/specials/' + p.id; }
+function promoOpen(id) {
+  const p = S.promos.find(x => x.id === id); if (!p) return;
+  const s = svcById(p.service_id), url = promoUrl(p), txt = `${p.title} at ${set('short_name', 'Grand Bay Resort')}: ${p.body}`, img = safeUrl(p.image_url);
+  openModal(p.title, html`<div class="promo-full">${img ? html`<img src="${img}" alt="${p.title}">` : ''}<p>${p.body}</p><p class="faint small">Until ${fmtDate(p.end_date)}</p>
+    <div class="row">${s ? html`<a class="btn sm" href="#/book?service=${s.slug}">Book</a>` : ''}<a class="btn sm ghost" href="${waLink(`Hello ${set('short_name', 'Grand Bay Resort')}, I am interested in: ${p.title}`)}" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></div>
+    <p class="kicker" style="margin:18px 0 8px">Share this special</p><div class="row"><a class="btn sm wa" href="https://wa.me/?text=${encodeURIComponent(txt + ' ' + url)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} WhatsApp</a><a class="btn sm ghost" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer">${icon('facebook')} Facebook</a><button type="button" class="btn sm ghost" data-act="promo-copy" data-url="${url}">Copy link</button></div></div>`);
+}
 function promoRail(top) {
   if (!S.promos.length) return '';
   return html`<section class="${top ? 'promo-top' : 'alt'}"><div class="wrap">${top ? html`<div class="pt-head"><span class="kicker">What's on</span><h2>Specials</h2></div>` : secHead("What's on", 'Specials and seasonal experiences', '')}
-    <div class="rail">${S.promos.map(p => { const s = svcById(p.service_id); return html`<article class="card promo"><div class="pm">${media(p.image_url, '', s ? s.icon : 'sparkle')}${p.badge ? html`<span class="badge">${p.badge}</span>` : ''}</div>
-      <div class="pb"><h3>${p.title}</h3><p>${p.body}</p><p class="faint small">Until ${fmtDate(p.end_date)}</p>
+    <div class="rail">${S.promos.map(p => { const s = svcById(p.service_id); return html`<article class="card promo"><button type="button" class="pm" data-act="promo" data-id="${p.id}" aria-label="Open ${p.title}">${media(p.image_url, '', s ? s.icon : 'sparkle')}${p.badge ? html`<span class="badge">${p.badge}</span>` : ''}</button>
+      <div class="pb"><h3><button type="button" class="linkbtn pt-t" data-act="promo" data-id="${p.id}">${p.title}</button></h3><p>${p.body}</p><p class="faint small">Until ${fmtDate(p.end_date)}</p>
       <div class="row">${s ? html`<a class="btn sm" href="#/book?service=${s.slug}">Book</a>` : ''}<a class="btn sm ghost" href="${waLink(`Hello Grand Bay Resort, I am interested in: ${p.title}`)}" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></div></div></article>`; })}</div></div></section>`;
 }
 function bannerAds() {
@@ -1265,7 +1276,7 @@ function pageRestaurant() {
   const specials = S.menu.filter(m => m.is_special), secs = [...new Set(S.menu.map(m => m.section))], r = svcBySlug('restaurant');
   const item = m => { const u = safeUrl(m.image_url), q = MO.items[m.id] || 0;
     return html`<div class="menu-item" data-mid="${m.id}">${u ? html`<button type="button" class="mi-img" data-act="menu-photo" data-src="${u}" data-name="${m.name}" aria-label="View photo of ${m.name}"><img src="${u}" alt="" loading="lazy"></button>` : ''}<div class="mi"><div class="mt"><span>${m.name}</span><span>${m.price != null ? money(m.price) : ''}</span></div>${m.description ? html`<p>${m.description}</p>` : ''}
-      <div class="mi-act">${u ? html`<button type="button" class="linkbtn mi-photo" data-act="menu-photo" data-src="${u}" data-name="${m.name}">View photo</button>` : ''}${m.price != null && Number(m.price) > 0 ? html`<span class="mo-q" data-q="${m.id}">${moQtyCtl(m.id, q)}</span>` : ''}</div></div></div>`; };
+      <div class="mi-act">${u ? html`<button type="button" class="linkbtn mi-photo" data-act="menu-photo" data-src="${u}" data-name="${m.name}">View photo</button>` : ''}${m.price != null && Number(m.price) > 0 && orderOn() ? html`<span class="mo-q" data-q="${m.id}">${moQtyCtl(m.id, q)}</span>` : ''}</div></div></div>`; };
   return html`${pageHead('Dining', 'The restaurant and bar', set('restaurant_intro'), [[0, 'Dining']])}
   <section style="padding-top:30px"><div class="wrap book-grid">
     <div class="stack">${specials.length ? html`<div class="card pad specials" style="border-color:var(--brass)"><span class="kicker">This week</span><h2>Specials</h2>${specials.map(item)}</div>` : ''}
@@ -1516,6 +1527,7 @@ const moLines = () => Object.entries(MO.items).map(([id, q]) => ({ m: S.menu.fin
 const moCount = () => moLines().reduce((a, x) => a + x.q, 0);
 const moTotal = () => moLines().reduce((a, x) => a + x.q * Number(x.m.price || 0), 0);
 function moQtyCtl(id, q) { const nm = S.menu.find(x => x.id === id)?.name || ''; return q ? html`<button type="button" class="mo-b" data-act="mo-qty" data-id="${id}" data-d="-1" aria-label="One less ${nm}">${icon('minus')}</button><b aria-live="polite">${q}</b><button type="button" class="mo-b" data-act="mo-qty" data-id="${id}" data-d="1" aria-label="One more ${nm}">${icon('plus')}</button>` : html`<button type="button" class="btn xs" data-act="mo-qty" data-id="${id}" data-d="1" aria-label="Add ${nm}">${icon('plus')} Add</button>`; }
+const orderOn = () => String(set('menu_ordering') || 'on').trim().toLowerCase() !== 'off';
 function moTray() { const n = moCount(); return html`<span><b>${n} item${n === 1 ? '' : 's'}</b> · ${money(moTotal())}</span><button type="button" class="btn sm gold" data-act="mo-review">Review order</button>`; }
 function moRedraw(id) {
   if (id) $$(`[data-q="${id}"]`).forEach(el => { el.innerHTML = String(moQtyCtl(id, MO.items[id] || 0)); });
@@ -1529,7 +1541,7 @@ function moReview() {
   const ls = moLines(); if (!ls.length) return;
   openModal('Your order', html`<form data-form="menu-order" novalidate><table class="tbl"><tbody>${ls.map(x => html`<tr><td>${x.m.name}</td><td class="num"><span class="mo-q" data-q="${x.m.id}">${moQtyCtl(x.m.id, x.q)}</span></td><td class="num" data-mo-line="${x.m.id}">${moneyP(x.q * Number(x.m.price))}</td></tr>`)}</tbody>
     <tfoot><tr><th colspan="2">Total</th><th class="num" data-mo-total>${moneyP(moTotal())}</th></tr></tfoot></table>
-    <div class="form-grid" style="margin-top:12px"><div class="field"><label for="mo-n">Your name</label><input id="mo-n" name="name" maxlength="80" autocomplete="name"></div>
+    ${set('menu_order_note') ? html`<p class="small" style="margin:12px 0 0">${icon('info')} ${set('menu_order_note')}</p>` : ''}<div class="form-grid" style="margin-top:12px"><div class="field"><label for="mo-n">Your name</label><input id="mo-n" name="name" maxlength="80" autocomplete="name"></div>
     <div class="field"><label for="mo-w">When</label><select id="mo-w" name="when"><option>Eating in now</option><option>Takeaway</option><option>With my table booking</option></select></div>
     <div class="field full"><label for="mo-x">Note for the kitchen</label><input id="mo-x" name="note" maxlength="200" placeholder="Allergies, sides, flavours"></div></div>
     <p class="small muted">Prices are from our current menu. We confirm your order and any payment on WhatsApp.</p>
@@ -1575,6 +1587,8 @@ const PUB_ACT = {
   'mb-open': () => { mbOpen(); $('.mb-toc button')?.focus(); },
   'mo-qty': b => { const id = b.dataset.id, m = S.menu.find(x => x.id === id); if (!m) return; MO.items[id] = Math.max(0, Math.min(50, (MO.items[id] || 0) + Number(b.dataset.d))); if (!MO.items[id]) delete MO.items[id]; moSave(); moRedraw(id); const tt = $('[data-mo-total]'); if (tt) { tt.textContent = moneyP(moTotal()); const ln = $(`[data-mo-line="${id}"]`); if (ln) { if (MO.items[id]) ln.textContent = moneyP(MO.items[id] * Number(m.price)); else ln.closest('tr').remove(); } if (!moCount()) closeModal(); } const sel = `${tt ? '#modal' : '.mbook'} [data-q="${id}"] button`; ($(`${sel}[data-d="${b.dataset.d}"]`) || $(sel))?.focus(); },
   'mo-review': () => moReview(),
+  promo: b => promoOpen(b.dataset.id),
+  'promo-copy': b => { (navigator.clipboard?.writeText(b.dataset.url) || Promise.reject()).then(() => toast('Link copied.'), () => toast(b.dataset.url)); },
   'mo-clear': () => { MO.items = {}; moSave(); closeModal(); $$('[data-q]').forEach(el => { el.innerHTML = String(moQtyCtl(el.dataset.q, 0)); }); moRedraw(); },
   'menu-photo': b => { const u = safeUrl(b.dataset.src); if (u) openModal(b.dataset.name || 'Menu', html`<img src="${u}" alt="${b.dataset.name || ''}">`, { cls: 'lightbox', noFocus: true }); },
   'cookie-accept': () => { ls.set('gb_consent', 'all:' + Date.now()); loadClarity(); $('#cookie').hidden = true; toast('Thank you. Your choice is saved.'); },
@@ -1874,6 +1888,27 @@ GUEST_ACT['policy-jump'] = b => document.getElementById(b.dataset.id)?.scrollInt
 
 /* Prices in the visitor's currency (approximate; bookings are charged in Pula) */
 const FX = { code: 'BWP', rate: 1, symbol: 'P', manual: false, ready: false };
+let AGT = false;
+function agentTools() {
+  const mc = navigator.modelContext; if (AGT || !mc || !S.services.length) return; AGT = true;
+  const base = location.origin + location.pathname, out = o => ({ content: [{ type: 'text', text: JSON.stringify(o) }] });
+  const str = d => ({ type: 'string', description: d });
+  const tools = [
+    { name: 'list_experiences', description: 'List experiences at Grand Bay Resort with prices and booking links.', inputSchema: { type: 'object', properties: {} },
+      execute: async () => out(S.services.map(s => ({ name: s.name, slug: s.slug, price: String(priceText(s)), summary: s.tagline, book: `${base}#/book?service=${s.slug}` }))) },
+    { name: 'list_specials', description: 'Current specials and promotions.', inputSchema: { type: 'object', properties: {} },
+      execute: async () => out(S.promos.map(p => ({ title: p.title, details: p.body, until: p.end_date, link: promoUrl(p) }))) },
+    { name: 'check_availability', description: 'Days that are still open for an experience in a given month.', inputSchema: { type: 'object', properties: { service: str('Experience slug from list_experiences'), month: str('Month as YYYY-MM') }, required: ['service', 'month'] },
+      execute: async ({ service, month } = {}) => { const s = svcBySlug(service); if (!s || !/^\d{4}-\d{2}$/.test(month || '')) return out({ error: 'Unknown experience or month' }); const [y, m] = month.split('-').map(Number);
+        const { data, error } = await sb.rpc('get_availability', { p_service_id: s.id, p_from: iso(new Date(y, m - 1, 1)), p_to: iso(new Date(y, m, 0)) }); if (error) return out({ error: 'Could not check right now' });
+        return out({ experience: s.name, unavailable: (data || []).filter(r => ['full', 'blocked'].includes(r.state)).map(r => r.day), note: 'Days not listed as unavailable can be requested.' }); } },
+    { name: 'start_booking', description: 'Open the booking form with the experience, date and guests filled in. The guest checks the details and sends the request themselves.', inputSchema: { type: 'object', properties: { service: str('Experience slug'), date: str('YYYY-MM-DD'), guests: { type: 'integer', minimum: 1 } }, required: ['service'] },
+      execute: async ({ service, date, guests } = {}) => { const s = svcBySlug(service); if (!s) return out({ error: 'Unknown experience' }); location.hash = `#/book?service=${encodeURIComponent(s.slug)}${isISO(date) ? '&date=' + date : ''}${/^\d{1,4}$/.test(String(guests || '')) ? '&guests=' + guests : ''}`; return out({ opened: true, note: 'Ask the guest to check the form and send it.' }); } },
+    { name: 'contact_details', description: 'Phone, WhatsApp, email, address and opening hours.', inputSchema: { type: 'object', properties: {} },
+      execute: async () => out({ phone: set('phone'), whatsapp: set('whatsapp'), email: set('email'), address: set('address'), hours: set('hours') }) }
+  ];
+  try { if (mc.registerTool) tools.forEach(t => mc.registerTool(t)); else if (mc.provideContext) mc.provideContext({ tools }); } catch (e) { /* agent API not ready in this browser */ }
+}
 function fxRates() {
   return [['BWP', 1, 'P', 'Botswana pula'], ...lines('currency_rates').map(l => l.split('|').map(s => s.trim())).filter(x => /^[A-Z]{3}$/.test(x[0]) && Number(x[1]) > 0).map(x => [x[0], Number(x[1]), x[2] || x[0] + ' ', x[3] || x[0]])];
 }
@@ -3965,10 +4000,11 @@ async function render() {
   if (!FX.ready) fxDetect();
   renderChrome(path);
   showCookie();
-  vaMount();
+  vaMount(); agentTools();
+  if (modal.open && pg !== 'specials') closeModal();
   let view;
   switch (pg) {
-    case '': view = pageHome(); break;
+    case '': case 'specials': view = pageHome(); break;
     case 'about': view = pageAbout(); break;
     case 'services': view = path[1] ? pageService(path[1]) : pageServices(q); break;
     case 'packages': view = pagePackages(); break;
@@ -3992,6 +4028,7 @@ async function render() {
   const md = document.querySelector('meta[name=description]'); if (md && svc && pg === 'services') md.content = `${svc.name} at ${name}: ${svc.tagline}`;
   $$('.reveal', main).forEach(el => io ? io.observe(el) : el.classList.add('in'));
   if (pg === '') { startHero(); maybePopupAd(); }
+  if (pg === 'specials') { startHero(); if (path[1]) promoOpen(path[1]); }
   if (pg === 'about') startCollage();
   if (pg === 'book' && B.step === 2) loadAvail();
   window.scrollTo(0, 0); onScroll();

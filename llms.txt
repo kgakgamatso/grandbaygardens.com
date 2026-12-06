@@ -8,6 +8,12 @@
 - Hours: Thursday to Sunday: 11:00 to 22:30; Public holidays: 11:00 to 22:30; Monday to Wednesday: Special bookings only
 - Book online: https://grandbayresortbw.com/
 
+## How to book
+
+- Open https://grandbayresortbw.com/#/book?service=SLUG&date=YYYY-MM-DD&guests=N to start a booking request with the details filled in. The guest checks it and sends it, and staff confirm by WhatsApp or email.
+- Each special has its own link: https://grandbayresortbw.com/#/specials/ID
+- In the browser the site also offers agent tools (WebMCP): list_experiences, list_specials, check_availability, start_booking, contact_details.
+
 ## Experiences
 
 - [Full-Day Spa Experience](https://grandbayresortbw.com/services/spa-day/): From P1,800 per person. Rest. Restore. Renew.
