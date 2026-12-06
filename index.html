@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-/DF/QzDlQ55Q71AEdveY8wAOIYUbkWPkRxwJy6a1ZuI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-R3QmJmdYGQrbTkzaeh6da/TJuDGUEuSvw5/KyMuHH9M='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -914,7 +914,7 @@ const money = (n, stay) => { const s = moneyP(n), sc = fxScope(); return s && FX
 const nights = (a, b) => Math.round((parseISO(b) - parseISO(a)) / 864e5);
 const digits = p => { let d = String(p || '').replace(/\D/g, ''); if (d.length === 8) d = '267' + d; return d; };
 const firstName = n => String(n || '').trim().split(/\s+/)[0] || '';
-const MODE = { instant: 'Instant confirmation', request: 'Confirmed by our team', quote: 'Quotation' };
+const MODE = { instant: 'Instant confirmation', request: 'Request to book', quote: 'Quotation' };
 const STATUS = { pending: 'Pending', confirmed: 'Confirmed', rejected: 'Rejected', cancelled: 'Cancelled', completed: 'Completed' };
 const SOURCE = { website: 'Website', phone: 'Phone', walk_in: 'Walk-in', whatsapp: 'WhatsApp', email: 'Email' };
 const ROLE_LABEL = { super_admin: 'Super Administrator', manager: 'Manager', receptionist: 'Receptionist', finance: 'Finance Officer', marketing: 'Marketing Officer' };
@@ -1498,7 +1498,7 @@ function estimate(s, p, guests, n, room) {
 }
 function estRow(s, p) {
   const est = estimate(s, p, B.guests, s.stay_mode && B.date && B.end ? nights(B.date, B.end) : 0, null);
-  return est ? html`<dt>Estimated total</dt><dd class="price">${money(est.amount, s.stay_mode)}</dd><dt></dt><dd class="faint small">${est.text}. Final price confirmed by our team.</dd>` : html`<dt>Price</dt><dd class="price">${priceText(s)}</dd>`;
+  return est ? html`<dt>Estimated total</dt><dd class="price">${money(est.amount, s.stay_mode)}</dd><dt></dt><dd class="faint small">${est.text}. We will confirm the final price.</dd>` : html`<dt>Price</dt><dd class="price">${priceText(s)}</dd>`;
 }
 /* Cookie and privacy notice */
 const ls = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
