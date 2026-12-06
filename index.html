@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js 'sha256-T7hHUj8I/lEUNu0C9VQ2VMDP9EedO8N6H3kkbK9mQmM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-dNOgoGndFTliwJjSVf3UICjUF7rytMrLHqOxWM7igoM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -875,6 +875,12 @@ const fmtDate = (s, o) => s ? parseISO(s).toLocaleDateString('en-GB', o || { day
 const fmtDay = s => fmtDate(s, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
 const fmtDT = s => s ? new Date(s).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
 const moneyP = n => n == null || n === '' ? '' : 'P' + Number(n).toLocaleString('en-GB', { maximumFractionDigits: 2 });
+function loadClarity() {
+  const id = String(set('clarity_id') || '').trim();
+  if (!/^[a-z0-9]{6,20}$/i.test(id) || window.clarity || !String(ls.get('gb_consent') || '').startsWith('all') || location.hash.startsWith('#/admin')) return;
+  window.clarity = function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+  const sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.clarity.ms/tag/' + id; document.head.appendChild(sc);
+}
 const fxScope = () => String(set('currency_display') || 'all').trim().toLowerCase();
 const money = (n, stay) => { const s = moneyP(n), sc = fxScope(); return s && FX.code !== 'BWP' && !document.body.classList.contains('is-admin') && (sc === 'all' || (sc === 'accommodation' && stay)) ? `${s} (about ${fxFmt(n)})` : s; };
 const nights = (a, b) => Math.round((parseISO(b) - parseISO(a)) / 864e5);
@@ -989,7 +995,7 @@ function renderChrome(path) {
   const ph = phones()[0], legal = String(set('legal_name') || set('business_name')).split(/ trading as /i)[0];
   $('#ftr').innerHTML = String(html`<div class="wrap"><div class="foot-top">
     <div class="foot-brand">${logoHtml()}</div>
-    <div class="foot-contact">${ph ? html`<a href="${telHref(ph)}">${ph}</a>` : ''}${set('email') ? html`<a href="mailto:${set('email')}">${set('email')}</a>` : ''}<span class="socials">${socials.map(s => html`<a href="${safeUrl(set(s[0]))}" target="_blank" rel="noopener noreferrer" aria-label="${s[2]}">${icon(s[1])}</a>`)}</span></div></div>
+    <div class="foot-contact">${ph ? html`<a href="${telHref(ph)}">${ph}</a>` : ''}${set('email') ? html`<a href="mailto:${set('email')}">${set('email')}</a>` : ''}<span class="socials">${socials.map(s => html`<a href="${safeUrl(set(s[0]))}" target="_blank" rel="noopener noreferrer" aria-label="${s[2]}">${icon(s[1])}</a>`)}</span>${[['google_review_url', 'Review us on Google'], ['tripadvisor_url', 'TripAdvisor']].filter(r => safeUrl(set(r[0]))).map(r => html`<a href="${safeUrl(set(r[0]))}" target="_blank" rel="noopener noreferrer">${r[1]}</a>`)}</div></div>
   <div class="foot-bottom"><span>© ${new Date().getFullYear()} ${legal}</span><span class="foot-legal"><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><button class="linkbtn" style="color:inherit" data-act="cookie-open">Cookies</button>${curSelect()}</span><span>Developed by <a href="https://www.cyberjayainvest.com/" target="_blank" rel="noopener noreferrer">Cyberjaya Investments</a></span></div></div>`);
 }
 function setFab(msg) { const f = $('#fab'); f.href = waLink(msg); f.innerHTML = String(icon('whatsapp')); }
@@ -1469,6 +1475,7 @@ function estRow(s, p) {
 /* Cookie and privacy notice */
 const ls = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 function showCookie(force) {
+  loadClarity();
   const el = $('#cookie'); if (!el) return;
   if (!force && ls.get('gb_consent')) { el.hidden = true; return; }
   el.innerHTML = String(html`<p><b>Cookies and privacy</b><br>${set('cookie_notice', 'We use only essential cookies and browser storage to keep this website working.')}</p><p class="small"><a href="#/privacy">Read our privacy policy</a></p><div class="row"><button class="btn sm" data-act="cookie-accept">Accept</button><button class="btn sm ghost" data-act="cookie-essential">Essential only</button></div>`);
@@ -1542,7 +1549,7 @@ const PUB_ACT = {
   'mo-review': () => moReview(),
   'mo-clear': () => { MO.items = {}; moSave(); closeModal(); $$('[data-q]').forEach(el => { el.innerHTML = String(moQtyCtl(el.dataset.q, 0)); }); moRedraw(); },
   'menu-photo': b => { const u = safeUrl(b.dataset.src); if (u) openModal(b.dataset.name || 'Menu', html`<img src="${u}" alt="${b.dataset.name || ''}">`, { cls: 'lightbox', noFocus: true }); },
-  'cookie-accept': () => { ls.set('gb_consent', 'all:' + Date.now()); $('#cookie').hidden = true; toast('Thank you. Your choice is saved.'); },
+  'cookie-accept': () => { ls.set('gb_consent', 'all:' + Date.now()); loadClarity(); $('#cookie').hidden = true; toast('Thank you. Your choice is saved.'); },
   'cookie-essential': () => { ls.set('gb_consent', 'essential:' + Date.now()); $('#cookie').hidden = true; toast('Only essential storage will be used.'); },
   'cookie-open': () => showCookie(true)
 };
