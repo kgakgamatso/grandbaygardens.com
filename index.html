@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-qE9VdUO0/1BHjh3nu13OSYVekJQ1EFJJqEA28MU+jyQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-fbeqRiVuVtou7BN8xgz/yRXn6viAjMRps0N+HuHfGBg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -368,6 +368,7 @@ input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--fore
 .about-facts span{font-size:.9rem;line-height:1.35;color:color-mix(in srgb,var(--ink) 72%,transparent)}
 .full-story{margin:4px 0 8px}.full-story summary{cursor:pointer;font-weight:600;color:var(--forest);padding:8px 0;min-height:44px;display:flex;align-items:center}
 .full-story[open] summary{margin-bottom:8px}
+.vm-top{padding:22px 0}.vm-top .grid{gap:18px 40px}.vm-top .values li{font-size:1.15rem}.vm-top .vm-k .oi,.vm-top .values .oi{width:38px;height:38px}
 .vm-t{font:500 1.25rem/1.45 var(--serif);color:var(--forest);margin:0}
 @media (max-width:860px){.about-split .collage{position:relative;top:auto;min-height:260px}.about-facts{grid-template-columns:1fr 1fr}}
 .about-close{font:italic 500 1.15rem/1.45 var(--serif);color:var(--forest);border-left:3px solid var(--accent);padding-left:16px;margin:18px 0 0}
@@ -761,6 +762,8 @@ section{padding:clamp(26px,3.2vw,46px) 0}
 .promo-top{padding:22px 0 8px}
 .promo>button.pm{display:block;padding:0;border:0;cursor:pointer;background:none;width:100%}.promo-top .promo>button.pm{width:38%}
 .pt-t{font:inherit;color:inherit;text-align:left;text-decoration:none}.pt-t:hover{text-decoration:underline}
+.mp-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;color:#fff}.mp-nav .btn{color:#fff;border-color:rgba(255,255,255,.5)}
+.page-head .lead{max-width:none}
 .promo-full img{width:100%;max-height:52vh;object-fit:contain;background:var(--sand);margin-bottom:12px}
 .pt-head{display:flex;align-items:baseline;gap:14px;margin-bottom:12px}.pt-head h2{margin:0;font-size:clamp(1.4rem,2.2vw,1.8rem)}.pt-head .kicker{margin:0}
 .promo-top .rail{grid-auto-columns:min(88%,420px);gap:14px}
@@ -953,7 +956,7 @@ async function loadPublic() {
     sb.from('settings').select('key,value'),
     sb.from('services').select('*').eq('active', true).order('sort'),
     sb.from('packages').select('*').eq('active', true).order('sort'),
-    sb.from('promotions').select('*').eq('active', true).lte('start_date', t).gte('end_date', t).order('sort'),
+    sb.from('promotions').select('*').eq('active', true).lte('start_date', t).or(`end_date.gte.${t},end_date.is.null,repeats.neq.none`).order('sort'),
     sb.from('gallery').select('*').eq('published', true).order('sort').order('created_at', { ascending: false }),
     sb.from('menu_items').select('*').eq('available', true).order('sort'),
     sb.from('faqs').select('*').eq('published', true).order('sort'),
@@ -1053,11 +1056,13 @@ function quickBook() {
     <div class="field"><label for="qb-g">Guests</label><input id="qb-g" type="number" name="guests" min="1" max="5000" inputmode="numeric" placeholder="2"></div>
     <button class="btn" type="submit">Check availability</button></form></div>`;
 }
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const promoWhen = p => p.repeats === 'weekly' ? (WEEKDAYS[p.weekday] ? `Every ${WEEKDAYS[p.weekday]}` : 'Every week') : p.repeats === 'monthly' ? 'Every month' : p.end_date ? `Until ${fmtDate(p.end_date)}` : 'Ongoing';
 function promoUrl(p) { return (set('site_url') || location.origin + location.pathname).replace(/\/?$/, '/') + '#/specials/' + p.id; }
 function promoOpen(id) {
   const p = S.promos.find(x => x.id === id); if (!p) return;
   const s = svcById(p.service_id), url = promoUrl(p), txt = `${p.title} at ${set('short_name', 'Grand Bay Resort')}: ${p.body}`, img = safeUrl(p.image_url);
-  openModal(p.title, html`<div class="promo-full">${img ? html`<img src="${img}" alt="${p.title}">` : ''}<p>${p.body}</p><p class="faint small">Until ${fmtDate(p.end_date)}</p>
+  openModal(p.title, html`<div class="promo-full">${img ? html`<img src="${img}" alt="${p.title}">` : ''}<p>${p.body}</p><p class="faint small">${promoWhen(p)}</p>
     <div class="row">${s ? html`<a class="btn sm" href="#/book?service=${s.slug}">Book</a>` : ''}<a class="btn sm ghost" href="${waLink(`Hello ${set('short_name', 'Grand Bay Resort')}, I am interested in: ${p.title}`)}" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></div>
     <p class="kicker" style="margin:18px 0 8px">Share this special</p><div class="row"><a class="btn sm wa" href="https://wa.me/?text=${encodeURIComponent(txt + ' ' + url)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} WhatsApp</a><a class="btn sm ghost" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer">${icon('facebook')} Facebook</a><button type="button" class="btn sm ghost" data-act="promo-copy" data-url="${url}">Copy link</button></div></div>`);
 }
@@ -1065,7 +1070,7 @@ function promoRail(top) {
   if (!S.promos.length) return '';
   return html`<section class="${top ? 'promo-top' : 'alt'}"><div class="wrap">${top ? html`<div class="pt-head"><span class="kicker">What's on</span><h2>Specials</h2></div>` : secHead("What's on", 'Specials and seasonal experiences', '')}
     <div class="rail">${S.promos.map(p => { const s = svcById(p.service_id); return html`<article class="card promo"><button type="button" class="pm" data-act="promo" data-id="${p.id}" aria-label="Open ${p.title}">${media(p.image_url, '', s ? s.icon : 'sparkle')}${p.badge ? html`<span class="badge">${p.badge}</span>` : ''}</button>
-      <div class="pb"><h3><button type="button" class="linkbtn pt-t" data-act="promo" data-id="${p.id}">${p.title}</button></h3><p>${p.body}</p><p class="faint small">Until ${fmtDate(p.end_date)}</p>
+      <div class="pb"><h3><button type="button" class="linkbtn pt-t" data-act="promo" data-id="${p.id}">${p.title}</button></h3><p>${p.body}</p><p class="faint small">${promoWhen(p)}</p>
       <div class="row">${s ? html`<a class="btn sm" href="#/book?service=${s.slug}">Book</a>` : ''}<a class="btn sm ghost" href="${waLink(`Hello Grand Bay Resort, I am interested in: ${p.title}`)}" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></div></div></article>`; })}</div></div></section>`;
 }
 function bannerAds() {
@@ -1170,12 +1175,12 @@ function valIcon(n) { n = String(n).toLowerCase(); return /hospital|welcom|care|
 function pageAbout() {
   const why = pairs('why_choose'), vals = lines('core_values'), g = S.gallery.filter(x => x.media_type !== 'video').map(x => safeUrl(x.image_url)).filter(Boolean);
   return html`${pageHead('About Grand Bay Resort', 'Our story', set('tagline'), [[0, 'Our story']])}
+  <section class="alt vm-top"><div class="wrap grid g2"><div class="vm-i"><span class="kicker vm-k"><span class="oi">${icon('eye')}</span>Our vision</span><p class="vm-t">${set('vision')}</p></div>
+    <div class="vm-i"><span class="kicker vm-k"><span class="oi">${icon('target')}</span>Our mission</span><p class="vm-t">${set('mission')}</p></div>
+    ${vals.length ? html`<div class="vm-i" style="grid-column:1/-1"><span class="kicker">Our values</span><ul class="values">${vals.map(v => { const [name, ic] = v.split('|').map(x => x.trim()); return html`<li><span class="oi">${icon(ICONS[ic] ? ic : valIcon(name))}</span>${name}</li>`; })}</ul></div>` : ''}</div></section>
   <section style="padding-top:24px"><div class="wrap split about-split">
     <div class="reveal"><h2>${set('about_heading', 'How it began')}</h2>${lines('about_facts').length ? html`<ul class="about-facts">${lines('about_facts').slice(0, 4).map(l => { const [b, s] = l.split('|').map(x => x.trim()); return html`<li><b>${b}</b><span>${s || ''}</span></li>`; })}</ul>` : ''}${set('about_story').split(/\n\s*\n/).filter(t => t.trim()).map((t, i) => html`<p class="${i ? '' : 'lead'}" style="white-space:pre-line">${t.trim()}</p>`)}${set('about_story_full').trim() ? html`<details class="full-story"><summary>Read the full story</summary>${set('about_story_full').split(/\n\s*\n/).filter(t => t.trim()).map(t => html`<p style="white-space:pre-line">${t.trim()}</p>`)}</details>` : ''}${set('about_closing') ? html`<p class="about-close">${set('about_closing')}</p>` : ''}${set('about_environment') ? html`<h3 style="margin-top:28px">The garden</h3><p class="muted" style="white-space:pre-line">${set('about_environment')}</p>` : ''}</div>
     <div class="collage reveal">${g[0] ? html`<img src="${g[0]}" alt="The lapa at Grand Bay Resort" loading="lazy">` : ''}${g[1] ? html`<img src="${g[1]}" alt="Poolside at Grand Bay Resort" loading="lazy">` : ''}</div></div></section>
-  <section class="alt"><div class="wrap grid g2"><div class="reveal"><span class="kicker vm-k"><span class="oi">${icon('eye')}</span>Our vision</span><p class="vm-t">${set('vision')}</p></div>
-    <div class="reveal"><span class="kicker vm-k"><span class="oi">${icon('target')}</span>Our mission</span><p class="vm-t">${set('mission')}</p></div>
-    ${vals.length ? html`<div class="reveal" style="grid-column:1/-1"><span class="kicker">Our values</span><ul class="values">${vals.map(v => { const [name, ic] = v.split('|').map(x => x.trim()); return html`<li><span class="oi">${icon(ICONS[ic] ? ic : valIcon(name))}</span>${name}</li>`; })}</ul></div>` : ''}</div></section>
   ${why.length ? html`<section><div class="wrap">${secHead('Why Grand Bay Resort', 'Why guests choose us', '')}
     <ol class="grid g4" style="list-style:none;padding:0;margin:0">${why.map(([t, d], i) => html`<li class="reveal"><span style="font:600 2rem/1 var(--sans);color:var(--brass)">${String(i + 1).padStart(2, '0')}</span><h3 style="margin-top:12px">${t}</h3><p class="muted" style="margin:0">${d || ''}</p></li>`)}</ol></div></section>` : ''}
   ${set('management_intro') ? html`<section style="padding-top:0"><div class="wrap"><span class="kicker">Our team</span><p class="lead" style="white-space:pre-line">${set('management_intro')}</p></div></section>` : ''}`;
@@ -1528,6 +1533,11 @@ const moCount = () => moLines().reduce((a, x) => a + x.q, 0);
 const moTotal = () => moLines().reduce((a, x) => a + x.q * Number(x.m.price || 0), 0);
 function moQtyCtl(id, q) { const nm = S.menu.find(x => x.id === id)?.name || ''; return q ? html`<button type="button" class="mo-b" data-act="mo-qty" data-id="${id}" data-d="-1" aria-label="One less ${nm}">${icon('minus')}</button><b aria-live="polite">${q}</b><button type="button" class="mo-b" data-act="mo-qty" data-id="${id}" data-d="1" aria-label="One more ${nm}">${icon('plus')}</button>` : html`<button type="button" class="btn xs" data-act="mo-qty" data-id="${id}" data-d="1" aria-label="Add ${nm}">${icon('plus')} Add</button>`; }
 const orderOn = () => String(set('menu_ordering') || 'on').trim().toLowerCase() !== 'off';
+const MP = { list: [], i: 0 };
+function mpShow(i) {
+  const n = MP.list.length; if (!n) return; MP.i = (i + n) % n; const [src, name] = MP.list[MP.i], u = safeUrl(src); if (!u) return;
+  openModal(name || 'Menu', html`<img src="${u}" alt="${name || ''}">${n > 1 ? html`<div class="mp-nav"><button type="button" class="btn sm ghost" data-act="mp-step" data-d="-1" aria-label="Previous dish">${icon('back')} Previous</button><span>${MP.i + 1} of ${n}</span><button type="button" class="btn sm ghost" data-act="mp-step" data-d="1" aria-label="Next dish">Next ${icon('arrow')}</button></div>` : ''}`, { cls: 'lightbox', noFocus: true });
+}
 function moTray() { const n = moCount(); return html`<span><b>${n} item${n === 1 ? '' : 's'}</b> · ${money(moTotal())}</span><button type="button" class="btn sm gold" data-act="mo-review">Review order</button>`; }
 function moRedraw(id) {
   if (id) $$(`[data-q="${id}"]`).forEach(el => { el.innerHTML = String(moQtyCtl(id, MO.items[id] || 0)); });
@@ -1590,7 +1600,8 @@ const PUB_ACT = {
   promo: b => promoOpen(b.dataset.id),
   'promo-copy': b => { (navigator.clipboard?.writeText(b.dataset.url) || Promise.reject()).then(() => toast('Link copied.'), () => toast(b.dataset.url)); },
   'mo-clear': () => { MO.items = {}; moSave(); closeModal(); $$('[data-q]').forEach(el => { el.innerHTML = String(moQtyCtl(el.dataset.q, 0)); }); moRedraw(); },
-  'menu-photo': b => { const u = safeUrl(b.dataset.src); if (u) openModal(b.dataset.name || 'Menu', html`<img src="${u}" alt="${b.dataset.name || ''}">`, { cls: 'lightbox', noFocus: true }); },
+  'menu-photo': b => { const list = [...new Map($$('.mi-img[data-act="menu-photo"]').map(x => [x.dataset.src, x.dataset.name])).entries()]; MP.list = list; mpShow(Math.max(0, list.findIndex(x => x[0] === b.dataset.src))); },
+  'mp-step': b => mpShow(MP.i + Number(b.dataset.d)),
   'cookie-accept': () => { ls.set('gb_consent', 'all:' + Date.now()); loadClarity(); $('#cookie').hidden = true; toast('Thank you. Your choice is saved.'); },
   'cookie-essential': () => { ls.set('gb_consent', 'essential:' + Date.now()); $('#cookie').hidden = true; toast('Only essential storage will be used.'); },
   'cookie-open': () => showCookie(true)
@@ -1897,7 +1908,7 @@ function agentTools() {
     { name: 'list_experiences', description: 'List experiences at Grand Bay Resort with prices and booking links.', inputSchema: { type: 'object', properties: {} },
       execute: async () => out(S.services.map(s => ({ name: s.name, slug: s.slug, price: String(priceText(s)), summary: s.tagline, book: `${base}#/book?service=${s.slug}` }))) },
     { name: 'list_specials', description: 'Current specials and promotions.', inputSchema: { type: 'object', properties: {} },
-      execute: async () => out(S.promos.map(p => ({ title: p.title, details: p.body, until: p.end_date, link: promoUrl(p) }))) },
+      execute: async () => out(S.promos.map(p => ({ title: p.title, details: p.body, when: promoWhen(p), link: promoUrl(p) }))) },
     { name: 'check_availability', description: 'Days that are still open for an experience in a given month.', inputSchema: { type: 'object', properties: { service: str('Experience slug from list_experiences'), month: str('Month as YYYY-MM') }, required: ['service', 'month'] },
       execute: async ({ service, month } = {}) => { const s = svcBySlug(service); if (!s || !/^\d{4}-\d{2}$/.test(month || '')) return out({ error: 'Unknown experience or month' }); const [y, m] = month.split('-').map(Number);
         const { data, error } = await sb.rpc('get_availability', { p_service_id: s.id, p_from: iso(new Date(y, m - 1, 1)), p_to: iso(new Date(y, m, 0)) }); if (error) return out({ error: 'Could not check right now' });
@@ -2060,9 +2071,11 @@ const ENT = {
   promotions: { table: 'promotions', title: 'Promotions', desc: "Promotions show in the What's on section between their start and end dates.", order: 'sort', search: ['title', 'badge'],
     fields: [{ k: 'title', l: 'Title', req: true, max: 120, full: true }, { k: 'badge', l: 'Label', help: 'For example: Every Thursday' }, { k: 'service_id', l: 'Linked experience', t: 'select', opts: () => svcOpts('None') },
       { k: 'body', l: 'Details', t: 'textarea', full: true }, { k: 'image_url', l: 'Image', t: 'image', full: true },
-      { k: 'start_date', l: 'Start date', t: 'date', req: true, def: () => todayISO() }, { k: 'end_date', l: 'End date', t: 'date', req: true, def: () => addDays(todayISO(), 30) },
+      { k: 'start_date', l: 'Start date', t: 'date', req: true, def: () => todayISO() }, { k: 'end_date', l: 'End date', t: 'date', def: () => addDays(todayISO(), 30), help: 'The special disappears after this day. Leave empty to keep it running.' },
+      { k: 'repeats', l: 'Repeats', t: 'select', opts: () => [{ v: 'none', l: 'Does not repeat' }, { v: 'weekly', l: 'Every week' }, { v: 'monthly', l: 'Every month' }], def: 'none', help: 'A repeating special ignores the end date until you switch it off.' },
+      { k: 'weekday', l: 'Day of the week', t: 'select', opts: () => [{ v: '', l: 'Any day' }, ...['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].map((d, i) => ({ v: String(i), l: d }))], help: 'For weekly specials, shown as for example Every Thursday.' },
       { k: 'active', l: 'Active', t: 'bool', def: true }, { k: 'sort', l: 'Display order', t: 'number', def: 0, min: -999 }],
-    cols: [['Promotion', r => html`<b>${r.title}</b>${r.badge ? html`<br><span class="faint small">${r.badge}</span>` : ''}`], ['Runs', r => `${fmtDate(r.start_date)} to ${fmtDate(r.end_date)}`], ['Live now', r => r.active && r.start_date <= todayISO() && r.end_date >= todayISO() ? pill('ok', 'Live') : pill('', 'Not live')]], toggle: 'active' },
+    cols: [['Promotion', r => html`<b>${r.title}</b>${r.badge ? html`<br><span class="faint small">${r.badge}</span>` : ''}`], ['Runs', r => r.repeats && r.repeats !== 'none' ? `From ${fmtDate(r.start_date)}, ${r.repeats === 'weekly' ? (r.weekday != null ? 'every ' + ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][r.weekday] : 'every week') : 'every month'}` : `${fmtDate(r.start_date)} to ${r.end_date ? fmtDate(r.end_date) : 'no end date'}`], ['Live now', r => r.active && r.start_date <= todayISO() && (r.repeats !== 'none' || !r.end_date || r.end_date >= todayISO()) ? pill('ok', 'Live') : pill('', 'Not live')]], toggle: 'active' },
   gallery: { table: 'gallery', title: 'Gallery', desc: 'Upload photos and videos. Categories let visitors filter the gallery.', order: 'sort', search: ['caption', 'category'], bulk: true,
     fields: [{ k: 'image_url', l: 'Photo or video', t: 'image', video: true, req: true, full: true }, { k: 'caption', l: 'Caption', max: 200, full: true },
       { k: 'category', l: 'Category', list: ['Gardens', 'Celebrations', 'Spa', 'Adventures', 'Restaurant', 'Pool', 'Accommodation', 'Camping'], def: 'Gardens' },
