@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-oek72t2GkMrQ8ocgzLJ0ES1JDMniaLlyp7iNn2zQwKY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-/DF/QzDlQ55Q71AEdveY8wAOIYUbkWPkRxwJy6a1ZuI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -585,6 +585,8 @@ td .row{gap:6px;flex-wrap:nowrap}
 .login .ph .logo{position:absolute;left:32px;top:28px;color:#fff}
 .login .fm{display:grid;place-items:center;padding:32px 20px}
 .login form{width:min(100%,400px)}
+.login-logo{display:flex;justify-content:center;margin-bottom:18px}.login-logo .logo{margin:0}.login-logo .logo img,.login-logo .logo-anim{height:96px}
+.login-h{font-size:clamp(1.8rem,3vw,2.3rem);text-align:center;margin:0 0 4px}.login-sub{text-align:center;margin:0 0 22px}
 @media (max-width:860px){.login{grid-template-columns:1fr}.login .ph{display:none}}
 .list-plain{list-style:none;margin:0;padding:0}
 .list-plain li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
@@ -2150,8 +2152,8 @@ const fill = h => { const el = $('#adm'); if (el) el.innerHTML = String(h); };
 const pwField = (id, name, label, ac, extra = '') => html`<div class="field"><label for="${id}">${label}</label><div class="pw"><input id="${id}" name="${name}" type="password" autocomplete="${ac}" required maxlength="128" ${raw(extra)}><button type="button" data-act="pw-toggle" aria-controls="${id}" aria-pressed="false">Show</button></div></div>`;
 function loginView() {
   const img = heroImages()[0] || '';
-  return html`<div class="login"><div class="ph">${img ? html`<img src="${img}" alt="">` : ''}${logoHtml()}</div>
-    <div class="fm"><form data-form="login" novalidate data-shown="${Date.now()}"><div class="hp" aria-hidden="true"><label for="l-web">Website</label><input id="l-web" name="website" tabindex="-1" autocomplete="off"></div><span class="kicker">Management portal</span><h1 style="font-size:2.6rem">Staff sign in</h1>
+  return html`<div class="login"><div class="ph">${img ? html`<img src="${img}" alt="">` : ''}</div>
+    <div class="fm"><form data-form="login" novalidate data-shown="${Date.now()}"><div class="hp" aria-hidden="true"><label for="l-web">Website</label><input id="l-web" name="website" tabindex="-1" autocomplete="off"></div><div class="login-logo">${logoHtml()}</div><h1 class="login-h">Welcome to ${set('short_name', 'Grand Bay Resort')}</h1><p class="muted login-sub">Staff sign in</p>
       <div class="field"><label for="l-e">Email</label><input id="l-e" name="email" type="email" autocomplete="username" required maxlength="200"></div>
       ${pwField('l-p', 'password', 'Password', 'current-password')}
       <p class="err" data-err role="alert"></p><button class="btn" type="submit" style="width:100%">Sign in</button>
@@ -2419,7 +2421,7 @@ async function crudSection(key) {
   const { data, error } = await sb.from(E.table).select('*').order(E.order, { ascending: true }).limit(2000);
   if (error) throw error;
   A.rows[key] = data;
-  fill(html`${admTop(E.title, E.desc, html`${E.bulk ? html`<label class="btn sm ghost">${icon('upload')} Upload photos<input type="file" class="sr" multiple accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" data-bulk="${key}"></label>` : ''}<button class="btn sm" data-act="crud-new" data-key="${key}">${icon('plus')} Add</button>`)}
+  fill(html`${admTop(E.title, E.desc, html`${E.bulk ? html`<label class="btn sm ghost">${icon('upload')} Upload photos or videos<input type="file" class="sr" multiple accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" data-bulk="${key}"></label>` : ''}<button class="btn sm" data-act="crud-new" data-key="${key}">${icon('plus')} Add</button>`)}
     <div class="toolbar"><div class="field grow"><label for="cq">Search</label><input id="cq" type="search" data-crud-q="${key}" placeholder="Search ${E.title.toLowerCase()}"></div></div>
     <div class="tbl-wrap"><table><thead><tr>${E.cols.map(c => html`<th>${c[0]}</th>`)}${E.toggle ? html`<th>On website</th>` : ''}<th>Actions</th></tr></thead><tbody id="crud-body">${crudRows(key)}</tbody></table></div>`);
 }
