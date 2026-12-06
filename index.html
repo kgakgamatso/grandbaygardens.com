@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-k7AwodwqtAgg9OV1yflLH03Y2xz6ACUsW5XftFXg1DU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-ywXhTbUNArE2eClL8kG6E2Qg3Gss5SvooeZ/2f71jIk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -368,7 +368,20 @@ input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--fore
 .about-facts span{font-size:.9rem;line-height:1.35;color:color-mix(in srgb,var(--ink) 72%,transparent)}
 .full-story{margin:4px 0 8px}.full-story summary{cursor:pointer;font-weight:600;color:var(--forest);padding:8px 0;min-height:44px;display:flex;align-items:center}
 .full-story[open] summary{margin-bottom:8px}
-.vm-top{padding:22px 0}.vm-top .grid{gap:18px 40px}.vm-top .values li{font-size:1.15rem}.vm-top .vm-k .oi,.vm-top .values .oi{width:38px;height:38px}
+.page-head.ph-img{position:relative;overflow:hidden;background:var(--forest);color:#fff;padding:clamp(80px,10vw,140px) 0 clamp(40px,5vw,64px)}
+.ph-img>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 16s ease-out forwards}
+.ph-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 45%,transparent),color-mix(in srgb,var(--ink) 78%,transparent))}
+.ph-img .wrap{position:relative;z-index:1}
+.ph-img h1,.ph-img .crumbs,.ph-img .crumbs a{color:#fff}.ph-img .kicker{color:color-mix(in srgb,var(--accent) 55%,#fff)}
+.ph-img h1{font-size:clamp(2.6rem,6vw,4.2rem);text-shadow:0 2px 24px rgba(0,0,0,.3);animation:phUp .9s ease both}
+.ph-img .lead{color:#fff;font:italic 500 clamp(1.15rem,2vw,1.5rem)/1.4 var(--serif);animation:phUp .9s ease .25s both}
+@keyframes phUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.vm-top{padding:26px 0;background:var(--forest)!important;color:#f6f1e6}
+.vm-top .vm-t{color:#fff}.vm-top .kicker{color:color-mix(in srgb,var(--accent) 60%,#fff)}
+.vm-top .vm-i{padding:6px 0;border-top:2px solid color-mix(in srgb,var(--accent) 70%,transparent)}
+.vm-top .vm-k .oi,.vm-top .values .oi{border-color:color-mix(in srgb,var(--accent) 60%,transparent);color:var(--accent);animation:oiFloat 4s ease-in-out infinite alternate}
+.vm-top .values li{color:#fff}.vm-top .values li:nth-child(2) .oi{animation-delay:-1.3s}.vm-top .values li:nth-child(3) .oi{animation-delay:-2.6s}
+@keyframes oiFloat{from{transform:translateY(0)}to{transform:translateY(-5px)}}.vm-top .grid{gap:18px 40px}.vm-top .values li{font-size:1.15rem}.vm-top .vm-k .oi,.vm-top .values .oi{width:38px;height:38px}
 .why-list .why-i{padding:18px 16px 20px;border-radius:var(--r);transition:opacity .9s ease calc(var(--d) * 160ms),transform .9s ease calc(var(--d) * 160ms),background .3s,box-shadow .3s}
 .why-list .why-i.in:hover{background:var(--paper);box-shadow:var(--shadow);transform:translateY(-4px);transition-delay:0s}
 .why-n{display:inline-block;font:600 2rem/1 var(--sans);color:var(--brass)}
@@ -399,7 +412,14 @@ input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--fore
 .rail .promo .badge{animation:bPop 10s ease-in-out infinite;transform-origin:left bottom}
 .rail .promo:nth-child(2),.rail .promo:nth-child(2) .badge{animation-delay:3.3s}
 .rail .promo:nth-child(3),.rail .promo:nth-child(3) .badge{animation-delay:6.6s}
-.specials .menu-item{animation:sPop 9s ease-in-out infinite;transform-origin:left center}
+.specials{padding:16px 18px!important}
+.specials h2{font-size:1.35rem;margin:0 0 6px}.specials .kicker{margin:0}
+.specials .sp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 18px}
+.specials .menu-item{padding:8px 0;gap:12px;border-bottom:0;animation:sPop 9s ease-in-out infinite;transform-origin:left center}
+.specials .menu-item img,.specials .mi-img img{width:56px;height:56px}
+.specials .menu-item .mt{font-size:1.02rem}
+.specials .menu-item p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.specials .mi-photo{display:none}
 .specials .menu-item:nth-of-type(2){animation-delay:3s}
 .specials .menu-item:nth-of-type(3){animation-delay:6s}
 .rail .promo:hover,.rail .promo:hover .badge,.specials .menu-item:hover{animation-play-state:paused}
@@ -1041,7 +1061,7 @@ function renderChrome(path) {
   <div class="foot-bottom"><span>© ${new Date().getFullYear()} ${legal}</span><span class="foot-legal"><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><button class="linkbtn" style="color:inherit" data-act="cookie-open">Cookies</button>${curSelect()}</span><span>Developed by <a href="https://www.cyberjayainvest.com/" target="_blank" rel="noopener noreferrer">Cyberjaya Investments</a></span></div></div>`);
 }
 function setFab(msg) { const f = $('#fab'); f.href = waLink(msg); f.innerHTML = String(icon('whatsapp')); }
-const pageHead = (kicker, title, lead, crumbs) => html`<header class="page-head"><div class="wrap">
+const pageHead = (kicker, title, lead, crumbs, img) => html`<header class="page-head${img ? ' ph-img' : ''}">${img ? html`<img src="${img}" alt="" fetchpriority="high">` : ''}<div class="wrap">
   ${crumbs ? html`<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a>${crumbs.map(c => html`<span aria-hidden="true">/</span>${c[0] ? html`<a href="${c[0]}">${c[1]}</a>` : html`<span aria-current="page">${c[1]}</span>`}`)}</nav>` : ''}
   ${kicker ? html`<span class="kicker">${kicker}</span>` : ''}<h1 tabindex="-1">${title}</h1>${lead ? html`<p class="lead">${lead}</p>` : ''}</div></header>`;
 const secHead = (kicker, title, lead, center) => html`<div class="sec-head ${center ? 'center' : ''} reveal">${kicker ? html`<span class="kicker">${kicker}</span>` : ''}<h2>${title}</h2>${lead ? html`<p class="lead">${lead}</p>` : ''}</div>`;
@@ -1182,7 +1202,7 @@ function maybePopupAd() {
 function valIcon(n) { n = String(n).toLowerCase(); return /hospital|welcom|care|service|people|famil/.test(n) ? 'users' : /excel|quality|best/.test(n) ? 'star' : /nature|green|environ|garden/.test(n) ? 'leaf' : /safe|trust|integr|honest/.test(n) ? 'shield' : /celebr|joy|fun/.test(n) ? 'sparkle' : 'check'; }
 function pageAbout() {
   const why = pairs('why_choose'), vals = lines('core_values'), g = S.gallery.filter(x => x.media_type !== 'video').map(x => safeUrl(x.image_url)).filter(Boolean);
-  return html`${pageHead('About Grand Bay Resort', 'Our story', set('tagline'), [[0, 'Our story']])}
+  return html`${pageHead('About Grand Bay Resort', 'Our story', set('tagline'), [[0, 'Our story']], safeUrl(set('about_banner')) || heroImages()[1] || heroImages()[0] || g[0])}
   <section class="alt vm-top"><div class="wrap grid g2"><div class="vm-i"><span class="kicker vm-k"><span class="oi">${icon('eye')}</span>Our vision</span><p class="vm-t">${set('vision')}</p></div>
     <div class="vm-i"><span class="kicker vm-k"><span class="oi">${icon('target')}</span>Our mission</span><p class="vm-t">${set('mission')}</p></div>
     ${vals.length ? html`<div class="vm-i" style="grid-column:1/-1"><span class="kicker">Our values</span><ul class="values">${vals.map(v => { const [name, ic] = v.split('|').map(x => x.trim()); return html`<li><span class="oi">${icon(ICONS[ic] ? ic : valIcon(name))}</span>${name}</li>`; })}</ul></div>` : ''}</div></section>
@@ -1292,7 +1312,7 @@ function pageRestaurant() {
       <div class="mi-act">${u ? html`<button type="button" class="linkbtn mi-photo" data-act="menu-photo" data-src="${u}" data-name="${m.name}">View photo</button>` : ''}${m.price != null && Number(m.price) > 0 && orderOn() ? html`<span class="mo-q" data-q="${m.id}">${moQtyCtl(m.id, q)}</span>` : ''}</div></div></div>`; };
   return html`${pageHead('Dining', 'The restaurant and bar', set('restaurant_intro'), [[0, 'Dining']])}
   <section style="padding-top:30px"><div class="wrap book-grid">
-    <div class="stack">${specials.length ? html`<div class="card pad specials" style="border-color:var(--brass)"><span class="kicker">This week</span><h2>Specials</h2>${specials.map(item)}</div>` : ''}
+    <div class="stack">${specials.length ? html`<div class="card pad specials" style="border-color:var(--brass)"><span class="kicker">This week</span><h2>Specials</h2><div class="sp-grid">${specials.map(item)}</div></div>` : ''}
       ${secs.length ? html`<div class="mbook card pad closed" data-page="0">
         <div class="mb-cover"><span class="kicker">${set('short_name', 'Grand Bay Resort')}</span><h3>Our menu</h3><p class="muted">${secs.length} sections, ${S.menu.length} dishes</p><button type="button" class="btn gold" data-act="mb-open">Open the menu ${icon('arrow')}</button></div>
         <div class="mb-top"><input type="search" data-menu-q placeholder="Search the menu, for example ribs" aria-label="Search the menu" maxlength="60">
