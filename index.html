@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js 'sha256-t3RuwA+tykUnNj1h0adTH4Zlk8390Kxc0sd2ZZS/OGY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js 'sha256-T7hHUj8I/lEUNu0C9VQ2VMDP9EedO8N6H3kkbK9mQmM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -358,6 +358,7 @@ input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--fore
 .vm-k .oi,.values .oi{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line-2);color:var(--brass);flex:none}
 .vm-k .oi svg,.values .oi svg{width:22px;height:22px}
 .site-footer,.band,.side,.nav-links.open,.mo-tray,.lightbox,body.has-hero:not(.scrolled) .site-header{--ring:var(--accent)}
+.about-close{font:italic 500 1.3rem/1.45 var(--serif);color:var(--forest);border-left:3px solid var(--accent);padding-left:16px;margin-top:24px}
 /* Booking cart as an invoice */
 .cart-inv{margin-bottom:18px;padding:12px 14px;border:1px solid var(--line);background:var(--paper)}
 .ci-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:6px;border-bottom:2px solid var(--forest)}
@@ -425,6 +426,7 @@ input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--fore
 @media (max-width:760px){.mb-grid{grid-template-columns:1fr}}
 .mb-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
 .mb-count{font-size:.9rem;color:var(--faint);white-space:nowrap}
+@media (max-width:760px){body:has(.mbook:not(.closed)) .fab{display:none}.mbook:not(.closed) .mb-nav{position:sticky;bottom:8px;z-index:6;background:var(--paper);padding:8px;box-shadow:var(--shadow)}.mbook:not(.closed) .mo-tray{bottom:76px}}
 @media (max-width:480px){.mb-t{display:none}.mb-nav .btn{min-width:44px;justify-content:center}}
 .foot-legal .linkbtn{text-decoration:none}
 
@@ -1033,7 +1035,7 @@ function galleryGrid(items) {
 }
 function faqSec() {
   if (!S.faqs.length) return '';
-  return html`<section><div class="wrap"><div class="split" style="align-items:start"><div>${secHead('Good to know', 'Questions, answered', '')}<p class="muted">Anything else? <a href="${waLink()}" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>.</p></div>
+  return html`<section><div class="wrap"><div class="split" style="align-items:start"><div>${secHead('Good to know', 'Common questions', '')}<p class="muted">Anything else? <a href="${waLink()}" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>.</p></div>
     <div class="faq reveal">${S.faqs.map(f => html`<details><summary>${f.question}</summary><div>${f.answer}</div></details>`)}</div></div></div></section>`;
 }
 function hoursList() { return html`<dl class="hours">${pairs('hours').map(([d, h]) => html`<dt>${d}</dt><dd>${h || ''}</dd>`)}</dl>`; }
@@ -1059,7 +1061,7 @@ function pageHome() {
     <div class="collage reveal">${g[0] ? html`<img src="${g[0]}" alt="The thatched lapa and pond at Grand Bay Resort" loading="lazy">` : ''}${g[2] ? html`<img src="${g[2]}" alt="A celebration set up in the garden" loading="lazy">` : ''}</div>
     <div class="reveal"><span class="kicker">${set('home_welcome_kicker', 'Welcome to ' + set('short_name', 'Grand Bay Resort'))}</span><h2>${set('intro_title')}</h2><p class="lead">${set('intro_text')}</p><a class="link" href="#/about">Read our story ${icon('arrow')}</a>
       <div class="stats">${pairs('highlights').map(([n, l]) => html`<div class="stat"><b>${n}</b><span>${l || ''}</span></div>`)}</div></div></div></section>
-  <section style="padding-top:0"><div class="wrap">${secHead('Experiences', 'Celebrate, unwind and explore', 'From garden weddings to guided hikes, choose an experience to see details, packages and live availability.')}
+  <section style="padding-top:0"><div class="wrap">${secHead('Experiences', 'What you can do here', 'Garden weddings, guided hikes and more. Open one to see packages, prices and free dates.')}
     <div class="exp-grid">${featured.map((s, i) => expCard(s, i === 0))}</div>
     <p style="margin-top:28px"><a class="link" href="#/services">All experiences ${icon('arrow')}</a></p></div></section>
   ${spa ? html`<section class="band"><div class="wrap feature">
@@ -1075,7 +1077,7 @@ function pageHome() {
       <div class="row"><a class="btn" href="#/book?service=restaurant">Reserve a table</a><a class="link" href="#/restaurant">See the menu ${icon('arrow')}</a></div></div>
     ${specials.length ? html`<div class="reveal">${specials.map(m => html`<div class="menu-item"><div class="mi"><div class="mt"><span>${m.name}</span><span>${money(m.price)}</span></div><p>${m.description}</p></div></div>`)}</div>` : ''}</div></section>` : ''}
   ${set('press_quote') ? html`<section class="alt"><div class="wrap press reveal"><span class="kicker">${set('home_press_kicker', 'In the press')}</span><q>${set('press_quote')}</q><cite>${safeUrl(set('press_link')) ? html`<a href="${safeUrl(set('press_link'))}" target="_blank" rel="noopener noreferrer">${set('press_source')}</a>` : set('press_source')}</cite></div></section>` : ''}
-  ${S.testimonials.length ? html`<section><div class="wrap">${secHead('Guest notes', 'In their words', '')}<div class="grid g3">${S.testimonials.map(t => html`<figure class="reveal card pad" style="margin:0"><blockquote style="margin:0 0 14px;font:500 1.25rem/1.45 var(--serif);color:var(--forest)">${t.quote}</blockquote><figcaption class="muted">${t.author}${t.context ? `, ${t.context}` : ''}</figcaption></figure>`)}</div></div></section>` : ''}
+  ${S.testimonials.length ? html`<section><div class="wrap">${secHead('Guest notes', 'What guests say', '')}<div class="grid g3">${S.testimonials.map(t => html`<figure class="reveal card pad" style="margin:0"><blockquote style="margin:0 0 14px;font:500 1.25rem/1.45 var(--serif);color:var(--forest)">${t.quote}</blockquote><figcaption class="muted">${t.author}${t.context ? `, ${t.context}` : ''}</figcaption></figure>`)}</div></div></section>` : ''}
   ${g.length ? html`<section><div class="wrap row between" style="margin-bottom:22px"><div><span class="kicker">${set('social_handle')}</span><h2 style="margin:0">${set('gallery_title', 'Moments at ' + set('short_name', 'Grand Bay Resort'))}</h2></div><a class="link" href="#/gallery">Open the gallery ${icon('arrow')}</a></div>
     <div class="strip">${pics.slice(0, 6).map(x => html`<a href="#/gallery" aria-label="${x.caption || 'Gallery photo'}"><img src="${safeUrl(x.image_url)}" alt="" loading="lazy"></a>`)}</div></section>` : ''}
 `;
@@ -1124,12 +1126,12 @@ function pageAbout() {
   const why = pairs('why_choose'), vals = lines('core_values'), g = S.gallery.filter(x => x.media_type !== 'video').map(x => safeUrl(x.image_url)).filter(Boolean);
   return html`${pageHead('About Grand Bay Resort', 'Our story', set('tagline'), [[0, 'Our story']])}
   <section style="padding-top:30px"><div class="wrap split">
-    <div class="reveal"><h2>How it began</h2><p class="lead" style="white-space:pre-line">${set('about_story')}</p>${set('about_environment') ? html`<h3 style="margin-top:28px">The garden</h3><p class="muted" style="white-space:pre-line">${set('about_environment')}</p>` : ''}</div>
+    <div class="reveal"><h2>${set('about_heading', 'How it began')}</h2>${set('about_story').split(/\n\s*\n/).map((t, i) => html`<p class="${i ? '' : 'lead'}" style="white-space:pre-line">${t.trim()}</p>`)}${set('about_closing') ? html`<p class="about-close">${set('about_closing')}</p>` : ''}${set('about_environment') ? html`<h3 style="margin-top:28px">The garden</h3><p class="muted" style="white-space:pre-line">${set('about_environment')}</p>` : ''}</div>
     <div class="collage reveal">${g[0] ? html`<img src="${g[0]}" alt="The lapa at Grand Bay Resort" loading="lazy">` : ''}${g[1] ? html`<img src="${g[1]}" alt="Poolside at Grand Bay Resort" loading="lazy">` : ''}</div></div></section>
   <section class="alt"><div class="wrap grid g2"><div class="reveal"><span class="kicker vm-k"><span class="oi">${icon('eye')}</span>Our vision</span><p style="font:500 1.6rem/1.4 var(--serif);color:var(--forest)">${set('vision')}</p></div>
     <div class="reveal"><span class="kicker vm-k"><span class="oi">${icon('target')}</span>Our mission</span><p style="font:500 1.6rem/1.4 var(--serif);color:var(--forest)">${set('mission')}</p></div>
     ${vals.length ? html`<div class="reveal" style="grid-column:1/-1"><span class="kicker">Our values</span><ul class="values">${vals.map(v => { const [name, ic] = v.split('|').map(x => x.trim()); return html`<li><span class="oi">${icon(ICONS[ic] ? ic : valIcon(name))}</span>${name}</li>`; })}</ul></div>` : ''}</div></section>
-  ${why.length ? html`<section><div class="wrap">${secHead('Why Grand Bay Resort', 'Reasons guests return', '')}
+  ${why.length ? html`<section><div class="wrap">${secHead('Why Grand Bay Resort', 'Why guests choose us', '')}
     <ol class="grid g4" style="list-style:none;padding:0;margin:0">${why.map(([t, d], i) => html`<li class="reveal"><span style="font:600 2rem/1 var(--sans);color:var(--brass)">${String(i + 1).padStart(2, '0')}</span><h3 style="margin-top:12px">${t}</h3><p class="muted" style="margin:0">${d || ''}</p></li>`)}</ol></div></section>` : ''}
   ${set('management_intro') ? html`<section style="padding-top:0"><div class="wrap"><span class="kicker">Our team</span><p class="lead" style="white-space:pre-line">${set('management_intro')}</p></div></section>` : ''}`;
 }
@@ -1158,7 +1160,7 @@ function pageService(slug) {
         <p class="price" style="font-size:1.6rem;margin-bottom:6px">${p.price != null ? money(p.price, (svcById(p.service_id) || {}).stay_mode) : (p.price_note || 'Price on request')}${p.price != null && p.price_note ? html` <span class="muted small" style="font-family:var(--sans)">${p.price_note}</span>` : ''}</p>
         <p class="muted">${p.description}</p>${p.inclusions ? html`<ul class="ticks">${p.inclusions.split(/\r?\n/).filter(Boolean).map(x => html`<li>${icon('check')}<span>${x}</span></li>`)}</ul>` : ''}
         <a class="btn sm" href="#/book?service=${s.slug}&package=${p.id}">Choose this package</a></article>`)}</div></div>` : ''}
-      <div class="card pad" id="enquire"><h2>Ask us anything</h2><p class="muted">Send a question or request a quotation and we will reply quickly.</p>${enquiryForm(s.id, `${s.name} enquiry`)}</div>
+      <div class="card pad" id="enquire"><h2>Ask us anything</h2><p class="muted">Send a question or ask for a quotation. ${set('reply_promise')}</p>${enquiryForm(s.id, `${s.name} enquiry`)}</div>
     </div>
     <aside class="card pad summary sticky"><span class="kicker">Pricing</span><p class="price" style="font-size:1.9rem;margin-bottom:10px">${priceText(s)}</p>
       <dl><dt>Booking</dt><dd>${pill(s.booking_mode, MODE[s.booking_mode])}</dd><dt>Maximum guests</dt><dd>${s.max_guests}</dd>${s.stay_mode ? html`<dt>Type</dt><dd>Overnight stay</dd>` : ''}${s.time_slots ? html`<dt>Start times</dt><dd>${s.time_slots.split(',').join(', ')}</dd>` : ''}</dl>
@@ -1168,7 +1170,7 @@ function pageService(slug) {
       <p class="faint small" style="margin:16px 0 0">${set('booking_note')}</p></aside></div></section>`;
 }
 function pagePackages() {
-  return html`${pageHead('Packages & pricing', 'Packages and prices', 'Indicative prices. Final quotes are confirmed by our team, and nothing is charged online.', [[0, 'Packages']])}
+  return html`${pageHead('Packages & pricing', 'Packages and prices', 'Prices are a guide. Our team confirms the final quote, and you only pay online once your booking is priced.', [[0, 'Packages']])}
   <section style="padding-top:20px"><div class="wrap">${S.services.map(s => { const pk = S.packages.filter(p => p.service_id === s.id); return html`<article class="reveal pkg-row">
     <a href="#/services/${s.slug}" class="svc-media" style="aspect-ratio:4/3">${media(s.image_url, '', s.icon)}</a>
     <div><div class="row between"><h3 style="margin:0"><a href="#/services/${s.slug}" style="color:inherit;text-decoration:none">${s.name}</a></h3><span class="price">${priceText(s)}</span></div><p class="muted">${s.tagline}</p>
@@ -1248,7 +1250,7 @@ function pageRestaurant() {
 }
 function pageContact() {
   const email = set('email');
-  return html`${pageHead('Visit', 'Find us and get in touch', 'Questions, quotes or directions. We are a message away.', [[0, 'Visit']])}
+  return html`${pageHead('Visit', 'Find us and get in touch', 'Ask a question, request a quote or get directions.', [[0, 'Visit']])}
   <section style="padding-top:30px"><div class="wrap split" style="align-items:start">
     <div class="stack">
       ${phones().map(p => html`<a class="contact-card" href="${telHref(p)}"><span class="oi">${icon('phone')}</span><span><b>Call</b><br><span class="muted">${p}</span></span></a>`)}
@@ -1323,10 +1325,11 @@ function stepHtml() {
     return html`<h2>${B.cart.length ? 'Add more experiences' : 'What would you like to book?'}</h2>
       <p class="muted">Add every experience you would like to your cart. On the next screen you choose the date, time and guests for each one.</p>
       <div class="opt-grid" aria-label="Experiences">${S.services.map(x => { const on = B.picks.includes(x.id); return html`<button class="opt pick" aria-pressed="${tf(on)}" data-act="b-svc" data-id="${x.id}"><span class="oi">${safeUrl(x.image_url) ? html`<img src="${safeUrl(x.image_url)}" alt="" loading="lazy">` : icon(x.icon)}</span><span><b>${x.name}</b><small>${priceText(x)}</small></span><span class="pick-tag">${on ? 'In cart' : 'Add'}</span></button>`; })}</div>${fErr('sid')}
-      ${navBtns(n ? `Continue with ${n} experience${n > 1 ? 's' : ''}` : B.cart.length ? 'Continue to your details' : 'Continue')}`;
+      ${navBtns(n ? `Continue with ${n} more experience${n > 1 ? 's' : ''}` : B.cart.length ? 'Continue to your details' : 'Continue')}`;
   }
   if (B.step === 2) {
     const slots = s.time_slots ? s.time_slots.split(',').map(t => t.trim()).filter(Boolean) : [];
+    if (slots.length === 1 && !B.time) B.time = slots[0];
     const pk = S.packages.filter(p => p.service_id === s.id), total = B.cart.length + 1 + B.queue.length;
     return html`${total > 1 ? html`<p class="small muted" style="margin:0 0 4px"><b>Experience ${B.cart.length + 1} of ${total}</b></p>` : ''}<h2>${s.name}</h2>
       ${pk.length ? html`<h3 style="margin-top:6px">Package <span class="muted small" style="font-family:var(--sans)">(optional)</span></h3><div class="opt-grid" role="radiogroup" aria-label="Package">
@@ -1590,11 +1593,11 @@ const itemEst = c => { const s = svcById(c.sid); if (!s) return null; return est
 function bookSummary() {
   const s = svcById(B.sid), p = S.packages.find(x => x.id === B.pid);
   const cur = s ? { sid: B.sid, pid: B.pid, date: B.date, end: B.end, time: B.time, guests: B.guests } : null, fresh = Date.now() - (B.addedAt || 0) < 1500;
-  const row = (c, i, now) => { const x = estParts(c); if (!x) return ''; return html`<tr class="${now ? 'now' : fresh && i === B.cart.length - 1 ? 'new' : ''}"><td><b>${x.s.name}</b>${x.p ? html` <span class="muted">(${x.p.name})</span>` : ''}<br><span class="small muted">${c.date ? itemWhen(c) : 'Date to choose'}${c.guests ? `, ${c.guests} guest${Number(c.guests) === 1 ? '' : 's'}` : ''}${x.amount != null && x.qtyText !== '1' ? `, ${money(x.rate, x.s.stay_mode)} × ${x.qtyText}` : ''}</span></td><td class="num">${x.amount != null ? money(x.amount, x.s.stay_mode) : 'On request'}</td><td class="ci-x">${now ? html`<span class="small muted">Adding</span>` : html`<button class="linkbtn" data-act="b-cart-del" data-i="${i}" aria-label="Remove ${x.s.name}">${icon('close')}</button>`}</td></tr>`; };
+  const row = (c, i, now) => { const x = estParts(c); if (!x) return ''; return html`<tr class="${now ? 'now' : fresh && i === B.cart.length - 1 ? 'new' : ''}"><td><b>${x.s.name}</b>${x.p ? html` <span class="muted">(${x.p.name})</span>` : ''}<br><span class="small muted">${c.date ? itemWhen(c) : 'Date to choose'}${c.guests ? `, ${c.guests} guest${Number(c.guests) === 1 ? '' : 's'}` : ''}${x.amount != null && x.qtyText !== '1' ? `, ${money(x.rate, x.s.stay_mode)} × ${x.qtyText}` : ''}</span></td><td class="num">${x.amount != null ? money(x.amount, x.s.stay_mode) : 'On request'}</td><td class="ci-x">${now ? (B.step < 3 ? html`<span class="small muted">Adding</span>` : '') : html`<button class="linkbtn" data-act="b-cart-del" data-i="${i}" aria-label="Remove ${x.s.name}">${icon('close')}</button>`}</td></tr>`; };
   const priced = [...B.cart, ...(cur && B.date ? [cur] : [])].map(estParts).filter(Boolean), sum = priced.reduce((a, x) => a + (x.amount || 0), 0), open = priced.some(x => x.amount == null);
-  const count = B.cart.length + (cur ? 1 : 0) + B.picks.length;
+  const waiting = [...B.queue, ...B.picks], count = B.cart.length + (cur ? 1 : 0) + waiting.length;
   const inv = count ? html`<div class="cart-inv"><div class="ci-head"><span class="kicker">Your booking</span><span class="small muted">${count} item${count > 1 ? 's' : ''}</span></div>
-    <table class="tbl ci"><tbody>${B.cart.map((c, i) => row(c, i, false))}${cur ? row(cur, -1, true) : ''}${B.picks.map(id => html`<tr class="now"><td><b>${svcById(id)?.name}</b><br><span class="small muted">Dates and guests next</span></td><td class="num"></td><td class="ci-x"></td></tr>`)}</tbody>
+    <table class="tbl ci"><tbody>${B.cart.map((c, i) => row(c, i, false))}${cur ? row(cur, -1, true) : ''}${waiting.map(id => html`<tr class="now"><td><b>${svcById(id)?.name}</b><br><span class="small muted">Dates and guests next</span></td><td class="num"></td><td class="ci-x"></td></tr>`)}</tbody>
     <tfoot><tr><th>Estimated total${open ? ' (items on request not included)' : ''}</th><th class="num">${money(sum)}</th><th></th></tr></tfoot></table>${fxNote()}</div>` : html`<span class="kicker">Your cart</span><p class="muted">Add the experiences you would like.</p>`;
   if (!s) return html`${inv}${B.picks.length ? html`<p class="small muted">You choose dates and guests next.</p>` : B.cart.length ? html`<p class="small muted">Add more experiences, or continue to your details.</p>` : ''}`;
   return html`${inv}${B.queue.length ? html`<p class="small muted" style="margin:0 0 10px">Still to come: ${B.queue.map(id => svcById(id)?.name).join(', ')}</p>` : ''}<div class="sum-img">${media(s.image_url, '', s.icon)}</div><span class="kicker">${B.cart.length ? 'Adding now' : 'Your booking'}</span><h3>${s.name}</h3><dl>
@@ -1697,7 +1700,7 @@ function bookDone() {
       ${stay ? html`<li>${icon('clock')}<span>Check-in is from <b>${set('checkin_time', '14:00')}</b> and check-out is by <b>${set('checkout_time', '10:00')}</b>.</span></li>` : ''}
       <li>${icon('help')}<span>${set('welcome_note')}</span></li><li>${icon('phone')}<span>To change or cancel, send your reference to us on WhatsApp or call us.</span></li></ul></div>
     <div class="card pad" style="text-align:left;margin-top:14px"><h2 class="h-sm">Payment</h2><p>${set('payment_instructions')}</p>${set('bank_details') ? html`<pre class="bank">${set('bank_details')}</pre>` : ''}
-      <p class="small muted">Please use ${items[0].reference} as your payment reference.</p>${onlinePayOn() || paypalOn() ? html`<div class="row" style="margin:8px 0">${onlinePayOn() ? html`<button class="btn gold" data-act="pay-online" data-p="fnb">Pay online with ${set('payment_gateway_name', 'card')}${payMode() === 'test' ? ' (test mode)' : ''}</button>` : ''}${paypalOn() ? html`<button class="btn ghost" data-act="pay-online" data-p="paypal">Pay with PayPal (charged in ${set('paypal_currency', 'USD')})</button>` : ''}</div><p class="small muted">Online payments open on the provider's secure page. Only the amount still owing is charged, and it can only be paid once your booking has been priced.</p>` : ''}<div id="proof-status">${proofStatus()}</div>
+      <p class="small muted">Please use ${items[0].reference} as your payment reference.</p>${onlinePayOn() || paypalOn() ? html`<div class="row" style="margin:8px 0">${onlinePayOn() ? html`<button class="btn gold" data-act="pay-online" data-p="fnb">Pay online with ${set('payment_gateway_name', 'card')}${payMode() === 'test' ? ' (test mode)' : ''}</button>` : ''}${paypalOn() ? html`<button class="btn ghost" data-act="pay-online" data-p="paypal">Pay with PayPal (charged in ${set('paypal_currency', 'USD')})</button>` : ''}</div><p class="small muted">Once we have priced your booking, you can pay online on the provider's secure page. You only pay the amount still owing.</p>` : ''}<div id="proof-status">${proofStatus()}</div>
       <label class="btn sm ghost">${icon('upload')} Upload proof of payment<input type="file" class="sr" accept="image/jpeg,image/png,image/webp,application/pdf" data-proof-later></label></div>
     <div class="row center" style="margin-top:18px"><a class="btn wa" href="${waLink(msg)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} Send to us on WhatsApp</a>
       <button class="btn ghost" data-act="ics">${icon('calendar')} Add to calendar</button><button class="btn ghost" data-act="print">${icon('print')} Print</button></div>
@@ -1798,7 +1801,7 @@ const GUEST_ACT = {
     b.disabled = true; b.textContent = 'Sending';
     const { error } = await logQuote('Quotation request');
     if (error) { b.disabled = false; b.textContent = 'Request a quotation'; return toast(errText(error), 'error'); }
-    B.quoteDone = 'Thank you. Your quotation request reached our reception team. They will prepare it and send it to you. You can still send your booking request below.';
+    B.quoteDone = 'Thank you. Reception has your request and will send you a quotation. You can still send your booking request below.';
     const q = $('.quote-box'); if (q) q.outerHTML = String(quoteBox()); toast('Quotation request sent.');
   },
   'b-add': () => {
@@ -1808,7 +1811,7 @@ const GUEST_ACT = {
     if (!s.stay_mode && B.cart.some(c => c.sid === B.sid && c.date === B.date)) { toast('This experience and date is already in your booking.', 'error'); return; }
     B.cart.push({ sid: B.sid, pid: B.pid, date: B.date, end: B.end, time: B.time, guests: B.guests }); B.addedAt = Date.now();
     Object.assign(B, { sid: null, pid: null, date: null, end: null, time: '', guests: '', month: s.stay_mode && B.cart.at(-1)?.date ? (d => new Date(d.getFullYear(), d.getMonth(), 1))(parseISO(B.cart.at(-1).date)) : null, avail: {}, availKey: '', step: 1, errors: {} });
-    redrawStep(); toast(`${s.name} added. Now choose the next experience.`);
+    redrawStep(); toast(`${s.name} added. Choose another experience or continue.`);
     const h = $('#step h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
   },
   'b-cart-del': b => { B.cart.splice(Number(b.dataset.i), 1); $('#bsum').innerHTML = String(bookSummary()); },
@@ -1889,7 +1892,7 @@ async function payOnline(btn) {
   return startOnlinePay((r.items ? r.items[0] : r).reference, r.email, btn.dataset.p || 'fnb', btn);
 }
 function pagePay(q) {
-  return html`${pageHead('Payments', 'Pay for your booking', 'Pay your booking balance securely by card on FNB\'s payment page. Your card details go only to FNB, never to us.', [[0, 'Pay online']])}
+  return html`${pageHead('Payments', 'Pay for your booking', 'Pay your booking balance by card on FNB\'s secure payment page. We never see your card details.', [[0, 'Pay online']])}
   <section style="padding-top:20px"><div class="wrap" style="max-width:640px">${onlinePayOn() ? html`<form class="card pad" data-form="pay-online" novalidate>
     ${payMode() === 'test' ? html`<p class="small" style="background:#fdf3dc;padding:8px 10px;margin:0 0 12px"><b>Test mode.</b> No real money moves. Use the FNB PayGate test card 4000 0000 0000 0002, any future expiry date and any CVV.</p>` : ''}
     <div class="form-grid"><div class="field"><label for="po-r">Booking reference</label><input id="po-r" name="ref" class="mono" maxlength="11" placeholder="GB-XXXXXXXX" value="${String(q.ref || '').toUpperCase().slice(0, 11)}" required></div>
