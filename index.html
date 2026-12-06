@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-aV+vq+oUpMOvvfFxPhMMDL7Z6GPXlkCw2UZYa4ypTpc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-FREF0VPf3wuTbSSTm94HUjarWE5pEU80Y8pt7KEk0e4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -1041,7 +1041,7 @@ const csvCell = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = 
 const toCSV = (rows, cols) => [cols.map(c => csvCell(c[0])).join(','), ...rows.map(r => cols.map(c => csvCell(c[1](r))).join(','))].join('\r\n');
 
 /* Layout */
-const NAV = [['#/about', 'Our story'], ['#/services', 'Experiences'], ['#/packages', 'Packages'], ['#/restaurant', 'Dining'], ['#/gallery', 'Gallery'], ['#/faq', 'FAQ'], ['#/contact', 'Visit']];
+const NAV = [['#/about', 'Our story'], ['#/services', 'Experiences'], ['#/packages', 'Packages'], ['#/restaurant', 'Menu'], ['#/gallery', 'Gallery'], ['#/faq', 'FAQ'], ['#/contact', 'Visit']];
 function logoHtml(href = '#/') {
   const img = safeUrl(set('logo_url')), base = safeUrl(set('logo_base_url')), palms = safeUrl(set('logo_palms_url')), birds = safeUrl(set('logo_birds_url'));
   const inner = base && palms ? html`<span class="logo-anim"><img src="${base}" alt=""><img class="lp" src="${palms}" alt="">${birds ? html`<img class="lb" src="${birds}" alt="">` : ''}</span>` : img ? html`<img src="${img}" alt="">` : logoSvg();
@@ -1135,7 +1135,7 @@ function pageHome() {
   return html`<section class="hero" aria-label="Welcome">${imgs.map((u, i) => html`<img class="slide ${i === 0 ? 'on' : ''}" src="${u}" alt="" ${i === 0 ? raw('fetchpriority="high"') : raw('loading="lazy"')}>`)}
     <div class="wrap hero-inner"><span class="kicker">${set('hero_eyebrow')}</span>${(() => { const ph = set('tagline').split('.').map(x => x.trim()).filter(Boolean); return ph.length > 1 ? html`<span class="script tag-rot" role="text" aria-label="${set('tagline')}">${ph.map((x, i) => html`<span aria-hidden="true" style="animation-duration:${ph.length * 3.2}s;animation-delay:${i * 3.2}s">${x}.</span>`)}</span>` : html`<span class="script">${set('tagline')}</span>`; })()}
       <h1 tabindex="-1">${set('hero_title')}</h1><p class="lead">${set('hero_subtitle')}</p>
-      <div class="row"><a class="btn gold" href="#/book">Book your visit</a><a class="btn light" href="${waLink()}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} WhatsApp us</a></div></div>
+      <div class="row"><a class="btn gold" href="#/book">Book your visit</a><a class="btn light" href="#/restaurant">${icon('dish')} See our menu</a><a class="btn light" href="${waLink()}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} WhatsApp us</a></div></div>
     ${imgs.length > 1 ? html`<div class="dots" role="group" aria-label="Slideshow">${imgs.map((_, i) => html`<button data-act="slide" data-i="${i}" aria-label="Show photo ${i + 1}" aria-current="${tf(i === 0)}"></button>`)}</div>` : ''}</section>
   ${quickBook()}
   ${promoRail(true)}
@@ -1155,7 +1155,7 @@ function pageHome() {
   ${bannerAds()}
   ${rest ? html`<section class="alt"><div class="wrap split" style="align-items:start">
     <div class="reveal"><span class="kicker">${set('home_restaurant_kicker', 'The restaurant & bar')}</span><h2>${set('home_restaurant_title', 'Long lunches under the trees')}</h2><p class="lead">${set('restaurant_intro')}</p>
-      <div class="row"><a class="btn" href="#/book?service=restaurant">Reserve a table</a><a class="link" href="#/restaurant">See the menu ${icon('arrow')}</a></div></div>
+      <div class="row"><a class="btn" href="#/book?service=restaurant">Reserve a table</a><a class="btn gold" href="#/restaurant">See the full menu ${icon('arrow')}</a></div></div>
     ${specials.length ? html`<div class="reveal">${specials.map(m => html`<div class="menu-item"><div class="mi"><div class="mt"><span>${m.name}</span><span>${money(m.price)}</span></div><p>${m.description}</p></div></div>`)}</div>` : ''}</div></section>` : ''}
   ${set('press_quote') ? html`<section class="alt"><div class="wrap press reveal"><span class="kicker">${set('home_press_kicker', 'In the press')}</span><q>${set('press_quote')}</q><cite>${safeUrl(set('press_link')) ? html`<a href="${safeUrl(set('press_link'))}" target="_blank" rel="noopener noreferrer">${set('press_source')}</a>` : set('press_source')}</cite></div></section>` : ''}
   ${S.testimonials.length ? html`<section><div class="wrap">${secHead('Guest notes', 'What guests say', '')}<div class="grid g3">${S.testimonials.map(t => html`<figure class="reveal card pad" style="margin:0"><blockquote style="margin:0 0 14px;font:500 1.25rem/1.45 var(--serif);color:var(--forest)">${t.quote}</blockquote><figcaption class="muted">${t.author}${t.context ? `, ${t.context}` : ''}</figcaption></figure>`)}</div></div></section>` : ''}
@@ -1316,7 +1316,7 @@ function pageRestaurant() {
   return html`${pageHead('Dining', 'The restaurant and bar', set('restaurant_intro'), [[0, 'Dining']])}
   <section style="padding-top:30px"><div class="wrap book-grid">
     <div class="stack">${specials.length ? html`<div class="card pad specials" style="border-color:var(--brass)"><span class="kicker">This week</span><h2>Specials</h2><div class="sp-grid">${specials.map(item)}</div></div>` : ''}
-      ${secs.length ? html`<div class="mbook card pad closed" data-page="0">
+      ${secs.length ? html`<div class="mbook card pad" data-page="0">
         <div class="mb-cover"><span class="kicker">${set('short_name', 'Grand Bay Resort')}</span><h3>Our menu</h3><p class="muted">${secs.length} sections, ${S.menu.length} dishes</p><button type="button" class="btn gold" data-act="mb-open">Open the menu ${icon('arrow')}</button></div>
         <div class="mb-top"><input type="search" data-menu-q placeholder="Search the menu, for example ribs" aria-label="Search the menu" maxlength="60">
           <div class="mb-tabs" role="group" aria-label="Menu sections"><button type="button" data-act="mb-go" data-p="0" aria-pressed="true">Contents</button>${secs.map((sec, i) => html`<button type="button" data-act="mb-go" data-p="${i + 1}" aria-pressed="false">${sec}</button>`)}</div></div>
@@ -4075,6 +4075,7 @@ async function render() {
   if (pg === 'specials') { startHero(); if (path[1]) promoOpen(path[1]); }
   if (pg === 'about') startCollage();
   if (pg === 'book' && B.step === 2) loadAvail();
+  if (pg === 'restaurant' && $('.mbook')) menuGo(1);
   window.scrollTo(0, 0); onScroll();
   const h1 = $('h1', main); if (h1 && document.activeElement !== document.body) h1.focus({ preventScroll: true });
 }
