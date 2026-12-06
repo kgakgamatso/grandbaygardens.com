@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-fbeqRiVuVtou7BN8xgz/yRXn6viAjMRps0N+HuHfGBg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-k7AwodwqtAgg9OV1yflLH03Y2xz6ACUsW5XftFXg1DU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -369,6 +369,14 @@ input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--fore
 .full-story{margin:4px 0 8px}.full-story summary{cursor:pointer;font-weight:600;color:var(--forest);padding:8px 0;min-height:44px;display:flex;align-items:center}
 .full-story[open] summary{margin-bottom:8px}
 .vm-top{padding:22px 0}.vm-top .grid{gap:18px 40px}.vm-top .values li{font-size:1.15rem}.vm-top .vm-k .oi,.vm-top .values .oi{width:38px;height:38px}
+.why-list .why-i{padding:18px 16px 20px;border-radius:var(--r);transition:opacity .9s ease calc(var(--d) * 160ms),transform .9s ease calc(var(--d) * 160ms),background .3s,box-shadow .3s}
+.why-list .why-i.in:hover{background:var(--paper);box-shadow:var(--shadow);transform:translateY(-4px);transition-delay:0s}
+.why-n{display:inline-block;font:600 2rem/1 var(--sans);color:var(--brass)}
+.why-i.in .why-n{animation:whyPop .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--d) * 160ms + .25s)}
+.why-i h3{position:relative;padding-bottom:8px}
+.why-i h3::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--accent);transition:width .8s ease calc(var(--d) * 160ms + .45s)}
+.why-i.in h3::after{width:42px}.why-i:hover h3::after{width:100%;transition-delay:0s}
+@keyframes whyPop{0%{transform:scale(.4) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
 .vm-t{font:500 1.25rem/1.45 var(--serif);color:var(--forest);margin:0}
 @media (max-width:860px){.about-split .collage{position:relative;top:auto;min-height:260px}.about-facts{grid-template-columns:1fr 1fr}}
 .about-close{font:italic 500 1.15rem/1.45 var(--serif);color:var(--forest);border-left:3px solid var(--accent);padding-left:16px;margin:18px 0 0}
@@ -1182,7 +1190,7 @@ function pageAbout() {
     <div class="reveal"><h2>${set('about_heading', 'How it began')}</h2>${lines('about_facts').length ? html`<ul class="about-facts">${lines('about_facts').slice(0, 4).map(l => { const [b, s] = l.split('|').map(x => x.trim()); return html`<li><b>${b}</b><span>${s || ''}</span></li>`; })}</ul>` : ''}${set('about_story').split(/\n\s*\n/).filter(t => t.trim()).map((t, i) => html`<p class="${i ? '' : 'lead'}" style="white-space:pre-line">${t.trim()}</p>`)}${set('about_story_full').trim() ? html`<details class="full-story"><summary>Read the full story</summary>${set('about_story_full').split(/\n\s*\n/).filter(t => t.trim()).map(t => html`<p style="white-space:pre-line">${t.trim()}</p>`)}</details>` : ''}${set('about_closing') ? html`<p class="about-close">${set('about_closing')}</p>` : ''}${set('about_environment') ? html`<h3 style="margin-top:28px">The garden</h3><p class="muted" style="white-space:pre-line">${set('about_environment')}</p>` : ''}</div>
     <div class="collage reveal">${g[0] ? html`<img src="${g[0]}" alt="The lapa at Grand Bay Resort" loading="lazy">` : ''}${g[1] ? html`<img src="${g[1]}" alt="Poolside at Grand Bay Resort" loading="lazy">` : ''}</div></div></section>
   ${why.length ? html`<section><div class="wrap">${secHead('Why Grand Bay Resort', 'Why guests choose us', '')}
-    <ol class="grid g4" style="list-style:none;padding:0;margin:0">${why.map(([t, d], i) => html`<li class="reveal"><span style="font:600 2rem/1 var(--sans);color:var(--brass)">${String(i + 1).padStart(2, '0')}</span><h3 style="margin-top:12px">${t}</h3><p class="muted" style="margin:0">${d || ''}</p></li>`)}</ol></div></section>` : ''}
+    <ol class="grid g4 why-list" style="list-style:none;padding:0;margin:0">${why.map(([t, d], i) => html`<li class="reveal why-i" style="--d:${i}"><span class="why-n">${String(i + 1).padStart(2, '0')}</span><h3 style="margin-top:12px">${t}</h3><p class="muted" style="margin:0">${d || ''}</p></li>`)}</ol></div></section>` : ''}
   ${set('management_intro') ? html`<section style="padding-top:0"><div class="wrap"><span class="kicker">Our team</span><p class="lead" style="white-space:pre-line">${set('management_intro')}</p></div></section>` : ''}`;
 }
 function pageServices(q) {
