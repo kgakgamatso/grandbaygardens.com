@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-ywXhTbUNArE2eClL8kG6E2Qg3Gss5SvooeZ/2f71jIk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-aV+vq+oUpMOvvfFxPhMMDL7Z6GPXlkCw2UZYa4ypTpc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -791,6 +791,8 @@ section{padding:clamp(26px,3.2vw,46px) 0}
 .promo-top{padding:22px 0 8px}
 .promo>button.pm{display:block;padding:0;border:0;cursor:pointer;background:none;width:100%}.promo-top .promo>button.pm{width:38%}
 .pt-t{font:inherit;color:inherit;text-align:left;text-decoration:none}.pt-t:hover{text-decoration:underline}
+.mp-fig{position:relative;min-height:240px;display:grid;place-items:center;background:rgba(255,255,255,.06)}
+.mp-price{position:absolute;right:12px;top:12px;z-index:1;background:var(--paper);color:var(--forest);font:700 1.2rem/1 var(--sans);padding:10px 14px;box-shadow:var(--shadow)}
 .mp-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;color:#fff}.mp-nav .btn{color:#fff;border-color:rgba(255,255,255,.5)}
 .page-head .lead{max-width:none}
 .promo-full img{width:100%;max-height:52vh;object-fit:contain;background:var(--sand);margin-bottom:12px}
@@ -1309,7 +1311,7 @@ function openLightbox(i) {
 function pageRestaurant() {
   const specials = S.menu.filter(m => m.is_special), secs = [...new Set(S.menu.map(m => m.section))], r = svcBySlug('restaurant');
   const item = m => { const u = safeUrl(m.image_url), q = MO.items[m.id] || 0;
-    return html`<div class="menu-item" data-mid="${m.id}">${u ? html`<button type="button" class="mi-img" data-act="menu-photo" data-src="${u}" data-name="${m.name}" aria-label="View photo of ${m.name}"><img src="${u}" alt="" loading="lazy"></button>` : ''}<div class="mi"><div class="mt"><span>${m.name}</span><span>${m.price != null ? money(m.price) : ''}</span></div>${m.description ? html`<p>${m.description}</p>` : ''}
+    return html`<div class="menu-item" data-mid="${m.id}">${u ? html`<button type="button" class="mi-img" data-act="menu-photo" data-src="${u}" data-name="${m.name}" data-price="${m.price != null && Number(m.price) > 0 ? money(m.price) : ''}" aria-label="View photo of ${m.name}"><img src="${u}" alt="" loading="lazy"></button>` : ''}<div class="mi"><div class="mt"><span>${m.name}</span><span>${m.price != null ? money(m.price) : ''}</span></div>${m.description ? html`<p>${m.description}</p>` : ''}
       <div class="mi-act">${u ? html`<button type="button" class="linkbtn mi-photo" data-act="menu-photo" data-src="${u}" data-name="${m.name}">View photo</button>` : ''}${m.price != null && Number(m.price) > 0 && orderOn() ? html`<span class="mo-q" data-q="${m.id}">${moQtyCtl(m.id, q)}</span>` : ''}</div></div></div>`; };
   return html`${pageHead('Dining', 'The restaurant and bar', set('restaurant_intro'), [[0, 'Dining']])}
   <section style="padding-top:30px"><div class="wrap book-grid">
@@ -1564,8 +1566,8 @@ function moQtyCtl(id, q) { const nm = S.menu.find(x => x.id === id)?.name || '';
 const orderOn = () => String(set('menu_ordering') || 'on').trim().toLowerCase() !== 'off';
 const MP = { list: [], i: 0 };
 function mpShow(i) {
-  const n = MP.list.length; if (!n) return; MP.i = (i + n) % n; const [src, name] = MP.list[MP.i], u = safeUrl(src); if (!u) return;
-  openModal(name || 'Menu', html`<img src="${u}" alt="${name || ''}">${n > 1 ? html`<div class="mp-nav"><button type="button" class="btn sm ghost" data-act="mp-step" data-d="-1" aria-label="Previous dish">${icon('back')} Previous</button><span>${MP.i + 1} of ${n}</span><button type="button" class="btn sm ghost" data-act="mp-step" data-d="1" aria-label="Next dish">Next ${icon('arrow')}</button></div>` : ''}`, { cls: 'lightbox', noFocus: true });
+  const n = MP.list.length; if (!n) return; MP.i = (i + n) % n; const [src, name, price] = MP.list[MP.i], u = safeUrl(src); if (!u) return;
+  openModal(name || 'Menu', html`<div class="mp-fig">${price ? html`<span class="mp-price">${price}</span>` : ''}<img src="${u}" alt="${name || ''}"></div>${n > 1 ? html`<div class="mp-nav"><button type="button" class="btn sm ghost" data-act="mp-step" data-d="-1" aria-label="Previous dish">${icon('back')} Previous</button><span>${MP.i + 1} of ${n}</span><button type="button" class="btn sm ghost" data-act="mp-step" data-d="1" aria-label="Next dish">Next ${icon('arrow')}</button></div>` : ''}`, { cls: 'lightbox', noFocus: true });
 }
 function moTray() { const n = moCount(); return html`<span><b>${n} item${n === 1 ? '' : 's'}</b> · ${money(moTotal())}</span><button type="button" class="btn sm gold" data-act="mo-review">Review order</button>`; }
 function moRedraw(id) {
@@ -1629,7 +1631,7 @@ const PUB_ACT = {
   promo: b => promoOpen(b.dataset.id),
   'promo-copy': b => { (navigator.clipboard?.writeText(b.dataset.url) || Promise.reject()).then(() => toast('Link copied.'), () => toast(b.dataset.url)); },
   'mo-clear': () => { MO.items = {}; moSave(); closeModal(); $$('[data-q]').forEach(el => { el.innerHTML = String(moQtyCtl(el.dataset.q, 0)); }); moRedraw(); },
-  'menu-photo': b => { const list = [...new Map($$('.mi-img[data-act="menu-photo"]').map(x => [x.dataset.src, x.dataset.name])).entries()]; MP.list = list; mpShow(Math.max(0, list.findIndex(x => x[0] === b.dataset.src))); },
+  'menu-photo': b => { const list = [...new Map($$('.mi-img[data-act="menu-photo"]').map(x => [x.dataset.src, [x.dataset.src, x.dataset.name, x.dataset.price || '']])).values()]; MP.list = list; mpShow(Math.max(0, list.findIndex(x => x[0] === b.dataset.src))); },
   'mp-step': b => mpShow(MP.i + Number(b.dataset.d)),
   'cookie-accept': () => { ls.set('gb_consent', 'all:' + Date.now()); loadClarity(); $('#cookie').hidden = true; toast('Thank you. Your choice is saved.'); },
   'cookie-essential': () => { ls.set('gb_consent', 'essential:' + Date.now()); $('#cookie').hidden = true; toast('Only essential storage will be used.'); },
