@@ -17,4 +17,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://kgakgamatso.github.io/grandbaygardens.com/sitemap.xml
+Sitemap: https://grandbayresortbw.com/sitemap.xml
