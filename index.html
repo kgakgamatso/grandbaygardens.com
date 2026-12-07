@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-iD2JBE+DiTs4htAWdBEEMS0SV9uERRQwvG2y+fBgbCg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-Yd5LvYpFGXRaASITZuyFI+B6OpTCuR1mDxZeGjYNefk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -235,6 +235,7 @@ section{padding:clamp(40px,5.5vw,76px) 0}
 .ad-pop img{width:100%;max-height:52vh;object-fit:cover}
 .ad-pop .ab{padding:24px 26px 26px;text-align:center}
 .ad-pop .script{font-size:3.2rem;display:block}
+@media (max-width:600px){dialog.ad-pop{width:min(86vw,380px);max-height:78dvh}.ad-pop img{max-height:30vh}.ad-pop .ab{padding:12px 16px 16px}.ad-pop .script{font-size:2.1rem;line-height:1.1}.ad-pop .ab h3{font-size:1.15rem;margin:2px 0 6px}.ad-pop .ab p{font-size:.9rem;line-height:1.4;margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.ad-pop .ab .btn{min-height:42px;padding:0 16px}}
 
 /* Gallery */
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
@@ -304,6 +305,8 @@ input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--fore
 .book-grid{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start}
 @media (max-width:980px){.book-grid{grid-template-columns:1fr}.sticky{position:static!important}}
 .sticky{position:sticky;top:104px}
+.list-plain .mono{white-space:nowrap}
+.bprog{display:flex;align-items:center;gap:12px;margin:0 0 14px}.bprog-bar{flex:1;height:6px;border-radius:99px;background:var(--sand-2);overflow:hidden}.bprog-bar i{display:block;height:100%;background:var(--forest);border-radius:99px;transition:width .4s ease}.bprog span{font:600 .9rem/1 var(--sans);color:var(--forest);white-space:nowrap}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;list-style:none;padding:0;margin:0 0 28px}
 .steps li{display:flex;flex-direction:column;gap:10px;font:500 .9rem/1.2 var(--sans);color:var(--faint)}
 .steps li::before{content:"";height:3px;background:var(--sand-2)}
@@ -407,10 +410,16 @@ input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--fore
 .tbl.ci tfoot th.num{text-align:right}
 @keyframes ciIn{from{opacity:0;transform:translateY(-8px);background:color-mix(in srgb,var(--accent) 50%,transparent)}to{opacity:1;transform:none}}
 /* Specials pop now and then, one after another */
-@keyframes sPop{0%,84%,100%{transform:none}89%{transform:scale(1.035) rotate(-.4deg)}94%{transform:scale(.995)}}
-@keyframes bPop{0%,84%,100%{transform:none}89%{transform:scale(1.15)}}
-.rail .promo{animation:sPop 10s ease-in-out infinite}
-.rail .promo .badge{animation:bPop 10s ease-in-out infinite;transform-origin:left bottom}
+@keyframes spIn{from{opacity:0;transform:translateX(70px) scale(.82) rotate(3deg);filter:blur(8px)}60%{opacity:1;filter:none}to{opacity:1;transform:none;filter:none}}
+@keyframes sPop{0%,76%,100%{transform:none;box-shadow:var(--shadow)}82%{transform:scale(1.06) rotate(-1.2deg);box-shadow:0 0 0 3px var(--accent),0 22px 44px -14px rgba(0,0,0,.4)}88%{transform:scale(.97) rotate(.8deg)}94%{transform:scale(1.02)}}
+@keyframes bPop{0%,76%,100%{transform:none}82%{transform:scale(1.4) rotate(-7deg)}88%{transform:scale(.9) rotate(3deg)}94%{transform:scale(1.1)}}
+@keyframes pmZoom{0%,76%,100%{transform:none}86%{transform:scale(1.14)}}
+@keyframes shine{0%,74%{transform:translateX(-130%) skewX(-18deg)}90%,100%{transform:translateX(130%) skewX(-18deg)}}
+.rail .promo{position:relative;animation:spIn .9s cubic-bezier(.2,1.3,.4,1) both,sPop 6s ease-in-out 1.4s infinite}
+.rail .promo:nth-child(2){animation-delay:.18s,2.4s}.rail .promo:nth-child(3){animation-delay:.36s,3.4s}.rail .promo:nth-child(n+4){animation-delay:.5s,4.4s}
+.rail .promo::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(90deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-130%) skewX(-18deg);animation:shine 6s ease-in-out 1.4s infinite}
+.rail .promo .pm img{animation:pmZoom 6s ease-in-out 1.4s infinite}
+.rail .promo .badge{animation:bPop 6s ease-in-out 1.4s infinite;transform-origin:left bottom}
 .rail .promo:nth-child(2),.rail .promo:nth-child(2) .badge{animation-delay:3.3s}
 .rail .promo:nth-child(3),.rail .promo:nth-child(3) .badge{animation-delay:6.6s}
 .specials{padding:16px 18px!important}
@@ -519,6 +528,7 @@ dialog.ad-pop .m-head h2{position:absolute;width:1px;height:1px;overflow:hidden;
 
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
 .reveal.in{opacity:1;transform:none}
+.reveal:not(.in){animation:gb-show .6s ease 5s forwards}@keyframes gb-show{to{opacity:1;transform:none}}
 .boot{min-height:70vh;display:grid;place-items:center}
 .spinner{width:40px;height:40px;border-radius:50%;border:2px solid var(--sand-2);border-top-color:var(--forest);animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -804,6 +814,7 @@ section{padding:clamp(26px,3.2vw,46px) 0}
 .promo-top .promo h3{font-size:1.15rem;margin-bottom:4px}
 .promo-top .promo .pb p{margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .promo-top .promo .pb p.faint{-webkit-line-clamp:1}
+.promo-top .promo .pb p{flex:none;line-height:1.4;max-height:calc(2 * 1.4em)}.promo-top .promo .pb p.faint{max-height:1.4em}
 .promo-top .promo .row{margin-top:auto;gap:8px}
 @media (max-width:600px){.hero-inner{padding-top:88px;padding-bottom:76px}.bookbar form{grid-template-columns:1fr}.bookbar .field:nth-child(2),.bookbar .field:nth-child(3){display:none}.promo-top .promo .pm{width:34%}}
 .side .logo-anim{height:56px}
@@ -854,7 +865,8 @@ const IDLE_LIMIT_MS = 30 * 60 * 1000;
 /* Anti-clickjacking: refuse to run inside another site's frame */
 if (window.top !== window.self) { document.documentElement.innerHTML = ''; return; }
 if (!window.supabase) { document.getElementById('main').innerHTML = '<div class="wrap empty" style="margin-top:60px">We could not load the booking system. Please check your connection and refresh.</div>'; return; }
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+const gbFetch = (u, o = {}) => (o.signal || !['/rest/v1/', '/functions/v1/'].some(p => String(u && u.url || u).includes(p)) || !window.AbortSignal || !AbortSignal.timeout) ? fetch(u, o) : fetch(u, { ...o, signal: AbortSignal.timeout(25000) });
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }, global: { fetch: gbFetch } });
 
 /* Safe templating: every interpolated value is HTML-escaped unless wrapped in raw() */
 class Raw { constructor(s) { this.s = s; } toString() { return this.s; } }
@@ -1030,7 +1042,7 @@ function confirmDialog(msg, ok = 'Confirm', danger = false) {
   });
 }
 const media = (url, alt, ic, eager) => { const u = safeUrl(url); return u ? html`<img src="${u}" alt="${alt}" ${eager ? '' : raw('loading="lazy"')} decoding="async">` : html`<div class="art">${icon(ic)}</div>`; };
-const errText = e => (e && (e.message || e.error_description || e.error)) || 'Something went wrong. Please try again.';
+const errText = e => { const m = (e && (e.message || e.error_description || e.error)) || ''; return /abort|timeout|timed out|failed to fetch|networkerror|load failed|network request/i.test(String(m)) ? 'The connection is slow or was lost. Please check your signal and try again.' : (m || 'Something went wrong. Please try again.'); };
 function download(name, text, type = 'text/csv;charset=utf-8') {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([type.startsWith('text/csv') ? '﻿' + text : text], { type }));
@@ -1369,7 +1381,7 @@ async function submitEnquiry(f) {
   if (v.phone.trim() && !normPhone(v.phone)) { err.textContent = 'Enter a valid mobile number, for example 71 234 567. Outside Botswana, start with + and your country code, for example +27 82 123 4567.'; return; }
   if (v.email.trim()) { const em = emailIssue(v.email); if (em) { err.textContent = em; return; } }
   const btn = $('button[type=submit]', f); btn.disabled = true;
-  const { error } = await sb.rpc('submit_enquiry', { p_name: v.name, p_phone: v.phone, p_email: v.email, p_service_id: f.dataset.service || v.service || null, p_subject: v.subject || '', p_message: v.message, p_consent: !!v.consent });
+  let error; try { ({ error } = await sb.rpc('submit_enquiry', { p_name: v.name, p_phone: v.phone, p_email: v.email, p_service_id: f.dataset.service || v.service || null, p_subject: v.subject || '', p_message: v.message, p_consent: !!v.consent })); } catch (e) { error = e; }
   btn.disabled = false;
   if (error) { err.textContent = errText(error); return; }
   f.innerHTML = String(html`<div class="empty" style="border-style:solid">${icon('check')}<p><b>Thank you, ${firstName(v.name)}.</b><br>Your message has been received. We will be in touch soon.</p><a class="btn sm wa" href="${waLink(`Hello Grand Bay Resort, I just sent an enquiry on your website (${v.name}).`)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} Need a faster reply?</a></div>`);
@@ -1391,7 +1403,7 @@ function pageBook(q) {
   if (B.result) return bookDone();
   return html`${pageHead('Reservations', 'Make a booking', set('booking_note'), [[0, 'Book']])}
     <section style="padding-top:30px"><div class="wrap book-grid">
-      <div><ol class="steps" aria-label="Booking progress">${STEPS.map((l, i) => html`<li data-s="${i + 1 < B.step ? 'done' : i + 1 === B.step ? 'now' : 'todo'}" ${i + 1 === B.step ? raw('aria-current="step"') : ''}>${i + 1}. ${l}</li>`)}</ol><div id="step">${stepHtml()}</div></div>
+      <div><div class="bprog" id="bprog">${bprogHtml()}</div><ol class="steps" aria-label="Booking progress">${STEPS.map((l, i) => html`<li data-s="${i + 1 < B.step ? 'done' : i + 1 === B.step ? 'now' : 'todo'}" ${i + 1 === B.step ? raw('aria-current="step"') : ''}>${i + 1}. ${l}</li>`)}</ol><div id="step">${stepHtml()}</div></div>
       <aside class="card pad summary sticky" id="bsum">${bookSummary()}</aside></div></section>`;
 }
 function navBtns(nextLabel = 'Continue') {
@@ -1469,13 +1481,16 @@ async function loadAvail() {
   if (B.availKey === key) return;
   B.availKey = key;
   const { data, error } = await sb.rpc('get_availability', { p_service_id: B.sid, p_from: from, p_to: to });
-  if (error || B.availKey !== key) return;
+  if (error) { if (B.availKey === key) B.availKey = ''; return; }
+  if (B.availKey !== key) return;
   data.forEach(r => { B.avail[r.day] = r.state; });
   const c = $('#cal'); if (c) c.innerHTML = String(calHtml());
   if (B.date && ['full', 'blocked'].includes(B.avail[B.date])) { B.date = null; B.end = null; redrawStep(); toast('Your chosen date is no longer available. Please pick another.', 'error'); }
 }
+const bprogHtml = () => { const p = Math.round(((B.step || 1) - 1) / 4 * 100); return html`<div class="bprog-bar" role="progressbar" aria-label="Booking completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><i style="width:${p}%"></i></div><span>${p}% complete</span>`; };
 function redrawStep(focusErr) {
   const st = $('#step'); if (!st) return;
+  const bp = $('#bprog'); if (bp) bp.innerHTML = String(bprogHtml());
   st.innerHTML = String(stepHtml());
   $('#bsum').innerHTML = String(bookSummary());
   $$('.steps li').forEach((li, i) => { li.dataset.s = i + 1 < B.step ? 'done' : i + 1 === B.step ? 'now' : 'todo'; i + 1 === B.step ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'); });
@@ -1762,13 +1777,14 @@ async function submitBooking() {
   const done = [], failed = [];
   for (const it of items) {
     const s = svcById(it.sid);
-    const { data, error } = await sb.rpc('create_booking', { p_service_id: it.sid, p_package_id: it.pid || null, p_name: B.name, p_phone: B.phone, p_email: B.email, p_guests: Number(it.guests), p_date: it.date, p_end_date: s.stay_mode ? it.end : null, p_time: it.time || null, p_notes: B.notes, p_consent: !!B.consent, p_hp: B.hp || '', p_elapsed: Date.now() - (B.t0 || 0), p_purpose: B.purpose || '', p_group: group, p_country: B.country || '', p_heard: B.heard || '' });
+    let data, error; try { ({ data, error } = await sb.rpc('create_booking', { p_service_id: it.sid, p_package_id: it.pid || null, p_name: B.name, p_phone: B.phone, p_email: B.email, p_guests: Number(it.guests), p_date: it.date, p_end_date: s.stay_mode ? it.end : null, p_time: it.time || null, p_notes: B.notes, p_consent: !!B.consent, p_hp: B.hp || '', p_elapsed: Date.now() - (B.t0 || 0), p_purpose: B.purpose || '', p_group: group, p_country: B.country || '', p_heard: B.heard || '' })); } catch (e) { error = e; }
     if (error) failed.push({ name: s.name, date: it.date, msg: errText(error) });
     else done.push({ ...data, date: it.date, end: s.stay_mode ? it.end : null, time: it.time, guests: it.guests, stay: !!s.stay_mode });
   }
   B.busy = false;
   if (!done.length) { B.errors = { submit: failed.map(f => `${f.name}: ${f.msg}`).join(' ') }; B.availKey = ''; redrawStep(); $('#b-err')?.focus(); return; }
   B.result = { ...done[0], items: done, failed, email: B.email, name: B.name, proof: '' };
+  try { fetch(`${SUPABASE_URL}/functions/v1/booking-alert`, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY }, body: JSON.stringify({ references: done.map(d => d.reference) }) }).catch(() => {}); } catch { /* alert is best effort */ }
   const proof = B.proof;
   B.cart = []; B.proof = null;
   if (proof) { B.result.proof = 'uploading'; uploadProof(done[0].reference, B.email, proof).then(r => { if (B.result) { B.result.proof = r; const el = $('#proof-status'); if (el) el.innerHTML = String(proofStatus()); } }); }
@@ -1782,6 +1798,7 @@ function bookDone() {
   const r = B.result, items = r.items || [r], allOk = items.every(i => i.status === 'confirmed'), stay = items.some(i => i.stay);
   const refs = items.map(i => i.reference).join(', ');
   const msg = `Hello Grand Bay Resort, my booking reference${items.length > 1 ? 's are' : ' is'} ${refs}. Name: ${r.name}.`;
+  const mine = [`My booking at ${set('business_name', 'Grand Bay Resort')}`, `Name: ${r.name}`, ...items.map(i => `${i.service}: ${fmtDay(i.date)}${i.end ? ` to ${fmtDay(i.end)}` : ''}${i.time ? `, ${i.time}` : ''}, ${i.guests} guest(s). Ref ${i.reference} (${STATUS[i.status] || i.status})`), `Payment reference: ${items[0].reference}`, `Questions: WhatsApp +${String(set('whatsapp')).replace(/[^0-9]/g, '')}`].join('\n');
   return html`<section><div class="wrap" style="max-width:780px;text-align:center"><div class="success-ic">${icon('check')}</div>
     <h1 tabindex="-1" style="font-size:clamp(2.1rem,4.6vw,3.2rem)">${allOk ? 'You are booked' : 'Request received'}</h1>
     <p class="lead" style="margin-inline:auto">Thank you, ${firstName(r.name)}. ${allOk ? 'Your booking is confirmed. We look forward to welcoming you.' : 'Our team will review your request and contact you shortly.'}</p>
@@ -1794,6 +1811,7 @@ function bookDone() {
       <p class="small muted">Please use ${items[0].reference} as your payment reference.</p>${onlinePayOn() || paypalOn() ? html`<div class="row" style="margin:8px 0">${onlinePayOn() ? html`<button class="btn gold" data-act="pay-online" data-p="fnb">Pay online with ${set('payment_gateway_name', 'card')}${payMode() === 'test' ? ' (test mode)' : ''}</button>` : ''}${paypalOn() ? html`<button class="btn ghost" data-act="pay-online" data-p="paypal">Pay with PayPal (charged in ${set('paypal_currency', 'USD')})</button>` : ''}</div><p class="small muted">Once we have priced your booking, you can pay online on the provider's secure page. You only pay the amount still owing.</p>` : ''}<div id="proof-status">${proofStatus()}</div>
       <label class="btn sm ghost">${icon('upload')} Upload proof of payment<input type="file" class="sr" accept="image/jpeg,image/png,image/webp,application/pdf" data-proof-later></label></div>
     <div class="row center" style="margin-top:18px"><a class="btn wa" href="${waLink(msg)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} Send to us on WhatsApp</a>
+      <a class="btn ghost" href="https://wa.me/?text=${encodeURIComponent(mine)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} Share to my WhatsApp</a>
       <button class="btn ghost" data-act="ics">${icon('calendar')} Add to calendar</button><button class="btn ghost" data-act="print">${icon('print')} Print</button></div>
     <p class="muted" style="margin-top:18px">After your visit, <a href="#/feedback?ref=${items[0].reference}">share your feedback and photos</a> with us.</p><p style="margin-top:10px"><button class="btn sm ghost" data-act="b-new">Make another booking</button></p></div></section>`;
 }
