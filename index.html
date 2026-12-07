@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-FREF0VPf3wuTbSSTm94HUjarWE5pEU80Y8pt7KEk0e4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-iD2JBE+DiTs4htAWdBEEMS0SV9uERRQwvG2y+fBgbCg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -2533,7 +2533,8 @@ async function staffCall(body) {
   return data;
 }
 ADM.staff = async () => {
-  const [{ data, error }, info] = await Promise.all([sb.from('staff').select('*').order('created_at'), staffCall({ action: 'list' }).catch(() => ({ users: [] }))]);
+  const [{ data, error }, info, ss] = await Promise.all([sb.from('staff').select('*').order('created_at'), staffCall({ action: 'list' }).catch(() => ({ users: [] })), sb.from('service_staff').select('*').order('first_name')]);
+  A.rows.svcStaff = ss.data || [];
   if (error) throw error;
   A.rows.staff = data;
   A.staffMeta = Object.fromEntries((info.users || []).map(u => [u.id, u]));
@@ -2542,6 +2543,7 @@ ADM.staff = async () => {
     <div class="toolbar"><div class="field grow"><label for="st-q">Search</label><input id="st-q" type="search" data-staff-q value="${A.sq || ''}" placeholder="Name or email"></div>
       <div class="field"><label for="st-f">Show</label><select id="st-f" data-staff-f><option value="">Everyone</option><option value="active" ${A.sf === 'active' ? 'selected' : ''}>Active</option><option value="inactive" ${A.sf === 'inactive' ? 'selected' : ''}>Deactivated</option></select></div></div>
     <div class="tbl-wrap" style="margin-bottom:14px"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Last sign-in</th><th>Actions</th></tr></thead><tbody id="staff-body">${staffRows()}</tbody></table></div>
+    ${svcStaffCard()}
     <div class="card pad"><h2 class="h-sm">What each role can do</h2><dl class="hours" style="grid-template-columns:auto 1fr;gap:6px 24px">
       <dt>Super Administrator</dt><dd>Everything, including staff and users</dd><dt>Manager</dt><dd>Everything reception and finance do, plus bookings, experiences, rooms, website content, reports and staff accounts (except Super Administrators)</dd>
       <dt>Receptionist</dt><dd>Reception desk, payments, receipts, bookings and enquiries</dd><dt>Finance Officer</dt><dd>View payments, revenue, bookings and reports</dd><dt>Marketing Officer</dt><dd>Adverts, promotions, gallery, menu and website text</dd><dt>Housekeeping</dt><dd>Room cleaning status, items replaced and housekeeping stock</dd><dt>Kitchen</dt><dd>Kitchen stock</dd><dt>Maintenance Officer</dt><dd>Works on and closes maintenance reports</dd><dt>Everyone</dt><dd>Can report a maintenance problem</dd></dl></div>`);
@@ -3533,7 +3535,25 @@ async function fileExtras() {
   el.innerHTML = String(html`<h3 style="margin:10px 0 6px">Proof of payment from the guest</h3><ul class="list-plain">${data.map(p => html`<li><div><b>${p.file_name}</b><br><span class="small muted">${fmtDT(p.uploaded_at)}, ${Math.round(p.size / 1024)} KB${p.reviewed_by_name ? `, checked by ${p.reviewed_by_name}` : ''}</span></div><div class="row">${pill(p.status === 'accepted' ? 'ok' : p.status === 'rejected' ? 'bad' : 'warn', p.status === 'new' ? 'To check' : p.status === 'accepted' ? 'Accepted' : 'Rejected')}<button class="btn xs ghost" data-act="proof-view" data-path="${p.path}">View</button>${p.status === 'new' ? html`<button class="btn xs" data-act="proof-set" data-id="${p.id}" data-s="accepted">Accept</button><button class="btn xs ghost" data-act="proof-set" data-id="${p.id}" data-s="rejected">Reject</button>` : ''}</div></li>`)}</ul>`);
 }
 
+function svcStaffCard() {
+  const list = A.rows.svcStaff || [];
+  return html`<div class="card pad" style="margin-bottom:14px"><h2 class="h-sm">WhatsApp ordering: service staff</h2>
+    <p class="small muted">Restaurant and pool customers ordering on WhatsApp must give the first name of the staff member helping them. These names are accepted, plus the first names of active portal users above. Switch a name off when the person leaves.</p>
+    <form class="row" data-form="svc-staff-add" novalidate style="align-items:flex-end;gap:10px;margin:10px 0">
+      <div class="field"><label for="ss-n">First name</label><input id="ss-n" name="first_name" maxlength="40" required autocomplete="off"></div>
+      <div class="field"><label for="ss-r">Job (optional)</label><input id="ss-r" name="role" maxlength="40" placeholder="Waiter, Housekeeping"></div>
+      <button class="btn sm" type="submit">${icon('plus')} Add name</button><p class="err" data-err role="alert" style="flex-basis:100%;margin:0"></p></form>
+    <div class="tbl-wrap"><table><thead><tr><th>First name</th><th>Job</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+      ${list.length ? list.map(s => html`<tr><td><b>${s.first_name}</b></td><td>${s.role || ''}</td><td>${s.active ? pill('ok', 'Accepted') : pill('bad', 'Switched off')}</td>
+        <td><div class="row"><button class="btn xs ghost" data-act="ss-toggle" data-id="${s.id}">${s.active ? 'Switch off' : 'Switch on'}</button><button class="btn xs ghost" data-act="ss-del" data-id="${s.id}" aria-label="Delete ${s.first_name}">${icon('trash')}</button></div></td></tr>`)
+        : html`<tr><td colspan="4" class="muted" style="text-align:center;padding:18px">No names yet.</td></tr>`}</tbody></table></div></div>`;
+}
 const OPS_ACT = {
+  'ss-toggle': async b => { const s = (A.rows.svcStaff || []).find(x => x.id === b.dataset.id); if (!s) return;
+    const { error } = await sb.from('service_staff').update({ active: !s.active }).eq('id', s.id); if (error) return toast(errText(error), 'error'); ADM.staff(); },
+  'ss-del': async b => { const s = (A.rows.svcStaff || []).find(x => x.id === b.dataset.id); if (!s) return;
+    if (!(await confirmDialog(`Delete ${s.first_name} from the WhatsApp ordering list? To pause instead, use Switch off.`, 'Delete name', true))) return;
+    const { error } = await sb.from('service_staff').delete().eq('id', s.id); if (error) return toast(errText(error), 'error'); toast('Name deleted.'); ADM.staff(); },
   'hk-filter': b => { A.hkf = b.dataset.f; ADM.housekeeping(); },
   'hk-update': b => hkForm(b.dataset.id),
   'hk-add-row': () => { $('#hk-rows').insertAdjacentHTML('beforeend', String(hkRow(A.hkRowN++))); },
@@ -3555,6 +3575,13 @@ const OPS_ACT = {
   'proof-set': async b => { const { error } = await sb.from('payment_proofs').update({ status: b.dataset.s, reviewed_by_name: staffName(), reviewed_at: new Date().toISOString() }).eq('id', b.dataset.id); if (error) return toast(errText(error), 'error'); toast(b.dataset.s === 'accepted' ? 'Proof accepted. Now record the payment below.' : 'Proof marked as rejected.'); drawFile(); }
 };
 const OPS_FORMS = {
+  'svc-staff-add': async f => {
+    const v = Object.fromEntries(new FormData(f)), err = $('[data-err]', f), name = String(v.first_name || '').trim().split(/\s+/)[0] || '';
+    if (name.length < 2 || !/\p{L}/u.test(name)) { err.textContent = 'Enter a first name.'; return; }
+    const { error } = await sb.from('service_staff').insert({ first_name: name, role: String(v.role || '').trim() });
+    if (error) { err.textContent = error.code === '23505' ? 'That name is already on the list.' : errText(error); return; }
+    toast(`${name} added.`); ADM.staff();
+  },
   hk: async f => {
     const err = $('[data-err]', f), replaced = [];
     for (const row of $$('.hk-row', f)) { const sel = row.querySelector('select'), q = Number(row.querySelector('input').value); if (!sel.value) continue; if (!(q >= 1) || !Number.isInteger(q)) { err.textContent = 'Quantities must be whole numbers of 1 or more.'; return; } replaced.push({ item_id: sel.value, qty: q }); }
