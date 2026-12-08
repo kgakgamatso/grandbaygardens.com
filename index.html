@@ -77,7 +77,9 @@ p{margin:0 0 1em}
 /* Header */
 .announce{background:var(--forest);color:#f3e7cc;text-align:center;font-size:.875rem;letter-spacing:.04em;padding:8px var(--gut)}
 .site-header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--cream) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:background .3s,border-color .3s,color .3s;color:var(--forest)}
-body.has-hero:not(.scrolled) .site-header{position:fixed;left:0;right:0;background:linear-gradient(color-mix(in srgb,var(--ink) 55%,transparent),transparent);border-color:transparent;color:#fff;backdrop-filter:none}
+body.has-hero:not(.scrolled) .site-header{position:fixed;left:0;right:0;background:linear-gradient(color-mix(in srgb,var(--ink) 82%,transparent),color-mix(in srgb,var(--ink) 45%,transparent) 70%,transparent);border-color:transparent;color:#fff;backdrop-filter:none}
+body.has-hero:not(.scrolled) .site-header a,body.has-hero:not(.scrolled) .site-header button,body.has-hero:not(.scrolled) .site-header select{text-shadow:0 1px 3px rgba(0,0,0,.7),0 0 12px rgba(0,0,0,.45)}
+.hero,.hero p,.hero .kicker,.hero .lead{text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 18px rgba(0,0,0,.35)}
 body.has-hero:not(.scrolled) .announce+.site-header{top:auto}
 .nav{display:flex;align-items:center;gap:20px;min-height:84px}
 .logo{display:flex;align-items:center;color:inherit;text-decoration:none!important;margin-right:auto}
@@ -104,7 +106,7 @@ body.has-hero:not(.scrolled) .announce+.site-header{top:auto}
 .hero .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease;transform:scale(1.06)}
 .hero .slide.on{opacity:1;animation:kb 9s ease-out forwards}
 @keyframes kb{from{transform:scale(1.06)}to{transform:scale(1.0)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 62%,transparent) 0%,color-mix(in srgb,var(--ink) 25%,transparent) 55%,color-mix(in srgb,var(--ink) 5%,transparent) 100%),linear-gradient(180deg,color-mix(in srgb,var(--ink) 40%,transparent) 0%,transparent 30%,color-mix(in srgb,var(--ink) 55%,transparent) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 74%,transparent) 0%,color-mix(in srgb,var(--ink) 48%,transparent) 55%,color-mix(in srgb,var(--ink) 30%,transparent) 100%),linear-gradient(180deg,color-mix(in srgb,var(--ink) 70%,transparent) 0%,color-mix(in srgb,var(--ink) 10%,transparent) 32%,color-mix(in srgb,var(--ink) 60%,transparent) 100%)}
 .hero-inner{position:relative;z-index:1;width:100%;padding-top:96px;padding-bottom:104px}
 .hero .kicker{color:color-mix(in srgb,var(--accent) 50%,#fff);margin-bottom:4px}
 .hero h1{color:#fff;max-width:880px;text-shadow:0 2px 30px rgba(0,0,0,.25)}
@@ -378,7 +380,7 @@ input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--fore
 .full-story[open] summary{margin-bottom:8px}
 .page-head.ph-img{position:relative;overflow:hidden;background:var(--forest);color:#fff;padding:clamp(80px,10vw,140px) 0 clamp(40px,5vw,64px)}
 .ph-img>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 16s ease-out forwards}
-.ph-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 45%,transparent),color-mix(in srgb,var(--ink) 78%,transparent))}
+.ph-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 68%,transparent),color-mix(in srgb,var(--ink) 50%,transparent) 45%,color-mix(in srgb,var(--ink) 82%,transparent))}.ph-img h1,.ph-img .lead,.ph-img .crumbs,.ph-img .kicker{text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 18px rgba(0,0,0,.35)}
 .ph-img .wrap{position:relative;z-index:1}
 .ph-img h1,.ph-img .crumbs,.ph-img .crumbs a{color:#fff}.ph-img .kicker{color:color-mix(in srgb,var(--accent) 55%,#fff)}
 .ph-img h1{font-size:clamp(2.6rem,6vw,4.2rem);text-shadow:0 2px 24px rgba(0,0,0,.3);animation:phUp .9s ease both}
@@ -793,7 +795,7 @@ section{padding:clamp(26px,3.2vw,46px) 0}
 /* Approved logo image */
 .logo img{height:80px;width:auto;display:block}
 @media (max-width:600px){.logo img{height:58px}}
-.site-footer .logo img,.side .logo img,.login .ph .logo img,body.has-hero:not(.scrolled) .site-header .logo img{filter:brightness(0) invert(1) drop-shadow(0 1px 6px rgba(0,0,0,.35))}
+.site-footer .logo img,.side .logo img,.login .ph .logo img,body.has-hero:not(.scrolled) .site-header .logo img{filter:brightness(0) invert(1) drop-shadow(0 0 1px rgba(0,0,0,.9)) drop-shadow(0 1px 4px rgba(0,0,0,.75)) drop-shadow(0 0 10px rgba(0,0,0,.45))}
 .site-header .logo img{transition:filter .3s}
 .foot-brand .logo img{height:48px}
 .side .logo img{height:56px}
