@@ -94,6 +94,10 @@ body.has-hero:not(.scrolled) .announce+.site-header{top:auto}
   .menu-btn{display:inline-grid}
   .nav-links{position:fixed;inset:0 0 0 auto;width:min(86vw,360px);flex-direction:column;gap:0;padding:96px 28px 28px;background:var(--navy);color:#f6f1e6;transform:translateX(100%);visibility:hidden;transition:transform .3s,visibility 0s .3s;z-index:-1;box-shadow:-20px 0 60px rgba(0,0,0,.25)}
   .nav-links.open{transform:none;visibility:visible;transition:transform .3s}
+  .nav-links{height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+  .site-header:has(.nav-links.open){backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--cream)}
+  body.has-hero:not(.scrolled) .site-header:has(.nav-links.open){background:transparent}
+  .menu-btn[aria-expanded=true]{color:#f6f1e6!important;border-color:rgba(246,241,230,.6)!important;background:transparent;position:relative;z-index:2}
   .nav-links a{padding:16px 4px;font-size:.9rem;border-bottom:1px solid rgba(255,255,255,.12)!important;color:#f6f1e6}
   .nav .hide-m{display:none}
   .m-only{display:block!important}
