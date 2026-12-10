@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-bqcmZXqQLkVGHDR4vpKSbykrYHBUvMdI25lPkBegLgE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-PJbBCXugnjEFnnxw1HtdnIYG76JoTgg7d7mKrAZzDO0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -895,6 +895,48 @@ section{padding:clamp(26px,3.2vw,46px) 0}
 @media (max-width:420px){.xm-music .l{display:none}.xm-music .s{display:inline}.ny-card .ny-t{font-size:1.45rem}}
 @media (prefers-reduced-motion:reduce){.xm-snow{display:none}.xm-lights i::after,.xt-star,.xt-orn circle,.ny-card{animation:none}}
 @media print{.season,.xm-lights{display:none!important}}
+/* Client changes, December 2026 */
+.announce.ann-x{position:relative;padding:8px 52px}
+.room-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:14px;margin-top:10px}
+.room-card{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:border-color .2s,box-shadow .2s}
+.room-card.sel{border-color:var(--forest);box-shadow:0 0 0 3px color-mix(in srgb,var(--forest) 22%,transparent)}
+.room-card.busy{opacity:.62}.room-card.busy .rc-img img{filter:grayscale(.7)}
+.rc-img{position:relative;display:grid;place-items:center;aspect-ratio:4/3;width:100%;padding:0;border:0;background:var(--sand,#efe7d8);color:var(--forest);cursor:pointer;overflow:hidden}
+.rc-img:disabled{cursor:default}.rc-img .ic{width:38px;height:38px}
+.rc-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.rc-img:hover img{transform:scale(1.04)}
+.rc-n{position:absolute;right:8px;bottom:8px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(20,27,23,.72);color:#fff;font-size:.875rem}
+.rc-n .ic{width:16px;height:16px}
+.rc-b{display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px;flex:1}.rc-b small{font-size:.875rem}.rc-b .btn,.rc-b .pill{margin-top:auto;align-self:flex-start}
+.rg-thumbs{display:flex;gap:8px;overflow-x:auto;width:100%;padding:8px 0}
+.rg-thumbs button{flex:0 0 72px;height:54px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:none}
+.rg-thumbs button[aria-current=true]{border-color:var(--brass,#c3b091)}.rg-thumbs img{width:100%;height:100%;object-fit:cover}
+.rot>[hidden]{display:none!important}.rot-in{animation:rotIn .6s ease both}
+@keyframes rotIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stars{color:#c9971c;letter-spacing:2px;font-size:1rem}.stars .st-off{color:#d9d2c3}
+.rate-pick{display:flex;flex-wrap:wrap;gap:8px 16px;border:0;padding:0;margin:0 0 14px}.rate-pick legend{font-weight:600;margin-bottom:6px}
+.btn.attn{animation:attn 2.4s ease-in-out infinite;box-shadow:0 0 0 0 color-mix(in srgb,var(--brass,#c3b091) 70%,transparent)}
+.btn.attn-soft{animation:attnPulse 2.4s ease-in-out infinite}
+@keyframes attn{0%,70%,100%{transform:none;box-shadow:0 0 0 0 color-mix(in srgb,var(--brass,#c3b091) 0%,transparent)}78%{transform:translateY(-4px)}86%{transform:none;box-shadow:0 0 0 8px color-mix(in srgb,var(--brass,#c3b091) 0%,transparent)}92%{transform:translateY(-2px)}}
+@keyframes attnPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--brass,#c3b091) 55%,transparent)}60%{box-shadow:0 0 0 10px color-mix(in srgb,var(--brass,#c3b091) 0%,transparent)}}
+.btn.attn:hover,.btn.attn:focus-visible,.btn.attn-soft:hover{animation:none}
+.tr-sel{gap:12px}.tr-sel .field{min-width:140px;flex:1;max-width:220px;margin:0}
+.rules{background:#fbf8f1}.rules h4{font-size:1rem}
+.due-out{background:#fbe4e1!important}li.due-out{border-left:4px solid var(--rose);padding-left:10px}
+tr.due-out td:first-child{border-left:4px solid var(--rose)}
+.due-banner{display:flex;align-items:center;gap:8px;margin:10px 0;padding:10px 12px;border-radius:10px;background:#fbe4e1;color:#8a2a20;font-weight:600}
+.due-card{border-color:var(--rose)!important;background:#fff6f5;margin-bottom:14px}.due-card h2{color:#8a2a20}
+.new-card{border-color:var(--sky)!important;background:#f3f9fc;margin-bottom:14px}
+.new-card.bounce{animation:bounceIn 1.1s cubic-bezier(.3,1.6,.5,1) both,glow 2.4s ease-in-out 1.1s 4}
+@keyframes bounceIn{0%{opacity:0;transform:translateY(-26px) scale(.97)}60%{opacity:1;transform:translateY(6px)}80%{transform:translateY(-3px)}100%{transform:none}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--sky) 40%,transparent)}50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--sky) 0%,transparent)}}
+tr.is-new td{background:#eef6fb}
+.rb td.o-due,.legend-s i.due{background:#f3b8b0!important;color:#7a1f16;outline:2px solid var(--rose);outline-offset:-2px}
+.imgs-field{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}.imgs-field textarea{flex:1;min-width:220px}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.thumbs .thumb{margin:0}
+.menu-pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:10px}
+.menu-pics figure{margin:0}.menu-pics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}.menu-pics figcaption{margin-top:4px}
+.hist summary{cursor:pointer}
+@media (prefers-reduced-motion:reduce){.btn.attn,.btn.attn-soft,.new-card.bounce,.rot-in{animation:none}}
 </style>
 </head>
 <body>
@@ -903,7 +945,7 @@ section{padding:clamp(26px,3.2vw,46px) 0}
 <header class="site-header" id="hdr"></header>
 <main id="main" tabindex="-1"><div class="boot"><div class="spinner" role="status" aria-label="Loading"></div></div></main>
 <footer class="site-footer" id="ftr"></footer>
-<a id="fab" class="fab" href="#/contact" target="_blank" rel="noopener noreferrer" aria-label="Chat with Grand Bay Resort on WhatsApp"></a>
+<a id="fab" class="fab" href="#/contact" target="_blank" rel="noopener noreferrer" aria-label="Chat with Grand Bay Botanical Gardens &amp; Resort on WhatsApp"></a>
 <div id="toasts" role="status" aria-live="polite"></div>
 <dialog id="modal" aria-modal="true"></dialog>
 <div id="print-area"></div>
@@ -934,7 +976,7 @@ const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;
 const esc = s => String(s ?? '').replace(/[&<>"'`]/g, c => ESC[c]);
 const ser = v => v == null || v === false ? '' : v instanceof Raw ? v.s : Array.isArray(v) ? v.map(ser).join('') : esc(v);
 const html = (strs, ...vals) => { let o = ''; strs.forEach((s, i) => { o += s; if (i < vals.length) o += ser(vals[i]); }); return raw(o); };
-const safeUrl = u => { try { const x = new URL(String(u || '').trim()); return x.protocol === 'https:' ? x.href : ''; } catch { return ''; } };
+const safeUrl = u => { try { const x = new URL(String(u || '').trim()); if (x.protocol !== 'https:') return ''; if (x.pathname.includes('/storage/v1/object/public/') && !x.search && typeof S !== 'undefined' && S.settings.media_version) x.search = 'v=' + encodeURIComponent(String(S.settings.media_version).trim()); return x.href; } catch { return ''; } };
 const safeLink = u => String(u || '').startsWith('#/') ? String(u) : safeUrl(u);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1031,7 +1073,7 @@ const debounce = (fn, ms = 200) => { let t; return (...a) => { clearTimeout(t); 
 const store = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch {} } };
 
 /* Public data */
-const S = { settings: {}, services: [], packages: [], promos: [], gallery: [], menu: [], faqs: [], testimonials: [], ads: [], loaded: false };
+const S = { settings: {}, services: [], packages: [], promos: [], gallery: [], menu: [], faqs: [], testimonials: [], ads: [], rooms: [], loaded: false };
 const set = (k, f = '') => (S.settings[k] ?? '').trim() || f;
 const lines = k => set(k).split(/\r?\n/).map(s => s.trim()).filter(Boolean);
 const pairs = k => lines(k).map(l => l.split('|').map(s => s.trim()));
@@ -1063,12 +1105,13 @@ async function loadPublic() {
     sb.from('menu_items').select('*').eq('available', true).order('sort'),
     sb.from('faqs').select('*').eq('published', true).order('sort'),
     sb.from('testimonials').select('*').eq('published', true).order('sort'),
-    sb.from('ads').select('*').eq('active', true).lte('start_date', t).gte('end_date', t).order('sort')
+    sb.from('ads').select('*').eq('active', true).lte('start_date', t).gte('end_date', t).order('sort'),
+    sb.from('rooms').select('id,name,room_type,sleeps,rate,image_url,images,description,sort').eq('active', true).order('sort')
   ]);
   const bad = q.find(r => r.error);
   if (bad) throw bad.error;
   S.settings = Object.fromEntries(q[0].data.map(r => [r.key, r.value])); applyTheme();
-  [S.services, S.packages, S.promos, S.gallery, S.menu, S.faqs, S.testimonials, S.ads] = q.slice(1).map(r => r.data);
+  [S.services, S.packages, S.promos, S.gallery, S.menu, S.faqs, S.testimonials, S.ads, S.rooms] = q.slice(1).map(r => r.data || []);
   S.loaded = true;
 }
 
@@ -1116,15 +1159,14 @@ const NAV = [['#/about', 'Our story'], ['#/services', 'Experiences'], ['#/packag
 function logoHtml(href = '#/') {
   const img = safeUrl(set('logo_url')), base = safeUrl(set('logo_base_url')), palms = safeUrl(set('logo_palms_url')), birds = safeUrl(set('logo_birds_url'));
   const inner = base && palms ? html`<span class="logo-anim"><img src="${base}" alt=""><img class="lp" src="${palms}" alt="">${birds ? html`<img class="lb" src="${birds}" alt="">` : ''}</span>` : img ? html`<img src="${img}" alt="">` : logoSvg();
-  return html`<a class="logo" href="${href}" aria-label="${set('business_name', 'Grand Bay Resort')}, home">${inner}</a>`;
+  return html`<a class="logo" href="${href}" aria-label="${set('business_name', 'Grand Bay Botanical Gardens & Resort (Pty) Ltd')}, home">${inner}</a>`;
 }
 function phones() { return [set('phone'), set('phone_alt')].filter(Boolean); }
 function emailList() { const seen = new Set(); return [['email', 'Email'], ['email_bookings', 'Bookings'], ['email_alt', 'Email']].map(([k, l]) => [String(set(k) || '').trim(), l]).filter(([v]) => v && !seen.has(v.toLowerCase()) && seen.add(v.toLowerCase())); }
 function mailText(e) { const i = String(e).indexOf('@'); return i < 0 ? e : html`${e.slice(0, i + 1)}<wbr>${e.slice(i + 1)}`; }
 function emails() { return emailList().map(e => e[0]); }
 function renderChrome(path) {
-  const ann = set('announcement');
-  const a = $('#announce'); a.hidden = !ann; a.textContent = ann;
+  renderAnnounce();
   const cur = '#/' + (path[0] || '');
   $('#hdr').innerHTML = String(html`<nav class="wrap nav" aria-label="Main">${logoHtml()}
     <ul class="nav-links" id="nav-links">${NAV.map(([h, l]) => html`<li><a href="${h}" ${h === cur ? raw('aria-current="page"') : ''}>${l}</a></li>`)}<li class="m-only"><a href="#/book">Book now</a></li></ul>
@@ -1136,6 +1178,18 @@ function renderChrome(path) {
     <div class="foot-brand">${logoHtml()}</div>
     <div class="foot-contact">${ph ? html`<a href="${telHref(ph)}">${ph}</a>` : ''}${emails().map(e => html`<a href="mailto:${e}">${mailText(e)}</a>`)}<span class="socials">${socials.map(s => html`<a href="${safeUrl(set(s[0]))}" target="_blank" rel="noopener noreferrer" aria-label="${s[2]}">${icon(s[1])}</a>`)}</span>${[['google_review_url', 'Review us on Google'], ['tripadvisor_url', 'TripAdvisor']].filter(r => safeUrl(set(r[0]))).map(r => html`<a href="${safeUrl(set(r[0]))}" target="_blank" rel="noopener noreferrer">${r[1]}</a>`)}</div></div>
   <div class="foot-bottom"><span>© ${new Date().getFullYear()} ${legal}</span><span class="foot-legal"><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><button class="linkbtn" style="color:inherit" data-act="cookie-open">Cookies</button>${curSelect()}</span><span>Developed by <a href="https://www.cyberjayainvest.com/" target="_blank" rel="noopener noreferrer">Cyberjaya Investments</a></span></div></div>`);
+}
+function annOn() { const t = todayISO(), f = set('announcement_from'), u = set('announcement_until'); return !!set('announcement') && (!isISO(f) || t >= f) && (!isISO(u) || t <= u); }
+function renderAnnounce() {
+  const a = $('#announce'); if (!a) return;
+  const msg = set('announcement'), on = annOn() && store.get('ann-closed') !== msg;
+  a.className = 'announce' + (on ? ' ann-x' : '') + (on && /^festive$/i.test(set('announcement_style')) ? ' xm-greet' : '');
+  a.hidden = !on; a.textContent = '';
+  if (!on) return;
+  const t = document.createElement('span'); t.textContent = msg;
+  const x = document.createElement('button'); x.type = 'button'; x.className = 'xm-gx'; x.setAttribute('aria-label', 'Close announcement'); x.innerHTML = '&times;';
+  x.addEventListener('click', () => { store.set('ann-closed', msg); a.hidden = true; });
+  a.append(t, x);
 }
 function setFab(msg) { const f = $('#fab'); f.href = waLink(msg); f.innerHTML = String(icon('whatsapp')); }
 const pageHead = (kicker, title, lead, crumbs, img) => html`<header class="page-head${img ? ' ph-img' : ''}">${img ? html`<img src="${img}" alt="" fetchpriority="high">` : ''}<div class="wrap">
@@ -1166,17 +1220,17 @@ const promoWhen = p => p.repeats === 'weekly' ? (WEEKDAYS[p.weekday] ? `Every ${
 function promoUrl(p) { return (set('site_url') || location.origin + location.pathname).replace(/\/?$/, '/') + '#/specials/' + p.id; }
 function promoOpen(id) {
   const p = S.promos.find(x => x.id === id); if (!p) return;
-  const s = svcById(p.service_id), url = promoUrl(p), txt = `${p.title} at ${set('short_name', 'Grand Bay Resort')}: ${p.body}`, img = safeUrl(p.image_url);
+  const s = svcById(p.service_id), url = promoUrl(p), txt = `${p.title} at ${set('short_name', 'Grand Bay Botanical Gardens & Resort (Pty) Ltd')}: ${p.body}`, img = safeUrl(p.image_url);
   openModal(p.title, html`<div class="promo-full">${img ? html`<img src="${img}" alt="${p.title}">` : ''}<p>${p.body}</p><p class="faint small">${promoWhen(p)}</p>
-    <div class="row">${s ? html`<a class="btn sm" href="#/book?service=${s.slug}">Book</a>` : ''}<a class="btn sm ghost" href="${waLink(`Hello ${set('short_name', 'Grand Bay Resort')}, I am interested in: ${p.title}`)}" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></div>
+    <div class="row">${s ? html`<a class="btn sm" href="#/book?service=${s.slug}">Book</a>` : ''}<a class="btn sm ghost" href="${waLink(`Hello ${set('short_name', 'Grand Bay Botanical Gardens & Resort (Pty) Ltd')}, I am interested in: ${p.title}`)}" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></div>
     <p class="kicker" style="margin:18px 0 8px">Share this special</p><div class="row"><a class="btn sm wa" href="https://wa.me/?text=${encodeURIComponent(txt + ' ' + url)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} WhatsApp</a><a class="btn sm ghost" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer">${icon('facebook')} Facebook</a><button type="button" class="btn sm ghost" data-act="promo-copy" data-url="${url}">Copy link</button></div></div>`);
 }
 function promoRail(top) {
   if (!S.promos.length) return '';
   return html`<section class="${top ? 'promo-top' : 'alt'}"><div class="wrap">${top ? html`<div class="pt-head"><span class="kicker">What's on</span><h2>Specials</h2></div>` : secHead("What's on", 'Specials and seasonal experiences', '')}
-    <div class="rail">${S.promos.map(p => { const s = svcById(p.service_id); return html`<article class="card promo"><button type="button" class="pm" data-act="promo" data-id="${p.id}" aria-label="Open ${p.title}">${media(p.image_url, '', s ? s.icon : 'sparkle')}${p.badge ? html`<span class="badge">${p.badge}</span>` : ''}</button>
+    <div class="rail" data-autoscroll>${S.promos.map(p => { const s = svcById(p.service_id); return html`<article class="card promo"><button type="button" class="pm" data-act="promo" data-id="${p.id}" aria-label="Open ${p.title}">${media(p.image_url, '', s ? s.icon : 'sparkle')}${p.badge ? html`<span class="badge">${p.badge}</span>` : ''}</button>
       <div class="pb"><h3><button type="button" class="linkbtn pt-t" data-act="promo" data-id="${p.id}">${p.title}</button></h3><p>${p.body}</p><p class="faint small">${promoWhen(p)}</p>
-      <div class="row">${s ? html`<a class="btn sm" href="#/book?service=${s.slug}">Book</a>` : ''}<a class="btn sm ghost" href="${waLink(`Hello Grand Bay Resort, I am interested in: ${p.title}`)}" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></div></div></article>`; })}</div></div></section>`;
+      <div class="row">${s ? html`<a class="btn sm" href="#/book?service=${s.slug}">Book</a>` : ''}<a class="btn sm ghost" href="${waLink(`Hello ${set('business_name')}, I am interested in: ${p.title}`)}" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></div></div></article>`; })}</div></div></section>`;
 }
 function bannerAds() {
   const ads = S.ads.filter(a => a.placement === 'banner');
@@ -1205,7 +1259,7 @@ function pageHome() {
   const imgs = heroImages(), spa = svcBySlug('spa-day'), rest = svcBySlug('restaurant');
   const pics = S.gallery.filter(x => x.media_type !== 'video'), g = pics.map(x => safeUrl(x.image_url)).filter(Boolean);
   const featured = [...S.services].sort((a, b) => (!!safeUrl(b.image_url)) - (!!safeUrl(a.image_url))).slice(0, S.services.length >= 9 ? 9 : Math.min(6, S.services.length));
-  const specials = S.menu.filter(m => m.is_special).concat(S.menu.filter(m => !m.is_special)).slice(0, 3);
+  const specials = S.menu.filter(m => m.is_special).length ? S.menu.filter(m => m.is_special) : S.menu.slice(0, 3);
   return html`<section class="hero" aria-label="Welcome">${imgs.map((u, i) => html`<img class="slide ${i === 0 ? 'on' : ''}" src="${u}" alt="" ${i === 0 ? raw('fetchpriority="high"') : raw('loading="lazy"')}>`)}
     <div class="wrap hero-inner"><span class="kicker">${set('hero_eyebrow')}</span>${(() => { const ph = set('tagline').split('.').map(x => x.trim()).filter(Boolean); return ph.length > 1 ? html`<span class="script tag-rot" role="text" aria-label="${set('tagline')}">${ph.map((x, i) => html`<span aria-hidden="true" style="animation-duration:${ph.length * 3.2}s;animation-delay:${i * 3.2}s">${x}.</span>`)}</span>` : html`<span class="script">${set('tagline')}</span>`; })()}
       <h1 tabindex="-1">${set('hero_title')}</h1><p class="lead">${set('hero_subtitle')}</p>
@@ -1214,14 +1268,14 @@ function pageHome() {
   ${quickBook()}
   ${promoRail(true)}
   <section><div class="wrap split">
-    <div class="collage reveal">${g[0] ? html`<img src="${g[0]}" alt="The thatched lapa and pond at Grand Bay Resort" loading="lazy">` : ''}${g[2] ? html`<img src="${g[2]}" alt="A celebration set up in the garden" loading="lazy">` : ''}</div>
-    <div class="reveal"><span class="kicker">${set('home_welcome_kicker', 'Welcome to ' + set('short_name', 'Grand Bay Resort'))}</span><h2>${set('intro_title')}</h2><p class="lead">${set('intro_text')}</p><a class="link" href="#/about">Read our story ${icon('arrow')}</a>
+    <div class="collage reveal">${g[0] ? html`<img src="${g[0]}" alt="The thatched lapa and pond at Grand Bay Botanical Gardens & Resort" loading="lazy">` : ''}${g[2] ? html`<img src="${g[2]}" alt="A celebration set up in the garden" loading="lazy">` : ''}</div>
+    <div class="reveal"><span class="kicker">${set('home_welcome_kicker', 'Welcome to ' + set('short_name', 'Grand Bay Botanical Gardens & Resort (Pty) Ltd'))}</span><h2>${set('intro_title')}</h2><p class="lead">${set('intro_text')}</p><a class="link" href="#/about">Read our story ${icon('arrow')}</a>
       <div class="stats">${pairs('highlights').map(([n, l]) => html`<div class="stat"><b>${n}</b><span>${l || ''}</span></div>`)}</div></div></div></section>
   <section style="padding-top:0"><div class="wrap">${secHead('Experiences', 'What you can do here', 'Garden weddings, guided hikes and more. Open one to see packages, prices and free dates.')}
     <div class="exp-grid">${featured.map((s, i) => expCard(s, i === 0))}</div>
     <p style="margin-top:28px"><a class="link" href="#/services">All experiences ${icon('arrow')}</a></p></div></section>
   ${spa ? html`<section class="band"><div class="wrap feature">
-    <div class="ph reveal">${media(spa.image_url, 'Spa day at Grand Bay Resort', 'sparkle')}</div>
+    <div class="ph reveal">${media(spa.image_url, 'Spa day at Grand Bay Botanical Gardens & Resort', 'sparkle')}</div>
     <div class="reveal"><span class="script">${set('home_spa_kicker', 'Rejuvenate')}</span><h2>${spa.name}</h2><p class="lead">${spa.description}</p>
       <ul class="inc">${spa.features.split(/\r?\n/).filter(Boolean).map(f => html`<li>${icon('check')}<span>${f}</span></li>`)}</ul>
       <p class="price" style="color:var(--brass-2);font-size:1.8rem">${priceText(spa)}</p>
@@ -1230,12 +1284,51 @@ function pageHome() {
   ${rest ? html`<section class="alt"><div class="wrap split" style="align-items:start">
     <div class="reveal"><span class="kicker">${set('home_restaurant_kicker', 'The restaurant & bar')}</span><h2>${set('home_restaurant_title', 'Long lunches under the trees')}</h2><p class="lead">${set('restaurant_intro')}</p>
       <div class="row"><a class="btn" href="#/book?service=restaurant">Reserve a table</a><a class="btn gold" href="#/restaurant">See the full menu ${icon('arrow')}</a></div></div>
-    ${specials.length ? html`<div class="reveal">${specials.map(m => html`<div class="menu-item"><div class="mi"><div class="mt"><span>${m.name}</span><span>${money(m.price)}</span></div><p>${m.description}</p></div></div>`)}</div>` : ''}</div></section>` : ''}
+    ${specials.length ? html`<div class="reveal"><span class="kicker">Today's specials</span><div class="rot" data-rot="3" aria-live="off">${specials.map(m => html`<div class="menu-item">${safeUrl(m.image_url) ? html`<span class="mi-img"><img src="${safeUrl(m.image_url)}" alt="" loading="lazy"></span>` : ''}<div class="mi"><div class="mt"><span>${m.name}</span><span>${money(m.price)}</span></div><p>${m.description}</p></div></div>`)}</div></div>` : ''}</div></section>` : ''}
   ${set('press_quote') ? html`<section class="alt"><div class="wrap press reveal"><span class="kicker">${set('home_press_kicker', 'In the press')}</span><q>${set('press_quote')}</q><cite>${safeUrl(set('press_link')) ? html`<a href="${safeUrl(set('press_link'))}" target="_blank" rel="noopener noreferrer">${set('press_source')}</a>` : set('press_source')}</cite></div></section>` : ''}
-  ${S.testimonials.length ? html`<section><div class="wrap">${secHead('Guest notes', 'What guests say', '')}<div class="grid g3">${S.testimonials.map(t => html`<figure class="reveal card pad" style="margin:0"><blockquote style="margin:0 0 14px;font:500 1.25rem/1.45 var(--serif);color:var(--forest)">${t.quote}</blockquote><figcaption class="muted">${t.author}${t.context ? `, ${t.context}` : ''}</figcaption></figure>`)}</div></div></section>` : ''}
-  ${g.length ? html`<section><div class="wrap row between" style="margin-bottom:22px"><div><span class="kicker">${set('social_handle')}</span><h2 style="margin:0">${set('gallery_title', 'Moments at ' + set('short_name', 'Grand Bay Resort'))}</h2></div><a class="link" href="#/gallery">Open the gallery ${icon('arrow')}</a></div>
+  ${reviewsSec()}
+  ${g.length ? html`<section><div class="wrap row between" style="margin-bottom:22px"><div><span class="kicker">${set('social_handle')}</span><h2 style="margin:0">${set('gallery_title', 'Moments at ' + set('short_name', 'Grand Bay Botanical Gardens & Resort (Pty) Ltd'))}</h2></div><a class="link" href="#/gallery">Open the gallery ${icon('arrow')}</a></div>
     <div class="strip">${pics.slice(0, 6).map(x => html`<a href="#/gallery" aria-label="${x.caption || 'Gallery photo'}"><img src="${safeUrl(x.image_url)}" alt="" loading="lazy"></a>`)}</div></section>` : ''}
 `;
+}
+const stars = n => html`<span class="stars" role="img" aria-label="${n} out of 5">${'★'.repeat(Math.max(0, Math.min(5, n || 0)))}<span class="st-off">${'★'.repeat(5 - Math.max(0, Math.min(5, n || 0)))}</span></span>`;
+function reviewsSec() {
+  const t = S.testimonials;
+  return html`<section><div class="wrap"><div class="row between" style="margin-bottom:22px;align-items:end"><div><span class="kicker">Guest reviews</span><h2 style="margin:0">What guests say</h2></div><button class="btn attn-soft" data-act="rv-open">${icon('star')} Write a review</button></div>
+    ${t.length ? html`<div class="grid g3 ${t.length > 3 ? 'rot' : ''}" ${t.length > 3 ? raw('data-rot="3"') : ''}>${t.map(x => html`<figure class="reveal card pad" style="margin:0">${x.rating ? stars(x.rating) : ''}<blockquote style="margin:8px 0 14px;font:500 1.25rem/1.45 var(--serif);color:var(--forest)">${x.quote}</blockquote><figcaption class="muted">${x.author}${x.context ? `, ${x.context}` : ''}</figcaption></figure>`)}</div>`
+      : html`<p class="muted">Be the first to share your visit. Reviews appear here once our team has checked them.</p>`}</div></section>`;
+}
+function reviewForm() {
+  openModal('Write a review', html`<form data-form="review" novalidate data-shown="${Date.now()}"><p class="muted" style="margin-top:0">Tell other guests about your visit. Our team checks every review before it appears on the website.</p>
+    <div class="hp" aria-hidden="true"><label>Website<input name="hp" tabindex="-1" autocomplete="off"></label></div>
+    <fieldset class="rate-pick"><legend>Your rating<span class="req" aria-hidden="true">*</span></legend>${[5, 4, 3, 2, 1].map(n => html`<label><input type="radio" name="rating" value="${n}" ${n === 5 ? 'checked' : ''}> ${n} ${n === 1 ? 'star' : 'stars'}</label>`)}</fieldset>
+    <div class="form-grid"><div class="field"><label for="rv-n">Your name<span class="req" aria-hidden="true">*</span></label><input id="rv-n" name="name" maxlength="80" required autocomplete="name"></div>
+      <div class="field"><label for="rv-c">Occasion <span class="muted small">(optional)</span></label><input id="rv-c" name="context" maxlength="120" placeholder="For example: Family day, March 2026"></div>
+      <div class="field full"><label for="rv-q">Your review<span class="req" aria-hidden="true">*</span></label><textarea id="rv-q" name="quote" rows="5" minlength="10" maxlength="1000" required></textarea></div></div>
+    <p class="err" data-err role="alert"></p><div class="row end"><button type="button" class="btn ghost" data-act="modal-close">Cancel</button><button class="btn" type="submit">Send review</button></div></form>`);
+}
+/* Rotate groups of items (specials, reviews) so guests see them all without scrolling */
+let rotTimers = [];
+function startRotators() {
+  rotTimers.forEach(clearInterval); rotTimers = [];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $$('[data-rot]').forEach(box => {
+    const items = [...box.children], per = Math.max(1, Number(box.dataset.rot) || 3);
+    if (items.length <= per) return;
+    let at = 0;
+    const show = () => items.forEach((el, i) => { const on = ((i - at + items.length) % items.length) < per; if (on && el.hidden) { el.hidden = false; el.classList.remove('rot-in'); void el.offsetWidth; el.classList.add('rot-in'); } else el.hidden = !on; });
+    show();
+    if (still) return;
+    rotTimers.push(setInterval(() => { if (document.hidden || box.matches(':hover') || box.contains(document.activeElement)) return; at = (at + 1) % items.length; show(); }, 4500));
+  });
+  $$('[data-autoscroll]').forEach(rail => {
+    if (still || rail.scrollWidth <= rail.clientWidth + 4) return;
+    rotTimers.push(setInterval(() => {
+      if (document.hidden || rail.matches(':hover') || rail.contains(document.activeElement)) return;
+      const card = rail.firstElementChild, step = card ? card.getBoundingClientRect().width + 16 : rail.clientWidth * .8;
+      if (rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8) rail.scrollTo({ left: 0, behavior: 'smooth' }); else rail.scrollBy({ left: step, behavior: 'smooth' });
+    }, 4000));
+  });
 }
 function startCollage() {
   clearInterval(heroTimer);
@@ -1279,14 +1372,14 @@ function maybePopupAd() {
 function valIcon(n) { n = String(n).toLowerCase(); return /hospital|welcom|care|service|people|famil/.test(n) ? 'users' : /excel|quality|best/.test(n) ? 'star' : /nature|green|environ|garden/.test(n) ? 'leaf' : /safe|trust|integr|honest/.test(n) ? 'shield' : /celebr|joy|fun/.test(n) ? 'sparkle' : 'check'; }
 function pageAbout() {
   const why = pairs('why_choose'), vals = lines('core_values'), g = S.gallery.filter(x => x.media_type !== 'video').map(x => safeUrl(x.image_url)).filter(Boolean);
-  return html`${pageHead('About Grand Bay Resort', 'Our story', set('tagline'), [[0, 'Our story']], safeUrl(set('about_banner')) || heroImages()[1] || heroImages()[0] || g[0])}
+  return html`${pageHead('About Grand Bay Botanical Gardens & Resort', 'Our story', set('tagline'), [[0, 'Our story']], safeUrl(set('about_banner')) || heroImages()[1] || heroImages()[0] || g[0])}
   <section class="alt vm-top"><div class="wrap grid g2"><div class="vm-i"><span class="kicker vm-k"><span class="oi">${icon('eye')}</span>Our vision</span><p class="vm-t">${set('vision')}</p></div>
     <div class="vm-i"><span class="kicker vm-k"><span class="oi">${icon('target')}</span>Our mission</span><p class="vm-t">${set('mission')}</p></div>
     ${vals.length ? html`<div class="vm-i" style="grid-column:1/-1"><span class="kicker">Our values</span><ul class="values">${vals.map(v => { const [name, ic] = v.split('|').map(x => x.trim()); return html`<li><span class="oi">${icon(ICONS[ic] ? ic : valIcon(name))}</span>${name}</li>`; })}</ul></div>` : ''}</div></section>
   <section style="padding-top:24px"><div class="wrap split about-split">
     <div class="reveal"><h2>${set('about_heading', 'How it began')}</h2>${lines('about_facts').length ? html`<ul class="about-facts">${lines('about_facts').slice(0, 4).map(l => { const [b, s] = l.split('|').map(x => x.trim()); return html`<li><b>${b}</b><span>${s || ''}</span></li>`; })}</ul>` : ''}${set('about_story').split(/\n\s*\n/).filter(t => t.trim()).map((t, i) => html`<p class="${i ? '' : 'lead'}" style="white-space:pre-line">${t.trim()}</p>`)}${set('about_story_full').trim() ? html`<details class="full-story"><summary>Read the full story</summary>${set('about_story_full').split(/\n\s*\n/).filter(t => t.trim()).map(t => html`<p style="white-space:pre-line">${t.trim()}</p>`)}</details>` : ''}${set('about_closing') ? html`<p class="about-close">${set('about_closing')}</p>` : ''}${set('about_environment') ? html`<h3 style="margin-top:28px">The garden</h3><p class="muted" style="white-space:pre-line">${set('about_environment')}</p>` : ''}</div>
-    <div class="collage reveal">${g[0] ? html`<img src="${g[0]}" alt="The lapa at Grand Bay Resort" loading="lazy">` : ''}${g[1] ? html`<img src="${g[1]}" alt="Poolside at Grand Bay Resort" loading="lazy">` : ''}</div></div></section>
-  ${why.length ? html`<section><div class="wrap">${secHead('Why Grand Bay Resort', 'Why guests choose us', '')}
+    <div class="collage reveal">${g[0] ? html`<img src="${g[0]}" alt="The lapa at Grand Bay Botanical Gardens & Resort" loading="lazy">` : ''}${g[1] ? html`<img src="${g[1]}" alt="Poolside at Grand Bay Botanical Gardens & Resort" loading="lazy">` : ''}</div></div></section>
+  ${why.length ? html`<section><div class="wrap">${secHead('Why Grand Bay', 'Why guests choose us', '')}
     <ol class="grid g4 why-list" style="list-style:none;padding:0;margin:0">${why.map(([t, d], i) => html`<li class="reveal why-i" style="--d:${i}"><span class="why-n">${String(i + 1).padStart(2, '0')}</span><h3 style="margin-top:12px">${t}</h3><p class="muted" style="margin:0">${d || ''}</p></li>`)}</ol></div></section>` : ''}
   ${set('management_intro') ? html`<section style="padding-top:0"><div class="wrap"><span class="kicker">Our team</span><p class="lead" style="white-space:pre-line">${set('management_intro')}</p></div></section>` : ''}`;
 }
@@ -1294,7 +1387,7 @@ function pageServices(q) {
   const cats = [...new Set(S.services.map(s => s.category))];
   const cat = cats.includes(q.cat) ? q.cat : '';
   const list = S.services.filter(s => !cat || s.category === cat);
-  return html`${pageHead('Experiences', 'Everything Grand Bay Resort offers', 'Celebrations, wellness, adventures, stays and dining. Book online or arrange everything on WhatsApp.', [[0, 'Experiences']])}
+  return html`${pageHead('Experiences', 'Everything Grand Bay Botanical Gardens & Resort offers', 'Celebrations, wellness, adventures, stays and dining. Book online or arrange everything on WhatsApp.', [[0, 'Experiences']])}
   <section style="padding-top:20px"><div class="wrap"><div class="chips" role="group" aria-label="Filter by category">
     <a class="chip-btn" href="#/services" aria-pressed="${tf(!cat)}">All</a>${cats.map(c => html`<a class="chip-btn" href="#/services?cat=${encodeURIComponent(c)}" aria-pressed="${tf(c === cat)}">${c}</a>`)}</div>
     <div class="grid g3">${list.map(svcCard)}</div></div></section>`;
@@ -1311,6 +1404,8 @@ function pageService(slug) {
     <div class="stack">
       <div><h2>About this experience</h2><p class="lead" style="white-space:pre-line">${s.description}</p>
         ${feats.length ? html`<h3 style="margin-top:26px">Included</h3><ul class="ticks">${feats.map(f => html`<li>${icon('check')}<span>${f}</span></li>`)}</ul>` : ''}</div>
+      ${roomsShowcase(s)}
+      ${svcRules(s).length ? html`<div class="card pad"><h2 class="h-sm">Rules for this experience</h2><ul class="ticks">${svcRules(s).map(f => html`<li>${icon('info')}<span>${f}</span></li>`)}</ul></div>` : ''}
       ${pk.length ? html`<div><h2 style="margin-top:20px">Packages</h2><div class="grid g2">${pk.map(p => html`<article class="card pad"><h3>${p.name}</h3>
         <p class="price" style="font-size:1.6rem;margin-bottom:6px">${p.price != null ? money(p.price, (svcById(p.service_id) || {}).stay_mode) : (p.price_note || 'Price on request')}${p.price != null && p.price_note ? html` <span class="muted small" style="font-family:var(--sans)">${p.price_note}</span>` : ''}</p>
         <p class="muted">${p.description}</p>${p.inclusions ? html`<ul class="ticks">${p.inclusions.split(/\r?\n/).filter(Boolean).map(x => html`<li>${icon('check')}<span>${x}</span></li>`)}</ul>` : ''}
@@ -1318,7 +1413,7 @@ function pageService(slug) {
       <div class="card pad" id="enquire"><h2>Ask us anything</h2><p class="muted">Send a question or ask for a quotation. ${set('reply_promise')}</p>${enquiryForm(s.id, `${s.name} enquiry`)}</div>
     </div>
     <aside class="card pad summary sticky"><span class="kicker">Pricing</span><p class="price" style="font-size:1.9rem;margin-bottom:10px">${priceText(s)}</p>
-      <dl><dt>Booking</dt><dd>${pill(s.booking_mode, MODE[s.booking_mode])}</dd><dt>Maximum guests</dt><dd>${s.max_guests}</dd>${s.stay_mode ? html`<dt>Type</dt><dd>Overnight stay</dd>` : ''}${s.time_slots ? html`<dt>Start times</dt><dd>${s.time_slots.split(',').join(', ')}</dd>` : ''}</dl>
+      <dl><dt>Opening hours</dt><dd>${svcHours(s)}</dd><dt>Booking</dt><dd>${pill(s.booking_mode, MODE[s.booking_mode])}</dd><dt>Maximum guests</dt><dd>${s.max_guests}</dd>${s.stay_mode ? html`<dt>Type</dt><dd>Overnight stay</dd>` : ''}${s.time_slots ? html`<dt>${timeRange(s) ? 'Book between' : 'Start times'}</dt><dd>${timeRange(s) ? timeRange(s).join(' and ') : s.time_slots.split(',').join(', ')}</dd>` : ''}</dl>
       <div class="stack"><a class="btn" style="width:100%" href="#/book?service=${s.slug}">${s.booking_mode === 'quote' ? 'Request a quotation' : 'Book this experience'}</a>
         <a class="btn wa" style="width:100%" href="${waLink(s.whatsapp_message)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} Chat on WhatsApp</a>
         <button class="btn ghost" style="width:100%" data-act="scroll-enquire">Send an enquiry</button></div>
@@ -1337,7 +1432,7 @@ function pageGallery(q) {
   const cats = [...new Set(S.gallery.map(g => g.category))];
   const cat = cats.includes(q.cat) ? q.cat : '';
   galleryView = S.gallery.filter(g => !cat || g.category === cat);
-  return html`${pageHead('Gallery', set('gallery_title', 'Moments at ' + set('short_name', 'Grand Bay Resort')), 'Gardens, celebrations, food, spa days and adventures.', [[0, 'Gallery']])}
+  return html`${pageHead('Gallery', set('gallery_title', 'Moments at ' + set('short_name', 'Grand Bay Botanical Gardens & Resort (Pty) Ltd')), 'Gardens, celebrations, food, spa days and adventures.', [[0, 'Gallery']])}
   <section style="padding-top:20px"><div class="wrap">${cats.length > 1 ? html`<div class="chips" role="group" aria-label="Filter photos"><a class="chip-btn" href="#/gallery" aria-pressed="${tf(!cat)}">All</a>${cats.map(c => html`<a class="chip-btn" href="#/gallery?cat=${encodeURIComponent(c)}" aria-pressed="${tf(c === cat)}">${c}</a>`)}</div>` : ''}
   ${galleryGrid(galleryView)}${safeUrl(set('instagram_url')) ? html`<p style="margin-top:30px"><a class="link" href="${safeUrl(set('instagram_url'))}" target="_blank" rel="noopener noreferrer">More on Instagram ${icon('arrow')}</a></p>` : ''}</div></section>`;
 }
@@ -1372,6 +1467,27 @@ const Ambience = (() => {
   }
   return { start, stop };
 })();
+const svcHours = s => String(s && s.hours || '').trim() || pairs('hours').map(([d, h]) => `${d} ${h || ''}`.trim()).join('; ');
+const svcRules = s => String(s && s.terms || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+const roomById = id => (S.rooms || []).find(r => r.id === id);
+const roomPics = r => [...new Set([r.image_url, ...(r.images || [])].map(safeUrl).filter(Boolean))];
+const roomsFor = s => s && s.stay_mode && s.resource === 'rooms' ? (S.rooms || []) : [];
+function roomsShowcase(s) {
+  const rooms = roomsFor(s); if (!rooms.length) return '';
+  return html`<div><h2 style="margin-top:20px">Our rooms</h2><p class="muted">Tap a photo to see the room. Choose the room you like when you book; free rooms are confirmed straight away.</p><div class="room-grid">${rooms.map(r => { const pics = roomPics(r); return html`<article class="room-card">
+    <button type="button" class="rc-img" data-act="room-pics" data-id="${r.id}" ${pics.length ? '' : 'disabled'} aria-label="View photos of ${r.name}">${pics[0] ? html`<img src="${pics[0]}" alt="" loading="lazy">` : icon('bed')}${pics.length ? html`<span class="rc-n">${icon('image')} ${pics.length} photo${pics.length === 1 ? '' : 's'}</span>` : ''}</button>
+    <div class="rc-b"><b>${r.name}</b><small>${r.room_type}, sleeps ${r.sleeps}</small>${r.rate != null ? html`<small>${money(r.rate, true)} a night</small>` : ''}${r.description ? html`<small class="muted">${r.description}</small>` : ''}<a class="btn sm" href="#/book?service=${s.slug}&room=${r.id}">Book this room</a></div></article>`; })}</div></div>`;
+}
+function roomGallery(id, i = 0) {
+  const r = roomById(id); if (!r) return;
+  const pics = roomPics(r); if (!pics.length) return;
+  i = (i + pics.length) % pics.length;
+  const s = svcById(B.sid), pickable = B.step === 2 && roomsFor(s).length && location.hash.startsWith('#/book') && B.date && B.end && !(B.taken || new Set()).has(r.id);
+  openModal(`${r.name}, ${r.room_type}`, html`<img src="${pics[i]}" alt="${r.name}, photo ${i + 1} of ${pics.length}">
+    ${pics.length > 1 ? html`<div class="rg-thumbs" role="group" aria-label="Photos">${pics.map((u, k) => html`<button type="button" data-act="room-pics" data-id="${r.id}" data-i="${k}" aria-label="Photo ${k + 1}" aria-current="${tf(k === i)}"><img src="${u}" alt="" loading="lazy"></button>`)}</div>` : ''}
+    <div class="row between lb-cap" style="width:100%">${pics.length > 1 ? html`<button class="btn sm light" data-act="room-pics" data-id="${r.id}" data-i="${i - 1}">${icon('back')} Previous</button>` : html`<span></span>`}<span>${i + 1} of ${pics.length}${r.rate != null ? ` · ${money(r.rate, true)} a night` : ''}</span>${pics.length > 1 ? html`<button class="btn sm light" data-act="room-pics" data-id="${r.id}" data-i="${i + 1}">Next ${icon('arrow')}</button>` : html`<span></span>`}</div>
+    ${pickable ? html`<div class="row center" style="width:100%;margin-top:10px"><button class="btn gold" data-act="b-room" data-id="${r.id}" data-close="1">${B.room === r.id ? 'This room is selected' : 'Choose this room'}</button></div>` : ''}`, { cls: 'lightbox', noFocus: true });
+}
 function openLightbox(i) {
   const list = galleryView.length ? galleryView : S.gallery;
   const g = list[i]; if (!g) return;
@@ -1384,14 +1500,14 @@ function openLightbox(i) {
 }
 function pageRestaurant() {
   const specials = S.menu.filter(m => m.is_special), secs = [...new Set(S.menu.map(m => m.section))], r = svcBySlug('restaurant');
-  const item = m => { const u = safeUrl(m.image_url), q = MO.items[m.id] || 0;
+  const item = m => { const u = safeUrl(m.image_url) || safeUrl((m.images || [])[0]), q = MO.items[m.id] || 0;
     return html`<div class="menu-item" data-mid="${m.id}">${u ? html`<button type="button" class="mi-img" data-act="menu-photo" data-src="${u}" data-name="${m.name}" data-price="${m.price != null && Number(m.price) > 0 ? money(m.price) : ''}" aria-label="View photo of ${m.name}"><img src="${u}" alt="" loading="lazy"></button>` : ''}<div class="mi"><div class="mt"><span>${m.name}</span><span>${m.price != null ? money(m.price) : ''}</span></div>${m.description ? html`<p>${m.description}</p>` : ''}
       <div class="mi-act">${u ? html`<button type="button" class="linkbtn mi-photo" data-act="menu-photo" data-src="${u}" data-name="${m.name}">View photo</button>` : ''}${m.price != null && Number(m.price) > 0 && orderOn() ? html`<span class="mo-q" data-q="${m.id}">${moQtyCtl(m.id, q)}</span>` : ''}</div></div></div>`; };
   return html`${pageHead('Dining', 'The restaurant and bar', set('restaurant_intro'), [[0, 'Dining']])}
   <section style="padding-top:30px"><div class="wrap book-grid">
-    <div class="stack">${specials.length ? html`<div class="card pad specials" style="border-color:var(--brass)"><span class="kicker">This week</span><h2>Specials</h2><div class="sp-grid">${specials.map(item)}</div></div>` : ''}
+    <div class="stack">${specials.length ? html`<div class="card pad specials" style="border-color:var(--brass)"><span class="kicker">This week</span><h2>Specials</h2><div class="sp-grid rot" data-rot="3">${specials.map(item)}</div></div>` : ''}
       ${secs.length ? html`<div class="mbook card pad" data-page="0">
-        <div class="mb-cover"><span class="kicker">${set('short_name', 'Grand Bay Resort')}</span><h3>Our menu</h3><p class="muted">${secs.length} sections, ${S.menu.length} dishes</p><button type="button" class="btn gold" data-act="mb-open">Open the menu ${icon('arrow')}</button></div>
+        <div class="mb-cover"><span class="kicker">${set('short_name', 'Grand Bay Botanical Gardens & Resort (Pty) Ltd')}</span><h3>Our menu</h3><p class="muted">${secs.length} sections, ${S.menu.length} dishes</p><button type="button" class="btn gold" data-act="mb-open">Open the menu ${icon('arrow')}</button></div>
         <div class="mb-top"><input type="search" data-menu-q placeholder="Search the menu, for example ribs" aria-label="Search the menu" maxlength="60">
           <div class="mb-tabs" role="group" aria-label="Menu sections"><button type="button" data-act="mb-go" data-p="0" aria-pressed="true">Contents</button>${secs.map((sec, i) => html`<button type="button" data-act="mb-go" data-p="${i + 1}" aria-pressed="false">${sec}</button>`)}</div></div>
         <section class="mb-page mb-toc" data-p="0"><h3>Contents</h3><ol>${secs.map((sec, i) => html`<li><button type="button" data-act="mb-go" data-p="${i + 1}"><span>${sec}</span><i aria-hidden="true"></i><span>${i + 1}</span></button></li>`)}</ol></section>
@@ -1400,8 +1516,8 @@ function pageRestaurant() {
         <div class="mo-tray" ${moCount() ? '' : raw('hidden')}>${moTray()}</div>
         <div class="mb-nav"><button type="button" class="btn sm ghost" data-act="mb-go" data-p="prev" aria-label="Previous page">${icon('back')}<span class="mb-t"> Previous</span></button><span class="mb-count">Contents</span><button type="button" class="btn sm ghost" data-act="mb-go" data-p="next" aria-label="Next page"><span class="mb-t">Next page </span>${icon('arrow')}</button></div></div>`
         : html`<div class="empty">${icon('dish')}<p>Our menu is being updated. Ask us on WhatsApp for today's menu.</p></div>`}</div>
-    <aside class="card pad sticky"><span class="kicker">Opening hours</span><p class="lead" style="color:var(--forest)">${set('restaurant_hours')}</p>
-      <div class="stack">${r ? html`<a class="btn" style="width:100%" href="#/book?service=restaurant">Reserve a table</a>` : ''}<a class="btn wa" style="width:100%" href="${waLink(r ? r.whatsapp_message : 'Hello Grand Bay Resort, may I see your menu?')}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} Ask about the menu</a></div></aside></div></section>`;
+    <aside class="card pad sticky"><span class="kicker">Opening hours</span><p class="lead" style="color:var(--forest)">${(r && String(r.hours || '').trim()) || set('restaurant_hours')}</p>${r && r.pay_at_booking === false ? html`<p class="small muted">Reserving a table is free. You order and pay at the restaurant.</p>` : ''}
+      <div class="stack">${r ? html`<a class="btn" style="width:100%" href="#/book?service=restaurant">Reserve a table</a>` : ''}<a class="btn wa" style="width:100%" href="${waLink(r ? r.whatsapp_message : `Hello ${set('business_name')}, may I see your menu?`)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} Ask about the menu</a></div></aside></div></section>`;
 }
 function pageContact() {
   return html`${pageHead('Visit', 'Find us and get in touch', 'Ask a question, request a quote or get directions.', [[0, 'Visit']])}
@@ -1411,7 +1527,7 @@ function pageContact() {
       <a class="contact-card" href="${waLink()}" target="_blank" rel="noopener noreferrer"><span class="oi" style="color:var(--wa)">${icon('whatsapp')}</span><span><b>WhatsApp</b><br><span class="muted">Chat with our team</span></span></a>
       ${emailList().map(([e, l]) => html`<a class="contact-card" href="mailto:${e}"><span class="oi">${icon('mail')}</span><span><b>${l}</b><br><span class="muted">${mailText(e)}</span></span></a>`)}
       <div class="contact-card"><span class="oi">${icon('pin')}</span><span><b>Address</b><br><span class="muted" style="white-space:pre-line">${set('address')}</span></span></div>
-      <div class="contact-card"><span class="oi">${icon('clock')}</span><div style="flex:1"><b>Opening hours</b>${hoursList()}</div></div>
+      <div class="contact-card"><span class="oi">${icon('clock')}</span><div style="flex:1"><b>Opening hours</b>${hoursList()}${S.services.some(s => String(s.hours || '').trim()) ? html`<b style="display:block;margin-top:12px">By experience</b><dl class="hours">${S.services.filter(s => String(s.hours || '').trim()).map(s => html`<dt>${s.name}</dt><dd>${s.hours}</dd>`)}</dl>` : ''}</div></div>
       <div class="card pad" style="margin-top:26px"><h2>Send us a message</h2>${enquiryForm(null, '')}</div></div>
     <div class="stack sticky"><iframe class="map" title="Map showing ${set('business_name')}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${mapsQ()}&output=embed"></iframe>
       <div><h3>Directions from Gaborone</h3><p class="muted" style="white-space:pre-line">${set('directions')}</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${mapsQ()}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></div></div></div></section>`;
@@ -1445,12 +1561,12 @@ async function submitEnquiry(f) {
   let error; try { ({ error } = await sb.rpc('submit_enquiry', { p_name: v.name, p_phone: v.phone, p_email: v.email, p_service_id: f.dataset.service || v.service || null, p_subject: v.subject || '', p_message: v.message, p_consent: !!v.consent })); } catch (e) { error = e; }
   btn.disabled = false;
   if (error) { err.textContent = errText(error); return; }
-  f.innerHTML = String(html`<div class="empty" style="border-style:solid">${icon('check')}<p><b>Thank you, ${firstName(v.name)}.</b><br>Your message has been received. We will be in touch soon.</p><a class="btn sm wa" href="${waLink(`Hello Grand Bay Resort, I just sent an enquiry on your website (${v.name}).`)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} Need a faster reply?</a></div>`);
+  f.innerHTML = String(html`<div class="empty" style="border-style:solid">${icon('check')}<p><b>Thank you, ${firstName(v.name)}.</b><br>Your message has been received. We will be in touch soon.</p><a class="btn sm wa" href="${waLink(`Hello ${set('business_name')}, I just sent an enquiry on your website (${v.name}).`)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} Need a faster reply?</a></div>`);
 }
 
 /* Booking wizard */
-const B = { picks: [], queue: [], heard: '', country: '', cart: [], proof: null, purpose: '', t0: Date.now(), hp: '', step: 1, sid: null, pid: null, date: null, end: null, time: '', guests: '', name: '', phone: '', email: '', notes: '', consent: false, agree: false, month: null, avail: {}, availKey: '', busy: false, result: null, errors: {} };
-function resetBooking() { Object.assign(B, { quoteDone: '', quoteLogged: false, picks: [], queue: [], cart: [], proof: null, purpose: '', t0: Date.now(), hp: '', step: 1, sid: null, pid: null, date: null, end: null, time: '', guests: '', notes: '', agree: false, month: null, avail: {}, availKey: '', busy: false, result: null, errors: {} }); }
+const B = { picks: [], queue: [], heard: '', country: '', cart: [], proof: null, purpose: '', t0: Date.now(), hp: '', step: 1, sid: null, pid: null, date: null, end: null, time: '', etime: '', room: null, taken: new Set(), takenKey: '', guests: '', name: '', phone: '', email: '', notes: '', consent: false, agree: false, month: null, avail: {}, availKey: '', busy: false, result: null, errors: {} };
+function resetBooking() { Object.assign(B, { quoteDone: '', quoteLogged: false, picks: [], queue: [], cart: [], proof: null, purpose: '', t0: Date.now(), hp: '', step: 1, sid: null, pid: null, date: null, end: null, time: '', etime: '', room: null, taken: new Set(), takenKey: '', guests: '', notes: '', agree: false, month: null, avail: {}, availKey: '', busy: false, result: null, errors: {} }); }
 const STEPS = ['Experiences', 'Dates and guests', 'Your details', 'Review'];
 function pageBook(q) {
   if (q.service) {
@@ -1459,6 +1575,7 @@ function pageBook(q) {
     if (s && q.package && S.packages.some(p => p.id === q.package && p.service_id === s.id)) B.pid = q.package;
     if (s && isISO(q.date) && q.date >= todayISO()) { B.date = q.date; B.month = null; }
     if (q.guests && /^\d{1,4}$/.test(q.guests)) B.guests = q.guests;
+    if (s && q.room && roomsFor(s).some(r => r.id === q.room)) B.room = q.room;
     history.replaceState(null, '', '#/book');
   }
   if (B.result) return bookDone();
@@ -1482,19 +1599,20 @@ function stepHtml() {
       ${navBtns(n ? `Continue with ${n} more experience${n > 1 ? 's' : ''}` : B.cart.length ? 'Continue to your details' : 'Continue')}`;
   }
   if (B.step === 2) {
-    const slots = s.time_slots ? s.time_slots.split(',').map(t => t.trim()).filter(Boolean) : [];
+    const tr = timeRange(s), slots = !tr && s.time_slots ? s.time_slots.split(',').map(t => t.trim()).filter(Boolean) : [];
     if (slots.length === 1 && !B.time) B.time = slots[0];
     const pk = S.packages.filter(p => p.service_id === s.id), total = B.cart.length + 1 + B.queue.length;
-    return html`${total > 1 ? html`<p class="small muted" style="margin:0 0 4px"><b>Experience ${B.cart.length + 1} of ${total}</b></p>` : ''}<h2>${s.name}</h2>
+    return html`${total > 1 ? html`<p class="small muted" style="margin:0 0 4px"><b>Experience ${B.cart.length + 1} of ${total}</b></p>` : ''}<h2>${s.name}</h2>${String(s.hours || '').trim() ? html`<p class="small muted" style="margin:-4px 0 8px">${icon('clock')} ${s.hours}</p>` : ''}
+      ${s.pay_at_booking === false ? html`<div class="notice-hold" role="note">${icon('info')}<p><b>This books your table only.</b> Nothing to pay now. You choose your food from the menu and pay at the restaurant. <a href="#/restaurant" target="_blank">See the menu</a></p></div>` : ''}
       ${pk.length ? html`<h3 style="margin-top:6px">Package <span class="muted small" style="font-family:var(--sans)">(optional)</span></h3><div class="opt-grid" role="radiogroup" aria-label="Package">
         <button class="opt slot" role="radio" aria-checked="${tf(!B.pid)}" data-act="b-pkg" data-id=""><span><b>Not sure yet</b><small>We will help you choose</small></span></button>
         ${pk.map(p => html`<button class="opt slot" role="radio" aria-checked="${tf(p.id === B.pid)}" data-act="b-pkg" data-id="${p.id}"><span><b>${p.name}</b><small>${p.price != null ? money(p.price, (svcById(p.service_id) || {}).stay_mode) + (p.price_note ? ' ' + p.price_note : '') : (p.price_note || 'On request')}</small></span></button>`)}</div>` : ''}
       <div class="step-2"><div><h3 style="margin-top:14px">${s.stay_mode ? 'Arrival and departure' : 'Date'}</h3>
       <p class="muted">${s.stay_mode ? 'Select your check-in date, then your check-out date.' : 'Dates that are fully booked are crossed out.'}</p>
       <div id="cal">${calHtml()}</div>${fErr('date')}</div><div>
-      ${slots.length ? html`<h3 style="margin-top:14px">Start time</h3><div class="slots" role="radiogroup" aria-label="Time slot">${slots.map(t => html`<button class="opt slot" role="radio" aria-checked="${tf(t === B.time)}" data-act="b-time" data-t="${t}"><b>${t}</b></button>`)}</div>${fErr('time')}` : ''}
+      ${tr ? timeRangeHtml(tr) : ''}${slots.length ? html`<h3 style="margin-top:14px">Start time</h3><div class="slots" role="radiogroup" aria-label="Time slot">${slots.map(t => html`<button class="opt slot" role="radio" aria-checked="${tf(t === B.time)}" data-act="b-time" data-t="${t}"><b>${t}</b></button>`)}</div>${fErr('time')}` : ''}
       <div class="field" style="max-width:260px;margin-top:16px"><label for="b-guests">${s.stay_mode ? `Guests in this room (up to ${s.max_guests})` : `Guests (up to ${s.max_guests})`}<span class="req" aria-hidden="true">*</span></label><input id="b-guests" data-b="guests" value="${B.guests}" type="number" min="1" max="${s.max_guests}" inputmode="numeric" ${B.errors.guests ? raw('aria-invalid="true" aria-describedby="err-guests"') : ''}>${fErr('guests')}</div>
-      </div></div>${B.cart.length + B.queue.length < 4 ? html`<div class="add-more"><span class="small muted">${s.stay_mode ? 'Need more than one room, or something else during your stay?' : 'Want to add something else?'}</span>${s.stay_mode ? html`<button class="btn sm ghost" data-act="b-add-room">${icon('plus')} Add another room, same dates</button>` : ''}${B.queue.length ? '' : html`<button class="btn sm ghost" data-act="b-add">${icon('plus')} Add another experience</button>`}</div>` : ''}
+      </div></div>${roomPicker(s)}${B.cart.length + B.queue.length < 4 ? html`<div class="add-more"><span class="small muted">${s.stay_mode ? 'Need more than one room, or something else during your stay?' : 'Want to add something else?'}</span>${s.stay_mode ? html`<button class="btn sm ghost attn" data-act="b-add-room">${icon('plus')} Add another room, same dates</button>` : ''}${B.queue.length ? '' : html`<button class="btn sm attn" data-act="b-add">${icon('plus')} Add another experience</button>`}</div>` : ''}
       ${navBtns(B.queue.length ? `Next: ${svcById(B.queue[0])?.name || 'next experience'}` : 'Continue')}`;
   }
   if (B.step === 3) {
@@ -1506,15 +1624,55 @@ function stepHtml() {
         <div class="field"><label for="b-purpose">Purpose of your visit</label><select id="b-purpose" data-b="purpose"><option value="">Choose one (optional)</option>${PURPOSES.map(x => html`<option value="${x}" ${B.purpose === x ? 'selected' : ''}>${x}</option>`)}</select></div>
         <div class="field full"><label for="b-heard">How did you hear about us? <span class="muted small">(optional)</span></label><select id="b-heard" data-b="heard"><option value="">Choose one</option>${HEARD.map(x => html`<option value="${x}" ${B.heard === x ? 'selected' : ''}>${x}</option>`)}</select></div>
         <div class="field full"><label for="b-notes">Special requirements</label><textarea id="b-notes" data-b="notes" maxlength="2000" placeholder="Theme, dietary needs, set-up, arrival time">${B.notes}</textarea></div></div>
-      <div class="hp" aria-hidden="true"><label>Company website<input data-b="hp" tabindex="-1" autocomplete="off"></label></div><label class="check"><input type="checkbox" data-b="agree" ${B.agree ? 'checked' : ''}><span>I agree to the <a href="#/terms" target="_blank">booking terms</a> and <a href="#/privacy" target="_blank">privacy policy</a>.<span class="req" aria-hidden="true">*</span></span></label>${fErr('agree')}
+      <div class="hp" aria-hidden="true"><label>Company website<input data-b="hp" tabindex="-1" autocomplete="off"></label></div>${rulesBox()}<label class="check"><input type="checkbox" data-b="agree" ${B.agree ? 'checked' : ''}><span>I have read the rules above and agree to them, the <a href="#/terms" target="_blank">booking terms</a> and the <a href="#/privacy" target="_blank">privacy policy</a>.<span class="req" aria-hidden="true">*</span></span></label>${fErr('agree')}
       <label class="check"><input type="checkbox" data-b="consent" ${B.consent ? 'checked' : ''}><span>Send me occasional news and offers (optional).</span></label>
       ${navBtns('Review booking')}`;
   }
-  return html`<h2>Review your quotation</h2><p class="muted">Please check everything is correct. You can download this as a quotation before sending.</p>
+  const tableOnly = allItems().length > 0 && allItems().every(noPay);
+  return html`${tableOnly ? html`<h2>Review your booking</h2><p class="muted">Please check everything is correct before sending.</p>` : html`<h2>Review your quotation</h2><p class="muted">Please check everything is correct. You can download this as a quotation before sending.</p>`}
     ${reviewQuote()}
-    <div class="notice-hold" role="note">${icon('info')}<p><b>This is not a confirmed booking yet.</b> Your booking is only secured once your payment is received or the resort confirms it. We will contact you to confirm availability and any deposit. Please read our <a href="#/terms">cancellation, refund and returns policies</a>.</p></div>
+    <div class="notice-hold" role="note">${icon('info')}${tableOnly ? html`<p><b>Booking a table is free.</b> Reception is alerted as soon as you send this and will contact you by WhatsApp or email. Please let us know if you will be late or need to cancel.</p>` : html`<p><b>This is not a confirmed booking yet.</b> Your booking is only secured once your payment is received or the resort confirms it. We will contact you to confirm availability and any deposit. Please read our <a href="#/terms">cancellation, refund and returns policies</a>.</p>`}</div>
     ${reviewExtras()}<p class="err" role="alert" id="b-err" tabindex="-1">${B.errors.submit || ''}</p>
     ${navBtns('Send booking request')}`;
+}
+const timeRange = s => s && s.time_range && /^\d\d:\d\d-\d\d:\d\d$/.test(String(s.time_slots || '').replace(/\s/g, '')) ? String(s.time_slots).replace(/\s/g, '').split('-') : null;
+function halfHours(a, b) { const m = x => Number(x.slice(0, 2)) * 60 + Number(x.slice(3)), out = []; for (let t = m(a); t <= m(b); t += 30) out.push(`${pad(Math.floor(t / 60))}:${pad(t % 60)}`); return out; }
+function timeRangeHtml([open, close]) {
+  const all = halfHours(open, close), starts = all.slice(0, -1), ends = all.filter(t => !B.time || t > B.time);
+  return html`<h3 style="margin-top:14px">Time</h3><p class="small muted" style="margin:0 0 8px">Choose when you will arrive and when you will leave. Open ${open} to ${close}.</p>
+    <div class="row tr-sel"><div class="field"><label for="b-time">From<span class="req" aria-hidden="true">*</span></label><select id="b-time" data-b="time" data-redraw="1" ${B.errors.time ? raw('aria-invalid="true"') : ''}><option value="">Choose</option>${starts.map(t => html`<option ${t === B.time ? 'selected' : ''}>${t}</option>`)}</select></div>
+      <div class="field"><label for="b-etime">Until<span class="req" aria-hidden="true">*</span></label><select id="b-etime" data-b="etime" data-redraw="1" ${B.errors.time ? raw('aria-invalid="true"') : ''}><option value="">Choose</option>${ends.map(t => html`<option ${t === B.etime ? 'selected' : ''}>${t}</option>`)}</select></div></div>${fErr('time')}`;
+}
+function roomPicker(s) {
+  const rooms = roomsFor(s); if (!rooms.length) return '';
+  if (!B.date || !B.end) return html`<div class="room-pick"><h3 style="margin-top:18px">Choose your room</h3><p class="muted small">Pick your check-in and check-out dates first. Then you can see which rooms are free and look at their photos.</p></div>`;
+  const key = B.date + '|' + B.end;
+  if (B.takenKey !== key) loadTaken();
+  const mine = B.cart.filter(c => c.room && c.date < B.end && c.end > B.date).map(c => c.room), loading = B.takenKey !== key || B.takenBusy;
+  return html`<div class="room-pick" id="room-pick"><h3 style="margin-top:18px">Choose your room <span class="muted small" style="font-family:var(--sans)">(optional)</span></h3>
+    <p class="muted small">Tap a photo to see the room. A free room you choose is confirmed straight away.${B.cart.length ? '' : ' Prefer us to choose? Leave it on "Any free room".'}</p>
+    <div class="room-grid" role="radiogroup" aria-label="Room"><article class="room-card any ${!B.room ? 'sel' : ''}"><div class="rc-img">${icon('bed')}</div><div class="rc-b"><b>Any free room</b><small>We choose a free room for you</small><button type="button" class="btn sm ${!B.room ? '' : 'ghost'}" role="radio" aria-checked="${tf(!B.room)}" data-act="b-room" data-id="">${!B.room ? 'Selected' : 'Choose'}</button></div></article>
+    ${rooms.map(r => { const pics = roomPics(r), busy = !loading && (B.taken.has(r.id) || mine.includes(r.id)), sel = B.room === r.id; return html`<article class="room-card ${sel ? 'sel' : ''} ${busy ? 'busy' : ''}">
+      <button type="button" class="rc-img" data-act="room-pics" data-id="${r.id}" ${pics.length ? '' : 'disabled'} aria-label="View photos of ${r.name}">${pics[0] ? html`<img src="${pics[0]}" alt="" loading="lazy">` : icon('bed')}${pics.length ? html`<span class="rc-n">${icon('image')} ${pics.length} photo${pics.length === 1 ? '' : 's'}</span>` : ''}</button>
+      <div class="rc-b"><b>${r.name}</b><small>${r.room_type}, sleeps ${r.sleeps}</small>${r.rate != null ? html`<small>${money(r.rate, true)} a night</small>` : ''}
+        ${loading ? html`<small class="muted">Checking</small>` : busy ? html`${pill('rejected', mine.includes(r.id) ? 'In your booking' : 'Booked for these dates')}` : html`<button type="button" class="btn sm ${sel ? '' : 'ghost'}" role="radio" aria-checked="${tf(sel)}" data-act="b-room" data-id="${r.id}">${sel ? 'Selected' : 'Choose this room'}</button>`}</div></article>`; })}</div>${fErr('room')}</div>`;
+}
+async function loadTaken() {
+  const key = B.date + '|' + B.end; if (B.takenBusy === key) return;
+  B.takenBusy = key;
+  const { data, error } = await sb.rpc('rooms_taken', { p_from: B.date, p_to: B.end });
+  if (B.takenBusy === key) B.takenBusy = '';
+  if (error || B.date + '|' + B.end !== key) return;
+  B.taken = new Set(data || []); B.takenKey = key;
+  if (B.room && B.taken.has(B.room)) { toast(`${roomById(B.room)?.name || 'That room'} is booked for these dates. Please choose another room.`, 'error'); B.room = null; }
+  const el = $('#room-pick'); if (el && B.step === 2) { el.outerHTML = String(roomPicker(svcById(B.sid))); $('#bsum').innerHTML = String(bookSummary()); }
+}
+function rulesBox() {
+  const general = lines('house_rules'), per = [...new Set(allItems().map(c => c.sid))].map(svcById).filter(s => s && svcRules(s).length);
+  if (!general.length && !per.length) return '';
+  return html`<div class="card pad rules" style="margin:18px 0 10px"><h3 class="h-sm">Rules for your visit</h3>
+    ${general.length ? html`<ul class="ticks">${general.map(x => html`<li>${icon('info')}<span>${x}</span></li>`)}</ul>` : ''}
+    ${per.map(s => html`<h4 style="margin:12px 0 4px">${s.name}</h4><ul class="ticks">${svcRules(s).map(x => html`<li>${icon('info')}<span>${x}</span></li>`)}</ul>`)}</div>`;
 }
 function calHtml() {
   const s = svcById(B.sid), t = todayISO(), max = addDays(t, 730);
@@ -1565,7 +1723,11 @@ function validateStep() {
   if (B.step === 2) {
     if (!B.date) e.date = s.stay_mode ? 'Please choose your check-in date.' : 'Please choose a date.';
     else if (s.stay_mode && !B.end) e.date = 'Please choose your check-out date.';
-    if (s.time_slots && !B.time) e.time = 'Please choose a start time.';
+    if (timeRange(s)) { if (!B.time || !B.etime) e.time = 'Please choose the time you arrive and the time you leave.'; else if (B.etime <= B.time) e.time = 'The end time must be after the start time.'; }
+    else if (s.time_slots && !B.time) e.time = 'Please choose a start time.';
+    const rm = B.room && roomById(B.room);
+    if (rm && Number(B.guests) > rm.sleeps) e.guests = `${rm.name} sleeps up to ${rm.sleeps} guests. Choose another room, or use "Add another room".`;
+    if (rm && B.taken.has(rm.id)) e.room = `${rm.name} is booked for these dates. Please choose another room.`;
     const g = Number(B.guests);
     if (!Number.isInteger(g) || g < 1 || g > s.max_guests) e.guests = s.stay_mode ? `Each room sleeps up to ${s.max_guests} guests. For more guests, use "Add another room".` : `Enter between 1 and ${s.max_guests} guests.`;
   }
@@ -1652,7 +1814,7 @@ function moRedraw(id) {
   const t = $('.mo-tray'); if (t) { t.hidden = !moCount(); t.innerHTML = String(moTray()); }
 }
 function moText(v) {
-  return [`Hello ${set('short_name', 'Grand Bay Resort')}, I would like to order:`, ...moLines().map(x => `${x.q} x ${x.m.name} (${moneyP(x.m.price)})`), `Total: ${moneyP(moTotal())}`,
+  return [`Hello ${set('short_name', 'Grand Bay Botanical Gardens & Resort (Pty) Ltd')}, I would like to order:`, ...moLines().map(x => `${x.q} x ${x.m.name} (${moneyP(x.m.price)})`), `Total: ${moneyP(moTotal())}`,
     v.when ? `For: ${v.when}` : '', v.name ? `Name: ${v.name}` : '', v.note ? `Note: ${v.note}` : ''].filter(Boolean).join('\n');
 }
 function moReview() {
@@ -1708,7 +1870,7 @@ const PUB_ACT = {
   promo: b => promoOpen(b.dataset.id),
   'promo-copy': b => { (navigator.clipboard?.writeText(b.dataset.url) || Promise.reject()).then(() => toast('Link copied.'), () => toast(b.dataset.url)); },
   'mo-clear': () => { MO.items = {}; moSave(); closeModal(); $$('[data-q]').forEach(el => { el.innerHTML = String(moQtyCtl(el.dataset.q, 0)); }); moRedraw(); },
-  'menu-photo': b => { const list = [...new Map($$('.mi-img[data-act="menu-photo"]').map(x => [x.dataset.src, [x.dataset.src, x.dataset.name, x.dataset.price || '']])).values()]; MP.list = list; mpShow(Math.max(0, list.findIndex(x => x[0] === b.dataset.src))); },
+  'menu-photo': b => { const m = S.menu.find(x => x.id === b.closest('[data-mid]')?.dataset.mid), pics = m ? [...new Set([m.image_url, ...(m.images || [])].map(safeUrl).filter(Boolean))] : []; if (pics.length > 1) { MP.list = pics.map(u => [u, m.name, m.price != null && Number(m.price) > 0 ? money(m.price) : '']); return mpShow(0); } const list = [...new Map($$('.mi-img[data-act="menu-photo"]').map(x => [x.dataset.src, [x.dataset.src, x.dataset.name, x.dataset.price || '']])).values()]; MP.list = list; mpShow(Math.max(0, list.findIndex(x => x[0] === b.dataset.src))); },
   'mp-step': b => mpShow(MP.i + Number(b.dataset.d)),
   'cookie-accept': () => { ls.set('gb_consent', 'all:' + Date.now()); loadClarity(); $('#cookie').hidden = true; toast('Thank you. Your choice is saved.'); },
   'cookie-essential': () => { ls.set('gb_consent', 'essential:' + Date.now()); $('#cookie').hidden = true; toast('Only essential storage will be used.'); },
@@ -1760,43 +1922,52 @@ const itemEst = c => { const s = svcById(c.sid); if (!s) return null; return est
 
 function bookSummary() {
   const s = svcById(B.sid), p = S.packages.find(x => x.id === B.pid);
-  const cur = s ? { sid: B.sid, pid: B.pid, date: B.date, end: B.end, time: B.time, guests: B.guests } : null, fresh = Date.now() - (B.addedAt || 0) < 1500;
-  const row = (c, i, now) => { const x = estParts(c); if (!x) return ''; return html`<tr class="${now ? 'now' : fresh && i === B.cart.length - 1 ? 'new' : ''}"><td><b>${x.s.name}</b>${x.p ? html` <span class="muted">(${x.p.name})</span>` : ''}<br><span class="small muted">${c.date ? itemWhen(c) : 'Date to choose'}${c.guests ? `, ${c.guests} guest${Number(c.guests) === 1 ? '' : 's'}` : ''}${x.amount != null && x.qtyText !== '1' ? `, ${money(x.rate, x.s.stay_mode)} × ${x.qtyText}` : ''}</span></td><td class="num">${x.amount != null ? money(x.amount, x.s.stay_mode) : 'On request'}</td><td class="ci-x">${now ? (B.step < 3 ? html`<span class="small muted">Adding</span>` : '') : html`<button class="linkbtn" data-act="b-cart-del" data-i="${i}" aria-label="Remove ${x.s.name}">${icon('close')}</button>`}</td></tr>`; };
-  const priced = [...B.cart, ...(cur && B.date ? [cur] : [])].map(estParts).filter(Boolean), sum = priced.reduce((a, x) => a + (x.amount || 0), 0), open = priced.some(x => x.amount == null);
+  const cur = s ? curItem() : null, fresh = Date.now() - (B.addedAt || 0) < 1500;
+  const row = (c, i, now) => { const x = estParts(c); if (!x) return ''; return html`<tr class="${now ? 'now' : fresh && i === B.cart.length - 1 ? 'new' : ''}"><td><b>${x.s.name}</b>${x.p ? html` <span class="muted">(${x.p.name})</span>` : ''}<br><span class="small muted">${c.date ? itemWhen(c) : 'Date to choose'}${c.guests ? `, ${c.guests} guest${Number(c.guests) === 1 ? '' : 's'}` : ''}${x.amount != null && x.qtyText !== '1' ? `, ${money(x.rate, x.s.stay_mode)} × ${x.qtyText}` : ''}</span></td><td class="num">${x.amount != null ? money(x.amount, x.s.stay_mode) : x.nopay ? '' : 'On request'}</td><td class="ci-x">${now ? (B.step < 3 ? html`<span class="small muted">Adding</span>` : '') : html`<button class="linkbtn" data-act="b-cart-del" data-i="${i}" aria-label="Remove ${x.s.name}">${icon('close')}</button>`}</td></tr>`; };
+  const priced = [...B.cart, ...(cur && B.date ? [cur] : [])].map(estParts).filter(Boolean), sum = priced.reduce((a, x) => a + (x.amount || 0), 0), open = priced.some(x => x.amount == null && !x.nopay);
   const waiting = [...B.queue, ...B.picks], count = B.cart.length + (cur ? 1 : 0) + waiting.length;
-  const inv = count ? html`<div class="cart-inv"><div class="ci-head"><span class="kicker">Your booking</span><span class="small muted">${count} item${count > 1 ? 's' : ''}</span></div>
+  const allIds = [...B.cart.map(c => c.sid), ...(cur ? [cur.sid] : []), ...waiting], allFree = allIds.length > 0 && allIds.every(id => svcById(id)?.pay_at_booking === false);
+  const inv = allFree ? '' : count ? html`<div class="cart-inv"><div class="ci-head"><span class="kicker">Your booking</span><span class="small muted">${count} item${count > 1 ? 's' : ''}</span></div>
     <table class="tbl ci"><tbody>${B.cart.map((c, i) => row(c, i, false))}${cur ? row(cur, -1, true) : ''}${waiting.map(id => html`<tr class="now"><td><b>${svcById(id)?.name}</b><br><span class="small muted">Dates and guests next</span></td><td class="num"></td><td class="ci-x"></td></tr>`)}</tbody>
-    <tfoot><tr><th>Estimated total${open ? ' (items on request not included)' : ''}</th><th class="num">${money(sum)}</th><th></th></tr></tfoot></table>${fxNote()}</div>` : html`<span class="kicker">Your cart</span><p class="muted">Add the experiences you would like.</p>`;
+    ${allFree ? '' : html`<tfoot><tr><th>Estimated total${open ? ' (items on request not included)' : ''}</th><th class="num">${money(sum)}</th><th></th></tr></tfoot>`}</table>${allFree ? '' : fxNote()}</div>` : html`<span class="kicker">Your cart</span><p class="muted">Add the experiences you would like.</p>`;
   if (!s) return html`${inv}${B.picks.length ? html`<p class="small muted">You choose dates and guests next.</p>` : B.cart.length ? html`<p class="small muted">Add more experiences, or continue to your details.</p>` : ''}`;
   return html`${inv}${B.queue.length ? html`<p class="small muted" style="margin:0 0 10px">Still to come: ${B.queue.map(id => svcById(id)?.name).join(', ')}</p>` : ''}<div class="sum-img">${media(s.image_url, '', s.icon)}</div><span class="kicker">${B.cart.length ? 'Adding now' : 'Your booking'}</span><h3>${s.name}</h3><dl>
       ${p ? html`<dt>Package</dt><dd>${p.name}</dd>` : ''}
       <dt>${s.stay_mode ? 'Check-in' : 'Date'}</dt><dd>${B.date ? fmtDay(B.date) : 'Not chosen'}</dd>
       ${s.stay_mode ? html`<dt>Check-out</dt><dd>${B.end ? fmtDay(B.end) : 'Not chosen'}</dd>${B.date && B.end ? html`<dt>Nights</dt><dd>${nights(B.date, B.end)}</dd>` : ''}` : ''}
-      ${s.time_slots ? html`<dt>Time</dt><dd>${B.time || 'Not chosen'}</dd>` : ''}
-      <dt>Guests</dt><dd>${B.guests || 'Not set'}</dd>${estRow(s, p)}</dl>
+      ${s.time_slots ? html`<dt>Time</dt><dd>${B.time ? B.time + (B.etime ? ' to ' + B.etime : '') : 'Not chosen'}</dd>` : ''}
+      ${roomsFor(s).length ? html`<dt>Room</dt><dd>${B.room ? roomById(B.room)?.name : 'Any free room'}</dd>` : ''}
+      <dt>Guests</dt><dd>${B.guests || 'Not set'}</dd>${s.pay_at_booking === false ? '' : estRow(s, p)}</dl>
     <p class="faint small" style="margin:8px 0 0">${s.stay_mode ? `Check-in from ${set('checkin_time', '14:00')}, check-out by ${set('checkout_time', '10:00')}. ` : ''}Prefer to talk? <a href="${waLink(s.whatsapp_message)}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>.</p>`;
 }
-const allItems = () => [...B.cart, { sid: B.sid, pid: B.pid, date: B.date, end: B.end, time: B.time, guests: B.guests }].filter(c => c.sid);
-const itemLine = c => { const s = svcById(c.sid), p = S.packages.find(x => x.id === c.pid); return `${s ? s.name : ''}${p ? ` (${p.name})` : ''}, ${fmtDay(c.date)}${c.end ? ` to ${fmtDay(c.end)}` : ''}${c.time ? `, ${c.time}` : ''}, ${c.guests} guest${Number(c.guests) === 1 ? '' : 's'}`; };
+const allItems = () => [...B.cart, curItem()].filter(c => c.sid);
+const noPay = c => svcById(c.sid)?.pay_at_booking === false;
+const itemLine = c => { const s = svcById(c.sid), p = S.packages.find(x => x.id === c.pid); return `${s ? s.name : ''}${p ? ` (${p.name})` : ''}, ${itemWhen(c)}, ${c.guests} guest${Number(c.guests) === 1 ? '' : 's'}`; };
 function estParts(c) {
   const s = svcById(c.sid); if (!s) return null;
   const p = S.packages.find(x => x.id === c.pid), q = priceQty(s, p, c.guests, s.stay_mode && c.date && c.end ? nights(c.date, c.end) : 1);
+  if (s.pay_at_booking === false) return { s, p, rate: null, unit: '', qty: q.g, qtyText: q.gl, amount: null, nopay: true };
   if (q.rate == null) return { s, p, rate: null, unit: q.unit, qty: q.g, qtyText: q.gl, amount: null };
   return { s, p, rate: q.rate, unit: q.unit, qty: q.qty, qtyText: q.parts.join(' × ') || '1', amount: q.rate * q.qty };
 }
-const itemWhen = c => `${fmtDay(c.date)}${c.end ? ` to ${fmtDay(c.end)}` : ''}${c.time ? `, ${c.time}` : ''}`;
+const itemWhen = c => `${fmtDay(c.date)}${c.end ? ` to ${fmtDay(c.end)}` : ''}${c.time ? `, ${c.time}${c.etime ? ` to ${c.etime}` : ''}` : ''}${c.room && roomById(c.room) ? `, ${roomById(c.room).name}` : ''}`;
 function reviewQuote() {
-  const rows = allItems().map(c => ({ c, x: estParts(c) })).filter(r => r.x), total = rows.reduce((a, r) => a + (r.x.amount || 0), 0), open = rows.some(r => r.x.amount == null);
+  const rows = allItems().map(c => ({ c, x: estParts(c) })).filter(r => r.x), total = rows.reduce((a, r) => a + (r.x.amount || 0), 0), open = rows.some(r => r.x.amount == null && !r.x.nopay), allFree = rows.length && rows.every(r => r.x.nopay);
+  if (allFree) return html`<div class="card pad rq"><div class="rq-head"><div><b>Booked for</b><br>${B.name}<br>${B.phone}${B.email ? html`<br>${B.email}` : ''}</div></div>
+    <div class="tbl-wrap"><table class="rq-tbl"><thead><tr><th>Service</th><th>Details</th></tr></thead>
+      <tbody>${rows.map(({ c, x }) => html`<tr><td><b>${x.s.name}</b></td><td>${itemWhen(c)}<br><span class="small muted">${c.guests} guest${Number(c.guests) === 1 ? '' : 's'}</span></td></tr>`)}</tbody></table></div>
+    ${B.notes ? html`<p class="small" style="margin:10px 0 0;white-space:pre-line"><b>Your notes:</b> ${B.notes}</p>` : ''}</div>`;
   return html`<div class="card pad rq"><div class="rq-head"><div><b>Prepared for</b><br>${B.name}<br>${B.phone}${B.email ? html`<br>${B.email}` : ''}</div><div><b>Date</b><br>${fmtDate(todayISO())}<br><span class="small muted">Prices valid for 14 days</span></div></div>
     <div class="tbl-wrap"><table class="rq-tbl"><thead><tr><th>Service</th><th>Details</th><th class="num">Rate</th><th class="num">Qty</th><th class="num">Amount</th></tr></thead>
       <tbody>${rows.map(({ c, x }) => html`<tr><td><b>${x.s.name}</b>${x.p ? html`<br><span class="small muted">${x.p.name}</span>` : ''}</td><td>${itemWhen(c)}<br><span class="small muted">${c.guests} guest${Number(c.guests) === 1 ? '' : 's'}</span></td>
-        <td class="num">${x.rate != null ? html`${money(x.rate, x.s.stay_mode)}${x.unit ? html`<br><span class="small muted">${x.unit}</span>` : ''}` : 'On request'}</td><td class="num ${x.rate != null ? '' : 'nq'}">${x.rate != null ? x.qtyText : '-'}</td><td class="num"><b>${x.amount != null ? money(x.amount, x.s.stay_mode) : 'On request'}</b></td></tr>`)}</tbody>
-      <tfoot><tr><td colspan="4" class="num"><b>${open ? 'Estimated total (excluding items on request)' : 'Estimated total'}</b></td><td class="num"><b class="rq-total">${money(total)}</b></td></tr></tfoot></table></div>
+        <td class="num">${x.rate != null ? html`${money(x.rate, x.s.stay_mode)}${x.unit ? html`<br><span class="small muted">${x.unit}</span>` : ''}` : x.nopay ? '' : 'On request'}</td><td class="num ${x.rate != null ? '' : 'nq'}">${x.rate != null ? x.qtyText : '-'}</td><td class="num"><b>${x.amount != null ? money(x.amount, x.s.stay_mode) : x.nopay ? '' : 'On request'}</b></td></tr>`)}</tbody>
+      ${allFree ? '' : html`<tfoot><tr><td colspan="4" class="num"><b>${open ? 'Estimated total (excluding items on request)' : 'Estimated total'}</b></td><td class="num"><b class="rq-total">${money(total)}</b></td></tr></tfoot>`}</table></div>
     ${B.notes ? html`<p class="small" style="margin:10px 0 0;white-space:pre-line"><b>Your notes:</b> ${B.notes}</p>` : ''}${fxNote()}
     ${quoteBox()}</div>`;
 }
 function quoteBox() {
-  const open = allItems().some(c => !itemEst(c));
+  if (allItems().every(noPay)) return '';
+  const open = allItems().some(c => !itemEst(c) && !noPay(c));
   return html`<div class="quote-box row">${B.quoteDone ? html`<p class="small" style="margin:0;flex-basis:100%">${B.quoteDone}</p>` : ''}<button class="btn ghost" data-act="b-quote">${icon('download')} Download quotation (PDF)</button>${open && !B.quoteDone ? html`<button class="btn ghost" data-act="b-quote-req">Ask reception to price the rest</button><span class="small muted">Some prices depend on your plans, so our reception team will complete them.</span>` : ''}</div>`;
 }
 async function logQuote(subject) {
@@ -1809,7 +1980,7 @@ function printGuestQuote() {
   const no = 'QW-' + todayISO().replace(/-/g, '').slice(2) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(3)), x => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('');
   printDoc(html`${docHead('Quotation', no, todayISO())}<div class="doc-meta"><div><b>Prepared for</b><br>${B.name}<br>${B.phone}${B.email ? html`<br>${B.email}` : ''}</div><div><b>Valid until</b><br>${fmtDate(addDays(todayISO(), 14))}</div></div>
     <table><thead><tr><th>Service</th><th>Details</th><th class="num">Rate</th><th class="num">Qty</th><th class="num">Amount</th></tr></thead>
-      <tbody>${rows.map(({ c, x }) => html`<tr><td>${x.s.name}${x.p ? ` (${x.p.name})` : ''}</td><td>${itemWhen(c)}, ${c.guests} guest${Number(c.guests) === 1 ? '' : 's'}</td><td class="num">${x.rate != null ? `${pm(x.rate)}${x.unit ? ' ' + x.unit : ''}` : 'On request'}</td><td class="num">${x.rate != null ? x.qtyText : '-'}</td><td class="num">${x.amount != null ? pm(x.amount) : 'On request'}</td></tr>`)}</tbody>
+      <tbody>${rows.map(({ c, x }) => html`<tr><td>${x.s.name}${x.p ? ` (${x.p.name})` : ''}</td><td>${itemWhen(c)}, ${c.guests} guest${Number(c.guests) === 1 ? '' : 's'}</td><td class="num">${x.rate != null ? `${pm(x.rate)}${x.unit ? ' ' + x.unit : ''}` : 'On request'}</td><td class="num">${x.rate != null ? x.qtyText : '-'}</td><td class="num">${x.amount != null ? pm(x.amount) : x.nopay ? '' : 'On request'}</td></tr>`)}</tbody>
       <tfoot><tr><td colspan="4" class="num"><b>${open ? 'Estimated total (excluding items on request)' : 'Estimated total'}</b></td><td class="num"><b>${pm(total)}</b></td></tr></tfoot></table>
     ${B.notes ? html`<p><b>Notes:</b> ${B.notes}</p>` : ''}
     <p><b>This is not a confirmed booking.</b> A booking is only secured once payment is received or the resort confirms it.</p>
@@ -1817,10 +1988,10 @@ function printGuestQuote() {
 }
 function reviewExtras() {
   const s = svcById(B.sid);
-  return html`${B.cart.length < 4 ? html`<div class="row" style="margin:12px 0">${s && s.stay_mode ? html`<button class="btn ghost" data-act="b-add-room">${icon('plus')} Add another room for the same dates</button>` : ''}<button class="btn ghost" data-act="b-add">${icon('plus')} Add another experience</button><span class="small muted">For example another room, a spa day or a dinner table.</span></div>` : html`<p class="small muted">You can book up to 5 experiences at once. For more, please contact us.</p>`}
-    <div class="card pad" style="margin-top:8px"><h3 class="h-sm">Payment details</h3><p style="margin-bottom:6px">${set('payment_instructions')}</p>${set('bank_details') ? html`<pre class="bank">${set('bank_details')}</pre>` : ''}
+  return html`${B.cart.length < 4 ? html`<div class="row" style="margin:12px 0">${s && s.stay_mode ? html`<button class="btn ghost" data-act="b-add-room">${icon('plus')} Add another room for the same dates</button>` : ''}<button class="btn attn" data-act="b-add">${icon('plus')} Add another experience</button><span class="small muted">For example another room, a spa day or a dinner table.</span></div>` : html`<p class="small muted">You can book up to 5 experiences at once. For more, please contact us.</p>`}
+    ${allItems().every(noPay) ? '' : html`<div class="card pad" style="margin-top:8px"><h3 class="h-sm">Payment details</h3><p style="margin-bottom:6px">${set('payment_instructions')}</p>${set('bank_details') ? html`<pre class="bank">${set('bank_details')}</pre>` : ''}
       <p class="small muted">${s && s.booking_mode !== 'instant' ? 'Our team confirms your booking and any deposit with you. ' : ''}You can upload proof of payment now, or send it later on WhatsApp with your booking reference.</p>
-      ${fxNote()}${onlinePayOn() || paypalOn() ? html`<p class="small"><b>Pay online:</b> after you send your request you can pay securely online${onlinePayOn() ? ` with ${set('payment_gateway_name', 'card')}` : ''}${paypalOn() ? `${onlinePayOn() ? ' or' : ''} with PayPal` : ''}.</p>` : ''}<div class="field" style="margin:0"><label for="b-proof">Proof of payment (optional)</label><input id="b-proof" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-proof><small class="help">A photo or PDF of up to 5 MB.${B.proof ? ` Selected: ${B.proof.name}` : ''}</small></div></div>`;
+      ${fxNote()}${onlinePayOn() || paypalOn() ? html`<p class="small"><b>Pay online:</b> after you send your request you can pay securely online${onlinePayOn() ? ` with ${set('payment_gateway_name', 'card')}` : ''}${paypalOn() ? `${onlinePayOn() ? ' or' : ''} with PayPal` : ''}.</p>` : ''}<div class="field" style="margin:0"><label for="b-proof">Proof of payment (optional)</label><input id="b-proof" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-proof><small class="help">A photo or PDF of up to 5 MB.${B.proof ? ` Selected: ${B.proof.name}` : ''}</small></div></div>`}`;
 }
 const fileToB64 = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = rej; r.readAsDataURL(f); });
 function proofProblem(f) { if (!f) return 'Choose a file.'; if (!/^(image\/(jpeg|png|webp)|application\/pdf)$/.test(f.type)) return 'Please choose a photo (JPG, PNG or WebP) or a PDF.'; if (f.size > 5 * 1024 * 1024) return 'The file is larger than 5 MB.'; return ''; }
@@ -1833,18 +2004,18 @@ async function uploadProof(ref, email, file) {
   } catch { return 'Upload failed. Please send it to us on WhatsApp.'; }
 }
 async function submitBooking() {
-  const items = [...B.cart, { sid: B.sid, pid: B.pid, date: B.date, end: B.end, time: B.time, guests: B.guests }];
+  const items = [...B.cart, curItem()];
   const group = items.length > 1 ? 'G-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), x => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('') : null;
   B.busy = true; B.errors = {}; redrawStep();
   const done = [], failed = [];
   for (const it of items) {
     const s = svcById(it.sid);
-    let data, error; try { ({ data, error } = await sb.rpc('create_booking', { p_service_id: it.sid, p_package_id: it.pid || null, p_name: B.name, p_phone: B.phone, p_email: B.email, p_guests: Number(it.guests), p_date: it.date, p_end_date: s.stay_mode ? it.end : null, p_time: it.time || null, p_notes: B.notes, p_consent: !!B.consent, p_hp: B.hp || '', p_elapsed: Date.now() - (B.t0 || 0), p_purpose: B.purpose || '', p_group: group, p_country: B.country || '', p_heard: B.heard || '' })); } catch (e) { error = e; }
+    let data, error; try { ({ data, error } = await sb.rpc('create_booking', { p_service_id: it.sid, p_package_id: it.pid || null, p_name: B.name, p_phone: B.phone, p_email: B.email, p_guests: Number(it.guests), p_date: it.date, p_end_date: s.stay_mode ? it.end : null, p_time: it.time || null, p_notes: B.notes, p_consent: !!B.consent, p_hp: B.hp || '', p_elapsed: Date.now() - (B.t0 || 0), p_purpose: B.purpose || '', p_group: group, p_country: B.country || '', p_heard: B.heard || '', p_room_id: it.room || null, p_end_time: it.etime || null, p_terms: !!B.agree })); } catch (e) { error = e; }
     if (error) failed.push({ name: s.name, date: it.date, msg: errText(error) });
-    else done.push({ ...data, date: it.date, end: s.stay_mode ? it.end : null, time: it.time, guests: it.guests, stay: !!s.stay_mode });
+    else done.push({ ...data, date: it.date, end: s.stay_mode ? it.end : null, time: it.time, etime: it.etime, guests: it.guests, stay: !!s.stay_mode, nopay: s.pay_at_booking === false });
   }
   B.busy = false;
-  if (!done.length) { B.errors = { submit: failed.map(f => `${f.name}: ${f.msg}`).join(' ') }; B.availKey = ''; redrawStep(); $('#b-err')?.focus(); return; }
+  if (!done.length) { B.errors = { submit: failed.map(f => `${f.name}: ${f.msg}`).join(' ') }; B.availKey = ''; B.takenKey = ''; redrawStep(); $('#b-err')?.focus(); return; }
   B.result = { ...done[0], items: done, failed, email: B.email, name: B.name, proof: '' };
   try { fetch(`${SUPABASE_URL}/functions/v1/booking-alert`, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY }, body: JSON.stringify({ references: done.map(d => d.reference) }) }).catch(() => {}); } catch { /* alert is best effort */ }
   const proof = B.proof;
@@ -1859,19 +2030,19 @@ function proofStatus() {
 function bookDone() {
   const r = B.result, items = r.items || [r], allOk = items.every(i => i.status === 'confirmed'), stay = items.some(i => i.stay);
   const refs = items.map(i => i.reference).join(', ');
-  const msg = `Hello Grand Bay Resort, my booking reference${items.length > 1 ? 's are' : ' is'} ${refs}. Name: ${r.name}.`;
-  const mine = [`My booking at ${set('business_name', 'Grand Bay Resort')}`, `Name: ${r.name}`, ...items.map(i => `${i.service}: ${fmtDay(i.date)}${i.end ? ` to ${fmtDay(i.end)}` : ''}${i.time ? `, ${i.time}` : ''}, ${i.guests} guest(s). Ref ${i.reference} (${STATUS[i.status] || i.status})`), `Payment reference: ${items[0].reference}`, `Questions: WhatsApp +${String(set('whatsapp')).replace(/[^0-9]/g, '')}`].join('\n');
+  const msg = `Hello ${set('business_name')}, my booking reference${items.length > 1 ? 's are' : ' is'} ${refs}. Name: ${r.name}.`;
+  const mine = [`My booking at ${set('business_name', 'Grand Bay Botanical Gardens & Resort (Pty) Ltd')}`, `Name: ${r.name}`, ...items.map(i => `${i.service}: ${fmtDay(i.date)}${i.end ? ` to ${fmtDay(i.end)}` : ''}${i.time ? `, ${i.time}` : ''}, ${i.guests} guest(s). Ref ${i.reference} (${STATUS[i.status] || i.status})`), `Payment reference: ${items[0].reference}`, `Questions: WhatsApp +${String(set('whatsapp')).replace(/[^0-9]/g, '')}`].join('\n');
   return html`<section><div class="wrap" style="max-width:780px;text-align:center"><div class="success-ic">${icon('check')}</div>
     <h1 tabindex="-1" style="font-size:clamp(2.1rem,4.6vw,3.2rem)">${allOk ? 'You are booked' : 'Request received'}</h1>
     <p class="lead" style="margin-inline:auto">Thank you, ${firstName(r.name)}. ${allOk ? 'Your booking is confirmed. We look forward to welcoming you.' : 'Our team will review your request and contact you shortly.'}</p>
-    <div class="card pad" style="text-align:left"><ul class="list-plain">${items.map(i => html`<li><div><b>${i.service}</b><br><span class="small muted">${fmtDay(i.date)}${i.end ? ` to ${fmtDay(i.end)}` : ''}${i.time ? `, ${i.time}` : ''}, ${i.guests} guest(s)</span></div><div style="text-align:right"><b class="mono">${i.reference}</b><br>${pill(i.status, STATUS[i.status])}</div></li>`)}</ul></div>
+    <div class="card pad" style="text-align:left"><ul class="list-plain">${items.map(i => html`<li><div><b>${i.service}</b><br><span class="small muted">${fmtDay(i.date)}${i.end ? ` to ${fmtDay(i.end)}` : ''}${i.time ? `, ${i.time}${i.etime ? ` to ${i.etime}` : ''}` : ''}${i.room ? `, ${i.room}` : ''}, ${i.guests} guest(s)</span></div><div style="text-align:right"><b class="mono">${i.reference}</b><br>${pill(i.status, STATUS[i.status])}</div></li>`)}</ul></div>
     ${r.failed && r.failed.length ? html`<p class="err" style="margin-top:12px">Not booked: ${r.failed.map(f => `${f.name} on ${fmtDate(f.date)} (${f.msg})`).join(' ')}</p>` : ''}
     <div class="card pad" style="text-align:left;margin-top:14px"><h2 class="h-sm">Before you arrive</h2><ul class="ticks">
       ${stay ? html`<li>${icon('clock')}<span>Check-in is from <b>${set('checkin_time', '14:00')}</b> and check-out is by <b>${set('checkout_time', '10:00')}</b>.</span></li>` : ''}
       <li>${icon('help')}<span>${set('welcome_note')}</span></li><li>${icon('phone')}<span>To change or cancel, send your reference to us on WhatsApp or call us.</span></li></ul></div>
-    <div class="card pad" style="text-align:left;margin-top:14px"><h2 class="h-sm">Payment</h2><p>${set('payment_instructions')}</p>${set('bank_details') ? html`<pre class="bank">${set('bank_details')}</pre>` : ''}
+    ${items.every(i => i.nopay) ? '' : html`<div class="card pad" style="text-align:left;margin-top:14px"><h2 class="h-sm">Payment</h2><p>${set('payment_instructions')}</p>${set('bank_details') ? html`<pre class="bank">${set('bank_details')}</pre>` : ''}
       <p class="small muted">Please use ${items[0].reference} as your payment reference.</p>${onlinePayOn() || paypalOn() ? html`<div class="row" style="margin:8px 0">${onlinePayOn() ? html`<button class="btn gold" data-act="pay-online" data-p="fnb">Pay online with ${set('payment_gateway_name', 'card')}${payMode() === 'test' ? ' (test mode)' : ''}</button>` : ''}${paypalOn() ? html`<button class="btn ghost" data-act="pay-online" data-p="paypal">Pay with PayPal (charged in ${set('paypal_currency', 'USD')})</button>` : ''}</div><p class="small muted">Once we have priced your booking, you can pay online on the provider's secure page. You only pay the amount still owing.</p>` : ''}<div id="proof-status">${proofStatus()}</div>
-      <label class="btn sm ghost">${icon('upload')} Upload proof of payment<input type="file" class="sr" accept="image/jpeg,image/png,image/webp,application/pdf" data-proof-later></label></div>
+      <label class="btn sm ghost">${icon('upload')} Upload proof of payment<input type="file" class="sr" accept="image/jpeg,image/png,image/webp,application/pdf" data-proof-later></label></div>`}
     <div class="row center" style="margin-top:18px"><a class="btn wa" href="${waLink(msg)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} Send to us on WhatsApp</a>
       <a class="btn ghost" href="https://wa.me/?text=${encodeURIComponent(mine)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} Share to my WhatsApp</a>
       <button class="btn ghost" data-act="ics">${icon('calendar')} Add to calendar</button><button class="btn ghost" data-act="print">${icon('print')} Print</button></div>
@@ -1904,7 +2075,7 @@ function faqItems(q) {
   return list.length ? ser(list.map(f => html`<details ${q ? 'open' : ''}><summary>${f.question}</summary><div>${f.answer}</div></details>`)) : String(html`<p class="muted">No questions match. Try another word, or ask our assistant.</p>`);
 }
 function pageFaq() {
-  return html`${pageHead('Help', 'Frequently asked questions', 'Quick answers about booking, staying, paying and visiting Grand Bay Resort.', [[0, 'FAQ']])}
+  return html`${pageHead('Help', 'Frequently asked questions', 'Quick answers about booking, staying, paying and visiting Grand Bay Botanical Gardens & Resort.', [[0, 'FAQ']])}
   <section style="padding-top:20px"><div class="wrap" style="max-width:900px"><div class="field"><label for="faq-q">Search the questions</label><input id="faq-q" type="search" data-faq-q placeholder="For example: check-in, deposit, children"></div>
     <div class="faq" id="faq-list">${raw(faqItems(''))}</div>
     <p class="muted" style="margin-top:18px">Still need help? <button class="linkbtn" data-act="va-open">Ask our assistant</button> or <a href="${waLink()}" target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>.</p></div></section>`;
@@ -1916,12 +2087,12 @@ function vaMount() {
   if ($('#va')) return;
   const ft = $('#ftr');
   if (ft && 'IntersectionObserver' in window) new IntersectionObserver(es => document.body.classList.toggle('foot-in', es[0].isIntersecting), { rootMargin: '0px 0px -40px 0px' }).observe(ft);
-  document.body.insertAdjacentHTML('beforeend', String(html`<section id="va" class="va" role="dialog" aria-label="Grand Bay Resort assistant" hidden></section>`));
+  document.body.insertAdjacentHTML('beforeend', String(html`<section id="va" class="va" role="dialog" aria-label="Grand Bay assistant" hidden></section>`));
 }
 const VA_CHIPS = ['Menu', 'Prices', 'Activities', 'Rooms', 'Check-in times', 'Opening hours', 'Directions', 'Payment', 'Contact'];
 function vaRender() {
   const el = $('#va'); if (!el) return;
-  el.innerHTML = String(html`<div class="va-head"><b>Grand Bay Resort assistant</b><button class="linkbtn" style="color:#fff" data-act="va-close" aria-label="Close assistant">${icon('close')}</button></div>
+  el.innerHTML = String(html`<div class="va-head"><b>Grand Bay assistant</b><button class="linkbtn" style="color:#fff" data-act="va-close" aria-label="Close assistant">${icon('close')}</button></div>
     <div class="va-log" id="va-log" aria-live="polite">${VA.log.map(m => html`<div class="va-msg ${m.who}">${m.who === 'me' ? m.text : raw(m.html)}</div>`)}</div>
     <div class="va-chips">${VA_CHIPS.map(c => html`<button data-act="va-ask" data-q="${c}">${c}</button>`)}</div>
     <form data-form="va" novalidate><label class="sr" for="va-q">Your question</label><input id="va-q" name="q" maxlength="200" autocomplete="off" placeholder="Type a question"><button class="btn sm" type="submit">Send</button></form>`);
@@ -1941,7 +2112,7 @@ function vaAnswer(q) {
   if (has('thank')) return html`You are welcome. Is there anything else I can help with?`;
   if (has('check in', 'check-in', 'checkin', 'check out', 'check-out', 'checkout', 'arrival', 'departure')) return html`Check-in is from <b>${set('checkin_time', '14:00')}</b> and check-out is by <b>${set('checkout_time', '10:00')}</b>. ${set('welcome_note')}`;
   if (has('menu', 'food', 'eat', 'dish', 'meal', 'burger', 'grill', 'drink', 'cocktail', 'restaurant', 'lunch', 'dinner', 'breakfast', 'kids menu')) {
-    if (!S.menu.length) return html`Our menu is being updated. <a href="${waLink('Hello Grand Bay Resort, may I see your menu?')}" target="_blank" rel="noopener noreferrer">Ask us on WhatsApp</a>.`;
+    if (!S.menu.length) return html`Our menu is being updated. <a href="${waLink(`Hello ${set('business_name')}, may I see your menu?`)}" target="_blank" rel="noopener noreferrer">Ask us on WhatsApp</a>.`;
     const secs = [...new Set(S.menu.map(m => m.section))];
     return html`Here is a taste of our menu:<ul>${secs.slice(0, 7).map(sec => html`<li><b>${sec}:</b> ${S.menu.filter(m => m.section === sec).slice(0, 3).map(m => `${m.name}${m.price != null ? ' (' + money(m.price) + ')' : ''}`).join(', ')}</li>`)}</ul>Restaurant hours: ${set('restaurant_hours')}. ${link('#/restaurant', 'See the full menu')}.`;
   }
@@ -1957,13 +2128,13 @@ function vaAnswer(q) {
   if (has('book', 'reserve', 'reservation', 'availab')) return html`You can book online in a few steps and see which dates are free: ${link('#/book', 'start a booking')}. You can add more than one experience to the same booking.`;
   const svc = S.services.find(s => `${s.name} ${s.slug}`.toLowerCase().split(/[\s&,()-]+/).filter(w => w.length > 2 && !['the', 'and', 'day', 'for', 'full', 'booking', 'experience', 'garden', 'gardens', 'party', 'parties', 'table'].includes(w)).some(w => t.includes(w)));
   if (svc) return html`<b>${svc.name}</b>: ${svc.tagline.replace(/[.!]+$/, '')}. Price: ${priceText(svc)}. ${link('#/services/' + svc.slug, 'Read more')} or ${link('#/book?service=' + svc.slug, 'book it')}.`;
-  if (has('activit', 'things to do', 'what do you offer', 'experience', 'service', 'fun', 'children', 'kids', 'family')) return html`Here is what you can enjoy at Grand Bay Resort:<ul>${S.services.map(s => html`<li>${link('#/services/' + s.slug, s.name)}: ${s.tagline}</li>`)}</ul>`;
+  if (has('activit', 'things to do', 'what do you offer', 'experience', 'service', 'fun', 'children', 'kids', 'family')) return html`Here is what you can enjoy at ${set('business_name')}:<ul>${S.services.map(s => html`<li>${link('#/services/' + s.slug, s.name)}: ${s.tagline}</li>`)}</ul>`;
   if (has('price', 'cost', 'how much', 'rate', 'fee', 'charge')) return html`Prices at a glance:<ul>${S.services.map(s => html`<li>${s.name}: ${priceText(s)}</li>`)}</ul>${link('#/packages', 'See all packages')}.`;
   const words = t.split(/\W+/).filter(w => w.length > 3);
   let best = null, score = 0;
   S.faqs.forEach(f => { const txt = `${f.question} ${f.answer}`.toLowerCase(), sc = words.filter(w => txt.includes(w)).length; if (sc > score) { score = sc; best = f; } });
   if (best) return html`<b>${best.question}</b><br>${best.answer}`;
-  return html`I am not sure about that one. <a href="${waLink('Hello Grand Bay Resort, I have a question: ' + q)}" target="_blank" rel="noopener noreferrer">Ask our team on WhatsApp</a> and they will help.`;
+  return html`I am not sure about that one. <a href="${waLink(`Hello ${set('business_name')}, I have a question: ` + q)}" target="_blank" rel="noopener noreferrer">Ask our team on WhatsApp</a> and they will help.`;
 }
 
 const GUEST_ACT = {
@@ -1974,14 +2145,16 @@ const GUEST_ACT = {
     if (error) { b.disabled = false; b.textContent = 'Request a quotation'; return toast(errText(error), 'error'); }
     B.quoteDone = 'Thank you. Reception has your request and will send you a quotation. You can still send your booking request below.';
     const q = $('.quote-box'); if (q) q.outerHTML = String(quoteBox()); toast('Quotation request sent.');
+    const wa = [`Hello ${set('business_name')}, please send me a quotation.`, `Name: ${B.name}, ${B.phone}`, ...allItems().map((c, i) => `${i + 1}. ${itemLine(c)}`), B.notes ? `Notes: ${B.notes}` : ''].filter(Boolean).join('\n');
+    openModal('Send it on WhatsApp too?', html`<p>Reception has your request. To get a faster reply, send the same details to us on WhatsApp.</p><div class="row end"><button class="btn ghost" data-act="modal-close">No thanks</button><a class="btn wa" href="${waLink(wa)}" target="_blank" rel="noopener noreferrer" data-act="modal-go-ext">${icon('whatsapp')} Send on WhatsApp</a></div>`);
   },
   'b-add': () => {
     if (B.cart.length >= 4) return;
     if (B.step === 2 && !validateStep()) return redrawStep(true);
     const s = svcById(B.sid);
     if (!s.stay_mode && B.cart.some(c => c.sid === B.sid && c.date === B.date)) { toast('This experience and date is already in your booking.', 'error'); return; }
-    B.cart.push({ sid: B.sid, pid: B.pid, date: B.date, end: B.end, time: B.time, guests: B.guests }); B.addedAt = Date.now();
-    Object.assign(B, { sid: null, pid: null, date: null, end: null, time: '', guests: '', month: s.stay_mode && B.cart.at(-1)?.date ? (d => new Date(d.getFullYear(), d.getMonth(), 1))(parseISO(B.cart.at(-1).date)) : null, avail: {}, availKey: '', step: 1, errors: {} });
+    B.cart.push(curItem()); B.addedAt = Date.now();
+    Object.assign(B, { sid: null, pid: null, date: null, end: null, time: '', etime: '', room: null, guests: '', month: s.stay_mode && B.cart.at(-1)?.date ? (d => new Date(d.getFullYear(), d.getMonth(), 1))(parseISO(B.cart.at(-1).date)) : null, avail: {}, availKey: '', step: 1, errors: {} });
     redrawStep(); toast(`${s.name} added. Choose another experience or continue.`);
     const h = $('#step h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
   },
@@ -2000,7 +2173,7 @@ function policyHtml(text) {
 const POLICIES = [['booking-terms', 'Booking terms and conditions', 'terms'], ['cancellation', 'Cancellation policy', 'cancellation_policy'], ['refunds', 'Refund policy', 'refund_policy'], ['returns', 'Returns policy', 'returns_policy'], ['payment', 'Payment policy', 'payment_policy'], ['privacy', 'Privacy policy', 'privacy_policy']];
 function pageLegal(kind) {
   const list = kind === 'privacy' ? POLICIES.filter(p => p[0] === 'privacy') : POLICIES;
-  return html`${pageHead('Policies', kind === 'privacy' ? 'Privacy policy' : 'Terms and policies', kind === 'privacy' ? '' : 'Please read these before you book. They apply to every booking with Grand Bay Resort.', [[0, kind === 'privacy' ? 'Privacy policy' : 'Terms and policies']])}
+  return html`${pageHead('Policies', kind === 'privacy' ? 'Privacy policy' : 'Terms and policies', kind === 'privacy' ? '' : 'Please read these before you book. They apply to every booking with Grand Bay Botanical Gardens & Resort (Pty) Ltd.', [[0, kind === 'privacy' ? 'Privacy policy' : 'Terms and policies']])}
   <section style="padding-top:20px"><div class="wrap" style="max-width:880px">
     ${list.length > 1 ? html`<nav class="card pad" aria-label="On this page"><b>On this page</b><ol style="margin:8px 0 0;padding-left:20px">${list.map(([id, t]) => html`<li><a href="#/terms" data-act="policy-jump" data-id="${id}">${t}</a></li>`)}</ol></nav>` : ''}
     ${list.map(([id, t, k]) => html`<article id="${id}" style="margin-top:26px"><h2>${t}</h2>${set(k) ? policyHtml(set(k)) : html`<p class="muted">Not published yet.</p>`}</article>`)}
@@ -2016,7 +2189,7 @@ function agentTools() {
   const base = location.origin + location.pathname, out = o => ({ content: [{ type: 'text', text: JSON.stringify(o) }] });
   const str = d => ({ type: 'string', description: d });
   const tools = [
-    { name: 'list_experiences', description: 'List experiences at Grand Bay Resort with prices and booking links.', inputSchema: { type: 'object', properties: {} },
+    { name: 'list_experiences', description: 'List experiences at Grand Bay Botanical Gardens & Resort with prices and booking links.', inputSchema: { type: 'object', properties: {} },
       execute: async () => out(S.services.map(s => ({ name: s.name, slug: s.slug, price: String(priceText(s)), summary: s.tagline, book: `${base}#/book?service=${s.slug}` }))) },
     { name: 'list_specials', description: 'Current specials and promotions.', inputSchema: { type: 'object', properties: {} },
       execute: async () => out(S.promos.map(p => ({ title: p.title, details: p.body, when: promoWhen(p), link: promoUrl(p) }))) },
@@ -2104,8 +2277,8 @@ GUEST_ACT['b-add-room'] = () => {
   if (B.cart.length + B.queue.length >= 4) return;
   if (B.step === 2 && !validateStep()) return redrawStep(true);
   const s = svcById(B.sid);
-  B.cart.push({ sid: B.sid, pid: B.pid, date: B.date, end: B.end, time: B.time, guests: B.guests }); B.addedAt = Date.now();
-  Object.assign(B, { guests: '', step: 2, errors: {} });
+  B.cart.push(curItem()); B.addedAt = Date.now();
+  Object.assign(B, { guests: '', room: null, step: 2, errors: {} });
   redrawStep(); toast(`Room added. Enter the guests for the next ${s.name.toLowerCase()} room.`);
   $('#b-guests')?.focus();
 };
@@ -2139,7 +2312,7 @@ const SECTIONS = [
   { k: 'promotions', l: 'Promotions', i: 'star', r: MKT },
   { k: 'gallery', l: 'Gallery', i: 'image', r: MKT },
   { k: 'menu', l: 'Restaurant menu', i: 'dish', r: MKT },
-  { k: 'testimonials', l: 'Testimonials', i: 'user', r: MKT },
+  { k: 'testimonials', l: 'Reviews', i: 'user', r: MKT, c: 'rev' },
   { k: 'faqs', l: 'FAQs', i: 'help', r: MKT },
   { g: 'Administration' },
   { k: 'staff', l: 'Staff & users', i: 'shield', r: ['super_admin', 'manager'] }
@@ -2159,7 +2332,10 @@ const ENT = {
       { k: 'stay_mode', l: 'Overnight stay (check-in and check-out)', t: 'bool' },
       { k: 'resource', l: 'Shared space key', def: 'general', pattern: '[a-z0-9_]{2,40}', help: 'Experiences with the same key share capacity, for example main_venue.' },
       { k: 'daily_capacity', l: 'Bookings allowed per day', t: 'number', min: 1, def: 1 }, { k: 'max_guests', l: 'Maximum guests per booking', t: 'number', min: 1, def: 100 },
-      { k: 'time_slots', l: 'Start times', help: 'Comma separated, for example 09:00,12:00. Leave empty for full-day bookings.' },
+      { k: 'time_slots', l: 'Start times, or opening hours', help: 'Fixed start times: 09:00,12:00. With "Guests choose a start and end time" on, write the hours guests can book, for example 11:00-22:30. Leave empty for full-day bookings.' },
+      { k: 'time_range', l: 'Guests choose a start and end time', t: 'bool' }, { k: 'pay_at_booking', l: 'Guests pay when booking (switch off for table bookings)', t: 'bool', def: true },
+      { k: 'hours', l: 'Opening hours for this experience', max: 160, full: true, help: 'For example: Thursday to Sunday, 11:00 to 20:00. Leave empty to show the general hours.' },
+      { k: 'terms', l: 'Rules guests must accept when booking (one per line)', t: 'textarea', rows: 4, full: true, max: 2000, help: 'Keep it short. Shown with the general rules (Site content > Legal) before guests send a booking.' },
       { k: 'whatsapp_message', l: 'Pre-filled WhatsApp message', t: 'textarea', rows: 2, full: true },
       { k: 'active', l: 'Visible and bookable', t: 'bool', def: true }, { k: 'sort', l: 'Display order', t: 'number', def: 0, min: -999 }],
     cols: [['', r => html`${safeUrl(r.image_url) ? html`<img class="thumb" style="margin:0" src="${safeUrl(r.image_url)}" alt="" loading="lazy">` : ''}`], ['Experience', r => html`<b>${r.name}</b><br><span class="faint small">${r.category}</span>`], ['Booking', r => pill(r.booking_mode, MODE[r.booking_mode])], ['Price', r => priceText(r)]], toggle: 'active' },
@@ -2195,13 +2371,14 @@ const ENT = {
     cols: [['', r => safeUrl(r.image_url) ? (r.media_type === 'video' ? pill('info', 'Video') : html`<img class="thumb" style="margin:0" src="${safeUrl(r.image_url)}" alt="" loading="lazy">`) : ''], ['Caption', r => r.caption || 'No caption'], ['Category', r => r.category]], toggle: 'published' },
   menu: { table: 'menu_items', title: 'Restaurant menu', desc: 'Items appear on the Dining page grouped by section. Mark specials to feature them.', order: 'section', search: ['name', 'section'],
     fields: [{ k: 'section', l: 'Section', list: ['Breakfast', 'Starters', 'Grills', 'Traditional', 'Burgers', 'Kids menu', 'Desserts', 'Drinks', 'Cocktails'], def: 'Grills', req: true }, { k: 'name', l: 'Item', req: true, max: 80 },
-      { k: 'description', l: 'Description', t: 'textarea', rows: 2, full: true }, { k: 'price', l: 'Price (Pula)', t: 'money' }, { k: 'image_url', l: 'Photo', t: 'image', full: true },
+      { k: 'description', l: 'Description', t: 'textarea', rows: 2, full: true }, { k: 'price', l: 'Price (Pula)', t: 'money' }, { k: 'image_url', l: 'Main photo', t: 'image', full: true },
+      { k: 'images', l: 'More photos', t: 'images', full: true, help: 'Optional. Guests can page through all the photos of this dish.' },
       { k: 'is_special', l: 'Special', t: 'bool' }, { k: 'available', l: 'Available', t: 'bool', def: true }, { k: 'sort', l: 'Display order', t: 'number', def: 0, min: -999 }],
-    cols: [['Item', r => html`<b>${r.name}</b>${r.is_special ? html` ${pill('warn', 'Special')}` : ''}`], ['Section', r => r.section], ['Price', r => money(r.price) || 'Not set']], toggle: 'available' },
-  testimonials: { table: 'testimonials', title: 'Testimonials', desc: 'Only publish genuine reviews that guests have agreed to share. The sample entries are drafts to replace.', order: 'sort', search: ['author', 'quote'],
+    cols: [['', r => { const u = safeUrl(r.image_url) || safeUrl((r.images || [])[0]); return u ? html`<img class="thumb" style="margin:0" src="${u}" alt="" loading="lazy">` : html`<span class="faint small">No photo</span>`; }], ['Item', r => html`<b>${r.name}</b>${r.is_special ? html` ${pill('warn', 'Special')}` : ''}${(r.images || []).length ? html`<br><span class="faint small">${(r.images || []).length + (r.image_url ? 1 : 0)} photos</span>` : ''}`], ['Section', r => r.section], ['Price', r => money(r.price) || 'Not set']], toggle: 'available' },
+  testimonials: { table: 'testimonials', title: 'Reviews', desc: 'Reviews guests write on the website arrive here switched off. Read each one, then switch "On website" on to approve it. Delete spam or reviews you cannot publish.', order: 'sort', search: ['author', 'quote'],
     fields: [{ k: 'author', l: 'Guest name', req: true, max: 80 }, { k: 'context', l: 'Occasion', help: 'For example: Bridal shower, March 2026' }, { k: 'quote', l: 'Review', t: 'textarea', req: true, full: true },
       { k: 'rating', l: 'Rating', t: 'select', opts: [5, 4, 3, 2, 1].map(n => ({ v: n, l: `${n} out of 5` })), def: 5 }, { k: 'published', l: 'Published', t: 'bool' }, { k: 'sort', l: 'Display order', t: 'number', def: 0, min: -999 }],
-    cols: [['Guest', r => html`<b>${r.author}</b><br><span class="faint small">${r.context}</span>`], ['Review', r => r.quote.slice(0, 120)]], toggle: 'published' },
+    cols: [['Guest', r => html`<b>${r.author}</b><br><span class="faint small">${r.context}</span>`], ['Review', r => html`${r.rating ? `${r.rating} of 5. ` : ''}${r.quote.slice(0, 160)}`], ['Status', r => html`${r.published ? pill('ok', 'Approved') : pill('pending', 'Waiting for approval')}${r.source === 'website' ? html`<br><span class="faint small">From the website, ${fmtDate(String(r.created_at || '').slice(0, 10))}</span>` : ''}`]], toggle: 'published' },
   faqs: { table: 'faqs', title: 'FAQs', desc: 'Questions shown on the home page.', order: 'sort', search: ['question', 'answer'],
     fields: [{ k: 'question', l: 'Question', req: true, max: 300, full: true }, { k: 'answer', l: 'Answer', t: 'textarea', req: true, full: true }, { k: 'published', l: 'Published', t: 'bool', def: true }, { k: 'sort', l: 'Display order', t: 'number', def: 0, min: -999 }],
     cols: [['Question', r => html`<b>${r.question}</b>`], ['Answer', r => r.answer.slice(0, 120)]], toggle: 'published' }
@@ -2216,6 +2393,7 @@ function fieldHtml(f, v) {
   if (t === 'textarea') ctl = html`<textarea id="${id}" name="${f.k}" rows="${f.rows || 4}" maxlength="${f.max || 8000}" ${req}>${val}</textarea>`;
   else if (t === 'select') { const o = typeof f.opts === 'function' ? f.opts() : f.opts; ctl = html`<select id="${id}" name="${f.k}" ${req}>${o.map(x => html`<option value="${x.v}" ${String(x.v) === String(val ?? '') ? 'selected' : ''}>${x.l}</option>`)}</select>`; }
   else if (t === 'number' || t === 'money') ctl = html`<input id="${id}" name="${f.k}" type="number" inputmode="decimal" step="${t === 'money' ? '0.01' : '1'}" min="${f.min ?? 0}" value="${val}" ${req}>`;
+  else if (t === 'images') { const arr = (Array.isArray(val) ? val : String(val || '').split(/\r?\n/)).map(x => String(x).trim()).filter(Boolean); ctl = html`<div class="imgs-field"><textarea id="${id}" name="${f.k}" rows="3" maxlength="6000" placeholder="One https:// link per line, or upload">${arr.join('\n')}</textarea><label class="btn sm ghost">${icon('upload')} Upload photos<input type="file" class="sr" multiple accept="image/jpeg,image/png,image/webp" data-upload-many="${f.k}"></label></div><div class="thumbs" data-thumbs="${f.k}">${arr.map(safeUrl).filter(Boolean).map(u => html`<img class="thumb" src="${u}" alt="">`)}</div>`; }
   else if (t === 'image') { const u = safeUrl(val); ctl = html`<div class="img-field"><input id="${id}" name="${f.k}" type="url" placeholder="https:// link, or upload" value="${val}" ${req}><label class="btn sm ghost">${icon('upload')} Upload<input type="file" class="sr" accept="image/jpeg,image/png,image/webp,image/gif${f.video ? ',video/mp4,video/webm' : ''}" data-upload="${f.k}"></label></div>${u ? html`<img class="thumb" src="${u}" alt="Current image">` : ''}`; }
   else ctl = html`<input id="${id}" name="${f.k}" type="${['date', 'time', 'email', 'url', 'color'].includes(t) ? t : 'text'}" value="${val}" maxlength="${f.max || 300}" ${f.pattern ? raw(`pattern="${esc(f.pattern)}"`) : ''} ${f.list ? raw(`list="dl_${f.k}"`) : ''} ${req}>${f.list ? html`<datalist id="dl_${f.k}">${f.list.map(x => html`<option value="${x}">`)}</datalist>` : ''}`;
   return html`<div class="${cls}"><label for="${id}">${f.l}${f.req ? html`<span class="req" aria-hidden="true">*</span>` : ''}</label>${ctl}${help}</div>`;
@@ -2230,6 +2408,7 @@ function collect(fields, form) {
     else if (t === 'money') o[f.k] = el.value === '' ? null : Number(el.value);
     else if (t === 'select') o[f.k] = el.value === '' ? null : (f.k === 'rating' ? Number(el.value) : el.value);
     else if (t === 'date' || t === 'time') o[f.k] = el.value || null;
+    else if (t === 'images') o[f.k] = [...new Set(el.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean))].slice(0, 20);
     else o[f.k] = el.value.trim();
   }
   return o;
@@ -2286,12 +2465,13 @@ async function renderAdmin(sub) {
     A.staff = me.data;
   }
   const sec = SECTIONS.find(s => s.k === (sub || 'dashboard') && can(s.r)) || SECTIONS[0];
-  document.title = sec.l + ' | Grand Bay Resort admin';
+  document.title = sec.l + ' | Staff portal';
   main.innerHTML = String(html`<div class="adm"><nav class="side" aria-label="Admin">${logoHtml('#/admin')}
     ${SECTIONS.map((s, idx) => s.g ? (SECTIONS.slice(idx + 1).find(x => x.g || (x.k && can(x.r)))?.k ? html`<h5>${s.g}</h5>` : '') : can(s.r) ? html`<a href="#/admin/${s.k}" ${s.k === sec.k ? raw('aria-current="page"') : ''}>${icon(s.i)} ${s.l}${s.c && A.counts[s.c] ? html`<span class="count">${A.counts[s.c]}</span>` : ''}</a>` : '')}
     <div class="side-foot"><b>${A.staff.full_name || A.staff.email}</b><br><span style="opacity:.75">${ROLE_LABEL[A.staff.role]}</span>
       <div class="row" style="margin-top:12px"><button class="btn xs ghost" data-act="my-pass">Change password</button><a class="btn xs ghost" href="#/" target="_blank">View site</a><button class="btn xs ghost" data-act="logout">Sign out</button></div></div></nav>
     <div class="main-adm" id="adm"><div class="skel" style="height:40px;width:40%;margin-bottom:20px"></div><div class="skel" style="height:300px"></div></div></div>`);
+  Alerts.start().catch(() => {});
   try { await ADM[sec.k](); } catch (e) { $('#adm').innerHTML = String(html`<div class="empty">${icon('ban')}<p>${errText(e)}</p><button class="btn sm" data-act="adm-reload">Try again</button></div>`); }
   refreshCounts();
 }
@@ -2301,9 +2481,10 @@ async function loadAdminCatalogue() {
   if (!A.rooms) await loadRooms();
 }
 async function refreshCounts() {
-  if (!can(OPS)) return;
-  const [r, e] = await Promise.all([sb.from('booking_requests').select('id', { count: 'exact', head: true }).eq('status', 'open'), sb.from('enquiries').select('id', { count: 'exact', head: true }).eq('status', 'new')]);
-  A.counts = { req: r.count || 0, enq: e.count || 0 };
+  if (!can([...OPS, 'marketing'])) return;
+  const none = Promise.resolve({ count: 0 });
+  const [r, e, v, nbk] = await Promise.all([can(OPS) ? sb.from('booking_requests').select('id', { count: 'exact', head: true }).eq('status', 'open') : none, can(OPS) ? sb.from('enquiries').select('id', { count: 'exact', head: true }).eq('status', 'new') : none, can(MKT) ? sb.from('testimonials').select('id', { count: 'exact', head: true }).eq('published', false).eq('source', 'website') : none, can(OPS) ? sb.from('bookings').select('id', { count: 'exact', head: true }).eq('source', 'website').gt('created_at', seenAt()) : none]);
+  A.counts = { req: r.count || 0, enq: e.count || 0, rev: v.count || 0, newbk: nbk.count || 0 };
   $$('.side a').forEach(a => { const sec = SECTIONS.find(s => s.k === a.getAttribute('href').split('/').pop()); if (!sec || !sec.c) return; let c = $('.count', a); if (A.counts[sec.c]) { if (!c) { c = document.createElement('span'); c.className = 'count'; a.append(c); } c.textContent = A.counts[sec.c]; } else c?.remove(); });
 }
 const admTop = (title, desc, actions = '') => html`<div class="adm-top"><div><h1 tabindex="-1">${title}</h1>${desc ? html`<p class="muted" style="margin:6px 0 0;max-width:720px">${desc}</p>` : ''}</div><div class="row">${actions}<button class="icon-btn" data-act="adm-reload" aria-label="Refresh">${icon('refresh')}</button></div></div>`;
@@ -2312,7 +2493,7 @@ const pwField = (id, name, label, ac, extra = '') => html`<div class="field"><la
 function loginView() {
   const img = heroImages()[0] || '';
   return html`<div class="login"><div class="ph">${img ? html`<img src="${img}" alt="">` : ''}</div>
-    <div class="fm"><form data-form="login" novalidate data-shown="${Date.now()}"><div class="hp" aria-hidden="true"><label for="l-web">Website</label><input id="l-web" name="website" tabindex="-1" autocomplete="off"></div><div class="login-logo">${logoHtml()}</div><h1 class="login-h">Welcome to ${set('short_name', 'Grand Bay Resort')}</h1><p class="muted login-sub">Staff sign in</p>
+    <div class="fm"><form data-form="login" novalidate data-shown="${Date.now()}"><div class="hp" aria-hidden="true"><label for="l-web">Website</label><input id="l-web" name="website" tabindex="-1" autocomplete="off"></div><div class="login-logo">${logoHtml()}</div><h1 class="login-h">Welcome to ${set('short_name', 'Grand Bay Botanical Gardens & Resort (Pty) Ltd')}</h1><p class="muted login-sub">Staff sign in</p>
       <div class="field"><label for="l-e">Email</label><input id="l-e" name="email" type="email" autocomplete="username" required maxlength="200"></div>
       ${pwField('l-p', 'password', 'Password', 'current-password')}
       <p class="err" data-err role="alert"></p><button class="btn" type="submit" style="width:100%">Sign in</button>
@@ -2358,7 +2539,7 @@ ADM.dashboard = async () => {
   A.bookings = up.data || [];
   const upcoming = A.bookings, guests = upcoming.reduce((a, b) => a + (b.guests || 0), 0), pending = upcoming.filter(b => b.status === 'pending');
   const kpi = (l, v, c, href) => html`<a class="kpi" href="${href}" style="--kc:${c}"><span>${l}</span><b>${v}</b></a>`;
-  fill(html`${admTop(greet, fmtDay(t), ops ? html`<button class="btn sm" data-act="bk-add">${icon('plus')} New booking</button>` : '')}
+  fill(html`${admTop(greet, fmtDay(t), ops ? html`<button class="btn sm" data-act="bk-add">${icon('plus')} New booking</button>` : '')}<div id="dash-alerts"></div>
     <div class="kpis">${kpi('All bookings', tot.count ?? 0, 'var(--moss)', '#/admin/bookings')}${kpi('Waiting for approval', pen.count ?? 0, 'var(--amber)', '#/admin/bookings')}${kpi('Confirmed', con.count ?? 0, 'var(--forest)', '#/admin/bookings')}${kpi('Cancelled or rejected', cxl.count ?? 0, 'var(--rose)', '#/admin/bookings')}
       ${kpi('Next 30 days', upcoming.length, 'var(--sky)', '#/admin/bookings')}${kpi('Guests expected', guests, 'var(--sky)', '#/admin/reports')}
       ${ops ? html`${kpi('New enquiries', A.counts.enq ?? 0, 'var(--brass)', '#/admin/enquiries')}${kpi('Change requests', req.count ?? 0, 'var(--brass)', '#/admin/requests')}` : ''}<a class="kpi" href="#/admin/payments"><span>Collected this month</span><b id="k-coll">...</b></a><a class="kpi" href="#/admin/reports"><span>Balances owing</span><b id="k-out">...</b></a></div>
@@ -2369,7 +2550,7 @@ ADM.dashboard = async () => {
       
       ${ops ? html`<div class="card pad"><div class="row between"><h2 class="h-sm" style="margin:0">Latest enquiries</h2><a class="small" href="#/admin/enquiries">View all</a></div>${(enq.data || []).length ? html`<ul class="list-plain">${enq.data.map(e => html`<li><div><b>${e.name}</b>${e.subject ? html` <span class="muted">${e.subject}</span>` : ''}<br><span class="muted small">${e.message.slice(0, 90)}</span></div>${pill(e.status, e.status.replace('_', ' '))}</li>`)}</ul>` : html`<p class="muted">No enquiries yet.</p>`}</div>` : ''}
     </div>`);
-  renderDashCal(); dashMoney(); renderRoomsBoard();
+  renderDashCal(); dashMoney(); renderRoomsBoard(); dashAlerts();
 };
 
 function filteredBookings() {
@@ -2380,8 +2561,8 @@ function filteredBookings() {
 function bookingRows() {
   const list = filteredBookings(), ops = can(OPS);
   if (!list.length) return html`<tr><td colspan="7" class="muted" style="text-align:center;padding:30px">No bookings match these filters.</td></tr>`;
-  return list.slice(0, 500).map(b => html`<tr>
-    <td><button class="linkbtn mono" data-act="file-open" data-id="${b.id}">${b.reference}</button><br><span class="faint small">${SOURCE[b.source] || ''}, ${fmtDate((b.created_at || '').slice(0, 10))}</span></td>
+  return list.slice(0, 500).map(b => html`<tr class="${dueOut(b) ? 'due-out' : ''} ${isNewBk(b) ? 'is-new' : ''}">
+    <td>${dueOut(b) ? html`${pill('bad', dueOut(b))}<br>` : ''}${isNewBk(b) ? html`${pill('info', 'New')}<br>` : ''}<button class="linkbtn mono" data-act="file-open" data-id="${b.id}">${b.reference}</button><br><span class="faint small">${SOURCE[b.source] || ''}, ${fmtDate((b.created_at || '').slice(0, 10))}</span></td>
     <td><b>${b.customer_name}</b><br><span class="muted small">${b.phone}${b.email ? html`<br>${b.email}` : ''}</span></td>
     <td>${b.services?.name || svcName(b.service_id)}${b.packages?.name ? html`<br><span class="faint small">${b.packages.name}</span>` : ''}</td>
     <td style="white-space:nowrap">${fmtDay(b.booking_date)}${b.end_date ? html`<br>to ${fmtDay(b.end_date)}` : ''}${b.start_time ? html`<br>${String(b.start_time).slice(0, 5)}` : ''}</td>
@@ -2415,16 +2596,18 @@ const BK_FIELDS = () => [
   { k: 'email', l: 'Email', t: 'email', max: 200 }, { k: 'guests', l: 'Guests', t: 'number', min: 1, def: 1 },
   { k: 'booking_date', l: 'Date or check-in', t: 'date', req: true }, { k: 'end_date', l: 'Check-out (stays only)', t: 'date' },
   { k: 'room_id', l: 'Room (stays only)', t: 'select', opts: () => [{ v: '', l: 'Not assigned' }, ...(A.rooms || []).filter(r => r.active).map(r => ({ v: r.id, l: `${r.name}, ${r.room_type}${r.rate != null ? ', ' + money(r.rate) + ' a night' : ''}` }))] },
-  { k: 'start_time', l: 'Time', t: 'time' }, { k: 'status', l: 'Status', t: 'select', opts: Object.entries(STATUS).map(([v, l]) => ({ v, l })), def: 'confirmed' },
+  { k: 'start_time', l: 'Start time', t: 'time' }, { k: 'end_time', l: 'End time (optional)', t: 'time' }, { k: 'status', l: 'Status', t: 'select', opts: () => Object.entries(STATUS).filter(([v]) => v !== 'cancelled' || can(['super_admin']) || A.bkStatus === 'cancelled').map(([v, l]) => ({ v, l })), def: 'confirmed', help: can(['super_admin']) ? '' : 'Only a Super Administrator can cancel a booking.' },
   { k: 'source', l: 'Booked via', t: 'select', opts: Object.entries(SOURCE).map(([v, l]) => ({ v, l })), def: 'phone' },
   { k: 'purpose', l: 'Purpose of visit', list: PURPOSES, max: 60 },
   { k: 'total_amount', l: 'Agreed price (Pula)', t: 'money', help: 'Filled in from the estimate. Change it if you agreed a different price.' },
   { k: 'marketing_consent', l: 'Customer agreed to marketing', t: 'bool' },
   { k: 'notes', l: 'Customer requirements', t: 'textarea', rows: 3, full: true, max: 2000 }, { k: 'admin_notes', l: 'Staff notes', t: 'textarea', rows: 3, full: true, max: 4000 }];
 function bookingForm(b, pre = {}) {
-  const v = b ? { ...b, start_time: b.start_time ? String(b.start_time).slice(0, 5) : '' } : { ...pre };
+  const v = b ? { ...b, start_time: b.start_time ? String(b.start_time).slice(0, 5) : '', end_time: b.end_time ? String(b.end_time).slice(0, 5) : '' } : { ...pre };
+  A.bkStatus = b ? b.status : '';
   openModal(b ? `Edit booking ${b.reference}` : 'Add booking', html`<form data-form="bk-save" data-id="${b ? b.id : ''}" novalidate>
-    <div class="est" id="bk-est" aria-live="polite"></div><div class="form-grid">${BK_FIELDS().map(f => fieldHtml(f, v[f.k]))}</div><p class="err" data-err role="alert"></p>
+    <div class="est" id="bk-est" aria-live="polite"></div><div class="form-grid">${BK_FIELDS().map(f => fieldHtml(f, v[f.k]))}
+      ${b ? html`<div class="field full"><label for="bk-why">Reason for this change<span class="req" aria-hidden="true">*</span></label><textarea id="bk-why" name="change_reason" rows="2" maxlength="500" required placeholder="For example: kitchen has no beef patties, changed to chicken burger with the guest's agreement"></textarea><small class="help">Saved in the booking history with your name.</small></div>` : ''}</div><p class="err" data-err role="alert"></p>
     <div class="row between">${b && can(CAT) ? html`<button type="button" class="btn sm danger" data-act="bk-del" data-id="${b.id}">${icon('trash')} Delete</button>` : html`<span></span>`}
       <div class="row"><button type="button" class="btn ghost" data-act="modal-close">Cancel</button><button class="btn" type="submit">Save</button></div></div></form>`, { cls: 'wide' });
   updateEstimate($('form[data-form="bk-save"]'));
@@ -2439,6 +2622,7 @@ async function availabilityWarning(o, prev) {
 }
 async function setBookingStatus(id, status) {
   if (status === 'rejected') return rejectFlow(id);
+  if (status === 'cancelled') return cancelBooking(id);
   let b = A.bookings.find(x => x.id === id);
   if (!b) { const r = await sb.from('bookings').select('*, services(name)').eq('id', id).single(); b = r.data; }
   if (!b) return;
@@ -2468,7 +2652,7 @@ async function applyRequest(id) {
   const r = A.rows.requests.find(x => x.id === id); if (!r) return;
   const b = r.bookings;
   let patch;
-  if (r.kind === 'cancel') { if (!(await confirmDialog(`Cancel booking ${b.reference} for ${b.customer_name}?`, 'Cancel booking', true))) return; patch = { status: 'cancelled' }; }
+  if (r.kind === 'cancel') { if (!can(['super_admin'])) return toast('Only a Super Administrator can cancel a booking.', 'error'); const why = await askReason(`Cancel booking ${b.reference}`, `Cancel ${b.customer_name}'s booking as they asked?`, 'Cancel booking', r.message ? `Guest asked to cancel: ${r.message}` : 'Guest asked to cancel'); if (!why) return; const lg = await sb.rpc('log_change', { p_entity: 'booking', p_id: b.id, p_kind: 'cancel', p_reason: why, p_details: 'Change request from the guest' }); if (lg.error) return toast(errText(lg.error), 'error'); patch = { status: 'cancelled' }; }
   else {
     const nb = { ...b, booking_date: r.preferred_date, end_date: b.end_date ? addDays(r.preferred_date, nights(b.booking_date, b.end_date)) : null };
     if (!(await availabilityWarning(nb, null))) return;
@@ -2598,7 +2782,7 @@ ADM.settings = async () => {
   A.rows.settings = data;
   const groups = [...new Set(data.map(s => s.grp))];
   A.setTab = groups.includes(A.setTab) ? A.setTab : groups[0];
-  const kindT = { color: 'color', text: 'text', textarea: 'textarea', url: 'url', phone: 'text', email: 'email', list: 'textarea', image: 'image' };
+  const kindT = { color: 'color', text: 'text', textarea: 'textarea', url: 'url', phone: 'text', email: 'email', list: 'textarea', image: 'image', date: 'date' };
   fill(html`${admTop('Site content & contact', 'Every heading, paragraph, phone number and link on the public website is edited here.')}
     <div class="tabs chips" role="tablist">${groups.map(g => html`<button class="chip-btn" role="tab" aria-selected="${tf(g === A.setTab)}" aria-pressed="${tf(g === A.setTab)}" data-act="set-tab" data-g="${g}">${g}</button>`)}</div>
     <form class="card pad" data-form="settings" novalidate>${data.filter(s => s.grp === A.setTab).map(s => fieldHtml({ k: s.key, l: s.label, t: kindT[s.kind], help: s.help, full: true, rows: s.kind === 'list' ? 5 : 4, max: 8000 }, s.value))}
@@ -2726,7 +2910,7 @@ function drawFile() {
   const { b, pays, items } = A.file, t = fileTotals(), ops = can(OPS), stay = b.services?.stay_mode;
   const stage = b.checked_out_at ? pill('ok', 'Checked out') : b.checked_in_at ? pill('info', 'Checked in') : '';
   openModal(`Booking ${b.reference}`, html`<div class="row between"><div><h3 style="margin:0">${b.customer_name}</h3><span class="muted small">${b.phone}${b.email ? `, ${b.email}` : ''}</span></div><div class="row">${pill(b.status, STATUS[b.status])}${stage}</div></div>
-    <dl class="facts"><div><dt>Experience</dt><dd>${b.services?.name}${b.packages?.name ? `: ${b.packages.name}` : ''}</dd></div><div><dt>${stay ? 'Stay' : 'Date'}</dt><dd>${fmtDay(b.booking_date)}${b.end_date ? html` to ${fmtDay(b.end_date)}` : ''}${b.start_time ? `, ${String(b.start_time).slice(0, 5)}` : ''}</dd></div>
+    ${dueOut(b) ? html`<p class="due-banner" role="alert">${icon('clock')} ${dueOut(b)}: check this guest out.</p>` : ''}<dl class="facts"><div><dt>Experience</dt><dd>${b.services?.name}${b.packages?.name ? `: ${b.packages.name}` : ''}</dd></div><div><dt>${stay ? 'Stay' : 'Date'}</dt><dd>${fmtDay(b.booking_date)}${b.end_date ? html` to ${fmtDay(b.end_date)}` : ''}${b.start_time ? `, ${String(b.start_time).slice(0, 5)}${b.end_time ? ` to ${String(b.end_time).slice(0, 5)}` : ''}` : ''}</dd></div>
       <div><dt>Guests</dt><dd>${b.guests}</dd></div>${b.quote_no ? html`<div><dt>Quote</dt><dd>${b.quote_no}</dd></div>` : ''}
       ${stay ? html`<div><dt>Room</dt><dd>${ops ? html`<select data-change="file-room" aria-label="Room" style="min-height:34px;padding:4px 30px 4px 8px"><option value="">Not assigned</option>${A.rooms.filter(r => r.active || r.id === b.room_id).map(r => html`<option value="${r.id}" ${r.id === b.room_id ? 'selected' : ''}>${r.name} (${r.room_type})</option>`)}</select>` : (roomName(b) || 'Not assigned')}</dd></div>` : ''}</dl>
     ${b.notes ? html`<p class="small muted" style="margin:0 0 10px">Requirements: ${b.notes}</p>` : ''}
@@ -2742,7 +2926,9 @@ function drawFile() {
       <button class="btn sm ghost" data-act="file-quote">${icon('print')} Quote</button><button class="btn sm ghost" data-act="file-confirm-print">${icon('print')} Confirmation</button>
       ${ops && !b.checked_in_at && ['pending', 'confirmed'].includes(b.status) ? html`<button class="btn sm" data-act="file-checkin">Check in</button>` : ''}
       ${ops && b.checked_in_at && !b.checked_out_at ? html`<button class="btn sm" data-act="file-checkout">Check out</button>` : ''}
-      ${ops ? html`<button class="btn sm ghost" data-act="file-edit">${icon('edit')} Edit</button>` : ''}<button class="btn sm wa" data-act="file-wa">${icon('whatsapp')} Message</button></div>`, { cls: 'wide', noFocus: true });
+      ${ops ? html`<button class="btn sm ghost" data-act="file-edit">${icon('edit')} Amend</button>` : ''}${can(['super_admin']) && !['cancelled', 'completed'].includes(b.status) ? html`<button class="btn sm danger" data-act="bk-status" data-id="${b.id}" data-s="cancelled">Cancel booking</button>` : ''}<button class="btn sm wa" data-act="file-wa">${icon('whatsapp')} Message</button></div>
+    ${b.cancel_reason ? html`<p class="small" style="margin:10px 0 0;color:var(--rose)"><b>Cancelled:</b> ${b.cancel_reason}</p>` : ''}<div id="f-hist"></div>`, { cls: 'wide', noFocus: true });
+  loadHistory('booking', b.id, '#f-hist');
 }
 function fileItemInput(t) {
   const i = Number(t.dataset.i), k = t.dataset.item, it = A.file.items[i]; if (!it) return;
@@ -2804,7 +2990,7 @@ function printReceipt(p, b, bal) {
   printDoc(html`${docHead(p.kind === 'refund' ? 'Refund receipt' : 'Receipt', p.receipt_no, (p.received_at || '').slice(0, 10))}
     <div class="doc-meta"><div><b>Received from</b><br>${p.customer_name || (b && b.customer_name) || ''}</div><div><b>For</b><br>${b && b.reference ? `${b.reference}, ${b.services?.name || ''}` : (p.note || 'Walk-in sale')}</div></div>
     <table><tbody><tr><td>${KIND[p.kind]}</td><td class="num"><b>${p.kind === 'refund' ? '-' : ''}${pm(p.amount)}</b></td></tr><tr><td>Paid by</td><td class="num">${payMethod(p)}${p.reference ? ` (${p.reference})` : ''}</td></tr>${bal != null ? html`<tr><td>Balance remaining</td><td class="num">${pm(bal)}</td></tr>` : ''}</tbody></table>
-    <p class="small">Served by ${p.received_by_name || set('short_name', 'Grand Bay Resort')} on ${fmtDT(p.received_at)}.</p>`);
+    <p class="small">Served by ${p.received_by_name || set('short_name', 'Grand Bay Botanical Gardens & Resort (Pty) Ltd')} on ${fmtDT(p.received_at)}.</p>`);
 }
 function walkinForm() {
   openModal('Walk-in sale', html`<form data-form="walkin" novalidate><div class="form-grid">
@@ -2832,7 +3018,7 @@ ADM.reception = async () => {
   const owing = list.filter(b => ['confirmed', 'completed'].includes(b.status) && bal(b) > 0.004).sort((a, z) => bal(z) - bal(a));
   const today = tp.data || [], methods = {};
   today.forEach(p => { methods[p.method] = (methods[p.method] || 0) + sign(p); });
-  const row = (b, btn) => html`<li><div><button class="linkbtn" data-act="file-open" data-id="${b.id}"><b>${b.customer_name}</b></button><br><span class="muted small">${b.services?.name}${roomName(b) ? `, ${roomName(b)}` : ''}${b.start_time ? `, ${String(b.start_time).slice(0, 5)}` : ''}, ${b.guests} guests</span>
+  const row = (b, btn) => html`<li class="${dueOut(b) ? 'due-out' : ''}"><div>${dueOut(b) ? html`${pill('bad', dueOut(b))}<br>` : ''}<button class="linkbtn" data-act="file-open" data-id="${b.id}"><b>${b.customer_name}</b></button><br><span class="muted small">${b.services?.name}${roomName(b) ? `, ${roomName(b)}` : ''}${b.start_time ? `, ${String(b.start_time).slice(0, 5)}` : ''}, ${b.guests} guests</span>
     ${bal(b) != null ? html`<br>${bal(b) > 0.004 ? pill('warn', `${pm(bal(b))} due`) : pill('ok', 'Paid')}` : ''}</div>${btn ? html`<button class="btn xs" data-act="${btn[0]}" data-id="${b.id}">${btn[1]}</button>` : ''}</li>`;
   const col = (title, rows, btn, empty) => html`<div class="card pad"><h2 class="h-sm">${title} <span class="muted small">${rows.length}</span></h2>${rows.length ? html`<ul class="list-plain">${rows.map(b => row(b, btn))}</ul>` : html`<p class="muted small">${empty}</p>`}</div>`;
   fill(html`${admTop('Reception', fmtDay(d), html`<input type="date" value="${d}" data-change="rx-date" aria-label="Day" style="min-height:40px;width:auto;padding:6px 10px"><button class="btn sm ghost" data-act="walkin">${icon('plus')} Walk-in sale</button><button class="btn sm" data-act="bk-add">${icon('plus')} New booking</button>`)}
@@ -3048,13 +3234,13 @@ async function renderRoomsBoard(sel = '#rooms-board', start = todayISO(), span =
   const ini = b => b.customer_name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
   el.innerHTML = String(html`<div class="row between" style="margin-bottom:6px"><h2 class="h-sm" style="margin:0">${full ? `${fmtDate(start)} to ${fmtDate(end)}` : `Rooms, next ${span} nights`}</h2>
       <span class="muted small">${tonight} of ${rooms.length} rooms taken tonight, ${Math.round(booked / (rooms.length * span) * 100)}% of nights booked in this view${full ? '' : html`. <a href="#/admin/planner">Open the planner</a>`}</span></div>
-    <div class="legend-s" style="margin-bottom:6px"><span><i class="confirmed"></i>Confirmed</span><span><i class="pending"></i>Waiting for approval</span><span><i class="completed"></i>Checked out</span>${can(OPS) ? html`<span>Click an empty night to book it</span>` : ''}</div>
+    <div class="legend-s" style="margin-bottom:6px"><span><i class="confirmed"></i>Confirmed</span><span><i class="pending"></i>Waiting for approval</span><span><i class="completed"></i>Checked out</span><span><i class="due"></i>Check-out due or late</span>${can(OPS) ? html`<span>Click an empty night to book it</span>` : ''}</div>
     <div style="overflow-x:auto"><table class="rb"><thead><tr><th>Room</th>${days.map(d => html`<th class="${d === t ? 'tday' : ''} ${[0, 6].includes(parseISO(d).getDay()) ? 'wknd' : ''}">${fmtDate(d, { weekday: 'short' })}<br>${parseISO(d).getDate()}</th>`)}</tr></thead><tbody>
     ${rooms.map(r => html`<tr><td title="${r.room_type}, sleeps ${r.sleeps}">${r.name}</td>${days.map(d => {
       const b = occ(r, d);
       if (!b) return can(OPS) && d >= t ? html`<td><button class="cell-new" data-act="room-new" data-room="${r.id}" data-d="${d}" aria-label="Book ${r.name} on ${fmtDay(d)}"></button></td>` : html`<td></td>`;
       const first = d === b.booking_date || d === start;
-      return html`<td class="o-${b.checked_out_at ? 'completed' : b.status}"><button class="linkbtn" data-act="file-open" data-id="${b.id}" title="${b.customer_name}, ${b.reference}, ${fmtDate(b.booking_date)} to ${fmtDate(b.end_date || addDays(b.booking_date, 1))}${b.checked_in_at && !b.checked_out_at ? ', checked in' : ''}">${first ? ini(b) : html`<span class="sr">${b.customer_name}</span>`}</button></td>`;
+      return html`<td class="o-${b.checked_out_at ? 'completed' : b.status} ${dueOut(b) ? 'o-due' : ''}"><button class="linkbtn" data-act="file-open" data-id="${b.id}" title="${b.customer_name}, ${b.reference}, ${fmtDate(b.booking_date)} to ${fmtDate(b.end_date || addDays(b.booking_date, 1))}${b.checked_in_at && !b.checked_out_at ? ', checked in' : ''}">${first ? ini(b) : html`<span class="sr">${b.customer_name}</span>`}</button></td>`;
     })}</tr>`)}
     <tr><td class="muted">Not assigned</td>${days.map(d => { const n = un.filter(b => night(b, d)); return html`<td>${n.length ? html`<button class="linkbtn" data-act="file-open" data-id="${n[0].id}" title="${n.map(b => b.customer_name).join(', ')}">${n.length}</button>` : ''}</td>`; })}</tr></tbody></table></div>`);
 }
@@ -3650,7 +3836,7 @@ const OPS_ACT = {
   'inv-print': () => printInvoice(),
   'inv-send': async b => { if (!(await ensureInvoiceNo())) return; drawFile(); sendText(A.file.b, b.dataset.ch, `Invoice ${A.file.b.invoice_no} for booking ${A.file.b.reference}`, invoiceText()); },
   'rcpt-send': b => { const p = A.file.pays.find(x => x.id === b.dataset.id); if (p) sendText(A.file.b, b.dataset.ch, `Receipt ${p.receipt_no}`, receiptText(p)); },
-  'welcome-send': b => sendText(A.file.b, b.dataset.ch, `Welcome to ${set('short_name', 'Grand Bay Resort')}: booking ${A.file.b.reference}`, welcomeText(A.file.b)),
+  'welcome-send': b => sendText(A.file.b, b.dataset.ch, `Welcome to ${set('short_name', 'Grand Bay Botanical Gardens & Resort (Pty) Ltd')}: booking ${A.file.b.reference}`, welcomeText(A.file.b)),
   'proof-view': async b => { const { data, error } = await sb.storage.from('proofs').createSignedUrl(b.dataset.path, 300); if (error) return toast(errText(error), 'error'); window.open(data.signedUrl, '_blank', 'noopener'); },
   'proof-set': async b => { const { error } = await sb.from('payment_proofs').update({ status: b.dataset.s, reviewed_by_name: staffName(), reviewed_at: new Date().toISOString() }).eq('id', b.dataset.id); if (error) return toast(errText(error), 'error'); toast(b.dataset.s === 'accepted' ? 'Proof accepted. Now record the payment below.' : 'Proof marked as rejected.'); drawFile(); }
 };
@@ -3704,7 +3890,7 @@ const OPS_FORMS = {
 };
 
 /* ================= How guests heard about us, and guest feedback with memories ================= */
-const HEARD = ['Instagram', 'Facebook', 'TikTok', 'Google search', 'Booking.com', 'A friend or family member', 'I have visited before', 'News or press', 'An event at Grand Bay Resort', 'Other'];
+const HEARD = ['Instagram', 'Facebook', 'TikTok', 'Google search', 'Booking.com', 'A friend or family member', 'I have visited before', 'News or press', 'An event at Grand Bay Botanical Gardens & Resort', 'Other'];
 const feedbackLink = b => `${location.origin}${location.pathname}#/feedback?ref=${b.reference}`;
 const starsTxt = n => '★'.repeat(n) + '☆'.repeat(5 - n);
 SECTIONS.splice(SECTIONS.findIndex(s => s.k === 'testimonials') + 1, 0, { k: 'feedback', l: 'Guest feedback', i: 'star', r: ['super_admin', 'manager', 'marketing', 'receptionist'] });
@@ -3717,7 +3903,7 @@ function pageFeedback(q) {
     <fieldset class="choice"><legend class="lbl">Your rating<span class="req" aria-hidden="true">*</span></legend><div class="stars-in" role="radiogroup" aria-label="Rating">${[5, 4, 3, 2, 1].map(n => html`<label title="${n} out of 5"><input type="radio" name="rating" value="${n}" class="sr"><span aria-hidden="true">★</span><span class="sr">${n} out of 5</span></label>`)}</div></fieldset>
     <div class="field"><label for="fb-c">Tell us about your visit</label><textarea id="fb-c" name="comment" rows="5" maxlength="2000" placeholder="What did you enjoy? What could we do better?"></textarea></div>
     <div class="field"><label for="fb-p">Your photos (optional, up to 5)</label><input id="fb-p" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple><small class="help">Photos are only seen by our team unless you allow us to share them.</small></div>
-    <label class="check"><input type="checkbox" name="consent"> <span>You may share my review and photos on the Grand Bay Resort website and social media, with my first name only.</span></label>
+    <label class="check"><input type="checkbox" name="consent"> <span>You may share my review and photos on the Grand Bay Botanical Gardens & Resort website and social media, with my first name only.</span></label>
     <p class="err" data-err role="alert"></p><button class="btn" type="submit">Send feedback</button></form></div></section>`;
 }
 async function fbCall(body) {
@@ -3800,6 +3986,213 @@ const FB_FORMS = {
   }
 };
 
+/* ================= Client changes, 10 December 2026: rooms at booking, reviews, reasons for changes, orders, alerts ================= */
+const UPD_ACT = {}, UPD_FORMS = {};
+/* A stay that should check out today or is late (checked in, not checked out) */
+const dueOut = b => { if (!b || !b.end_date || !b.checked_in_at || b.checked_out_at || ['cancelled', 'rejected'].includes(b.status)) return ''; const t = todayISO(); return b.end_date < t ? 'Late check-out' : b.end_date === t ? 'Checking out today' : ''; };
+/* Website bookings that arrived since this device last looked */
+const seenKey = 'gb_bk_seen';
+function seenAt() { let v = ''; try { v = localStorage.getItem(seenKey) || ''; } catch {} if (!v) { v = new Date(Date.now() - 864e5).toISOString(); try { localStorage.setItem(seenKey, v); } catch {} } return v; }
+const isNewBk = b => !!b && b.source === 'website' && String(b.created_at || '') > seenAt();
+
+/* Ask for a reason before an amendment or cancellation */
+let reasonResolve = null;
+function askReason(title, intro, ok = 'Save', def = '') {
+  return new Promise(res => {
+    if (reasonResolve) reasonResolve(null);
+    reasonResolve = res;
+    openModal(title, html`<form data-form="reason" novalidate><p style="margin-top:0">${intro}</p><div class="field"><label for="why">Reason<span class="req" aria-hidden="true">*</span></label><textarea id="why" name="why" rows="3" maxlength="500" required>${def}</textarea><small class="help">Saved with your name in the history.</small></div>
+      <p class="err" data-err role="alert"></p><div class="row end"><button type="button" class="btn ghost" data-act="modal-close">Back</button><button class="btn danger" type="submit">${ok}</button></div></form>`);
+    modal.addEventListener('close', () => { if (reasonResolve === res) { reasonResolve = null; res(null); } }, { once: true });
+    $('#why')?.focus();
+  });
+}
+UPD_FORMS.reason = f => { const v = f.elements.why.value.trim(); if (v.length < 3) { $('[data-err]', f).textContent = 'Please write the reason.'; return; } const r = reasonResolve; reasonResolve = null; closeModal(); r && r(v); };
+async function loadHistory(entity, id, sel) {
+  const { data } = await sb.from('change_log').select('*').eq('entity', entity).eq('entity_id', id).order('created_at', { ascending: false }).limit(50);
+  const el = $(sel); if (!el || !data || !data.length) return;
+  el.innerHTML = String(html`<details class="hist" style="margin-top:12px"><summary><b>Change history</b> (${data.length})</summary><ul class="list-plain">${data.map(c => html`<li><div>${pill(c.kind === 'cancel' ? 'bad' : 'info', c.kind === 'cancel' ? 'Cancelled' : 'Amended')} <b>${c.reason}</b>${c.details ? html`<br><span class="faint small" style="white-space:pre-line">${c.details}</span>` : ''}<br><span class="muted small">${c.changed_by || 'Staff'}, ${fmtDT(c.created_at)}</span></div></li>`)}</ul></details>`);
+}
+/* Only a Super Administrator cancels, always with a reason */
+async function cancelBooking(id) {
+  if (!can(['super_admin'])) return toast('Only a Super Administrator can cancel a booking. Ask one, or amend the booking instead.', 'error');
+  let b = A.bookings.find(x => x.id === id) || (A.file && A.file.b.id === id ? A.file.b : null);
+  if (!b) { const r = await sb.from('bookings').select('*, services(name)').eq('id', id).single(); b = r.data; }
+  if (!b) return;
+  const why = await askReason(`Cancel booking ${b.reference}`, `Cancel ${b.customer_name}'s booking for ${b.services?.name || 'this experience'} on ${fmtDay(b.booking_date)}?`, 'Cancel booking');
+  if (!why) return;
+  const lg = await sb.rpc('log_change', { p_entity: 'booking', p_id: id, p_kind: 'cancel', p_reason: why, p_details: '' });
+  if (lg.error) return toast(errText(lg.error), 'error');
+  const { error } = await sb.from('bookings').update({ status: 'cancelled' }).eq('id', id);
+  if (error) return toast(errText(error), 'error');
+  b.status = 'cancelled'; b.cancel_reason = why;
+  toast(`Booking ${b.reference} is cancelled.`);
+  notifyModal(b, 'cancelled');
+  const sec = location.hash.split('/')[2] || 'dashboard';
+  if (sec === 'bookings') redrawBookings(); else ADM[sec]?.();
+}
+
+/* Public: room photos, choosing a room, guest reviews */
+UPD_ACT['room-pics'] = b => roomGallery(b.dataset.id, Number(b.dataset.i) || 0);
+UPD_ACT['b-room'] = b => {
+  const id = b.dataset.id || null; B.room = id; delete B.errors.room;
+  if (b.dataset.close) closeModal();
+  const el = $('#room-pick'); if (el) el.outerHTML = String(roomPicker(svcById(B.sid)));
+  $('#bsum').innerHTML = String(bookSummary());
+  $(`#room-pick [data-act="b-room"][data-id="${id || ''}"]`)?.focus();
+  if (id) toast(`${roomById(id)?.name} selected.`);
+};
+UPD_ACT['rv-open'] = () => reviewForm();
+UPD_ACT['modal-go-ext'] = b => { window.open(b.href, '_blank', 'noopener'); closeModal(); };
+UPD_FORMS.review = async f => {
+  const v = Object.fromEntries(new FormData(f)), err = $('[data-err]', f), btn = $('button[type=submit]', f);
+  if (String(v.name || '').trim().length < 2) { err.textContent = 'Please enter your name.'; f.elements.name.focus(); return; }
+  if (String(v.quote || '').trim().length < 10) { err.textContent = 'Please write a few words about your visit (at least 10 characters).'; f.elements.quote.focus(); return; }
+  btn.disabled = true; btn.textContent = 'Sending';
+  let error; try { ({ error } = await sb.rpc('submit_review', { p_name: v.name, p_context: v.context || '', p_rating: Number(v.rating) || 5, p_quote: v.quote, p_hp: v.hp || '', p_elapsed: Date.now() - Number(f.dataset.shown || 0) })); } catch (e) { error = e; }
+  if (error) { btn.disabled = false; btn.textContent = 'Send review'; err.textContent = errText(error); return; }
+  closeModal(); toast('Thank you. Your review will appear once our team has checked it.');
+};
+
+/* Several photos for rooms and dishes: upload many at once */
+document.addEventListener('change', async e => {
+  const t = e.target; if (!t.dataset || !t.dataset.uploadMany) return;
+  const files = [...t.files].slice(0, 12); if (!files.length) return;
+  const ta = t.form.elements[t.dataset.uploadMany], th = t.form.querySelector(`[data-thumbs="${t.dataset.uploadMany}"]`);
+  toast(`Uploading ${files.length} photo(s)`);
+  for (const file of files) {
+    try { const u = await uploadFile(file, 'content', true); ta.value = (ta.value.trim() ? ta.value.trim() + '\n' : '') + u; if (th) { const i = document.createElement('img'); i.className = 'thumb'; i.alt = ''; i.src = u; th.append(i); } }
+    catch (er) { toast(`${file.name}: ${errText(er)}`, 'error'); }
+  }
+  t.value = ''; toast('Photos added. Press Save to keep them.');
+});
+ENT.rooms.fields.splice(ENT.rooms.fields.findIndex(f => f.k === 'image_url') + 1, 0, { k: 'images', l: 'More photos', t: 'images', full: true, help: 'Guests see all these photos when they choose a room. Add 5 to 8 if you can.' });
+ENT.rooms.fields.find(f => f.k === 'image_url').l = 'Main photo';
+ENT.rooms.cols[1] = ['Room', r => html`<b>${r.name}</b><br><span class="faint small">${r.room_type}, ${[r.image_url, ...(r.images || [])].filter(Boolean).length} photo(s)</span>`];
+
+/* Gallery: menu and room photos are shown too */
+ADM.gallery = async () => {
+  await crudSection('gallery');
+  const [m, r] = await Promise.all([sb.from('menu_items').select('id,name,section,image_url,images').order('section').order('sort'), sb.from('rooms').select('id,name,image_url,images').order('sort')]);
+  const pics = (rows, label) => (rows || []).flatMap(x => [...new Set([x.image_url, ...(x.images || [])].map(safeUrl).filter(Boolean))].map(u => ({ u, n: x.name, label })));
+  const card = (title, list, href, note) => html`<div class="card pad" style="margin-top:18px"><div class="row between"><h2 class="h-sm" style="margin:0">${title} <span class="muted small">${list.length}</span></h2><a class="small" href="${href}">Change them here</a></div><p class="muted small">${note}</p>
+    ${list.length ? html`<div class="menu-pics">${list.map(p => html`<figure><img src="${p.u}" alt="" loading="lazy"><figcaption class="small">${p.n}</figcaption></figure>`)}</div>` : html`<p class="muted small">None yet.</p>`}</div>`;
+  $('#adm')?.insertAdjacentHTML('beforeend', String(html`${card('Restaurant menu photos', pics(m.data), '#/admin/menu', 'Photos of dishes from the Restaurant menu. Add or change them on each dish.')}${can(CAT) ? card('Room photos', pics(r.data), '#/admin/rooms', 'Photos guests see when they choose a room. Add or change them in Rooms.') : ''}`));
+};
+
+/* Food orders: amend with a reason; only a Super Administrator cancels */
+SECTIONS.splice(SECTIONS.findIndex(s => s.k === 'payments') + 1, 0, { k: 'orders', l: 'Food orders', i: 'dish', r: ['super_admin', 'manager', 'receptionist', 'kitchen'] });
+const OST = { new: ['pending', 'New'], preparing: ['info', 'Preparing'], ready: ['ok', 'Ready'], delivered: ['completed', 'Delivered'], cancelled: ['cancelled', 'Cancelled'] };
+const orderLines = o => (o.items || []).map(i => `${i.qty} x ${i.name}`).join(', ');
+ADM.orders = async () => {
+  const [{ data, error }, menu] = await Promise.all([sb.from('orders').select('*, rooms(name)').order('created_at', { ascending: false }).limit(300), A.menuAll ? null : sb.from('menu_items').select('id,name,price,section,available').order('section').order('sort')]);
+  if (error) throw error;
+  if (menu) A.menuAll = menu.data || [];
+  A.rows.orders = data;
+  const open = data.filter(o => ['new', 'preparing', 'ready'].includes(o.status)).length;
+  fill(html`${admTop('Food orders', `${open} open order(s). Amend an order when something is not available; every change needs a reason. Only a Super Administrator can cancel.`)}
+    ${data.length ? html`<div class="tbl-wrap"><table><thead><tr><th>Order</th><th>For</th><th>Items</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead><tbody>${data.map(o => html`<tr class="${o.status === 'new' ? 'is-new' : ''}">
+      <td><b class="mono">${o.order_no}</b><br><span class="faint small">${fmtDT(o.created_at)}</span></td>
+      <td>${o.customer_name || ''}${o.rooms?.name ? html`<br><span class="muted small">Room ${o.rooms.name}</span>` : o.place ? html`<br><span class="muted small">${o.place}</span>` : ''}${o.staff_name ? html`<br><span class="faint small">Served by ${o.staff_name}</span>` : ''}</td>
+      <td style="min-width:200px">${orderLines(o)}${(o.requests || []).length ? html`<br><span class="muted small">${o.requests.join(', ')}</span>` : ''}${o.note ? html`<br><span class="faint small">Note: ${o.note}</span>` : ''}${o.cancel_reason ? html`<br><span class="small" style="color:var(--rose)">Cancelled: ${o.cancel_reason}</span>` : ''}</td>
+      <td>${pm(o.total)}</td>
+      <td>${o.status === 'cancelled' ? pill(...OST.cancelled) : html`<select data-change="ord-status" data-id="${o.id}" aria-label="Status of ${o.order_no}" style="min-width:130px">${Object.entries(OST).filter(([k]) => k !== 'cancelled').map(([k, [, l]]) => html`<option value="${k}" ${o.status === k ? 'selected' : ''}>${l}</option>`)}</select>`}</td>
+      <td><div class="row">${o.status !== 'cancelled' && o.status !== 'delivered' ? html`<button class="btn xs ghost" data-act="ord-amend" data-id="${o.id}">Amend</button>` : ''}${can(['super_admin']) && o.status !== 'cancelled' ? html`<button class="btn xs danger" data-act="ord-cancel" data-id="${o.id}">Cancel</button>` : ''}<button class="btn xs ghost" data-act="ord-hist" data-id="${o.id}">History</button></div></td></tr>`)}</tbody></table></div>`
+      : html`<div class="empty">${icon('dish')}<p>No food orders yet. Orders placed on WhatsApp appear here.</p></div>`}`);
+};
+function orderForm(o) {
+  const lines = (o.items || []).map(i => ({ ...i }));
+  A.ordEdit = { o, lines };
+  openModal(`Amend order ${o.order_no}`, html`<form data-form="ord-amend" novalidate><p class="muted small" style="margin-top:0">${o.customer_name || ''}${o.rooms?.name ? `, room ${o.rooms.name}` : ''}. Change quantities, remove a dish (quantity 0) or add another dish.</p>
+    <div class="tbl-wrap"><table class="items"><thead><tr><th>Dish</th><th style="width:80px">Qty</th><th style="width:110px">Price</th></tr></thead><tbody id="ord-lines">${ordLinesHtml()}</tbody></table></div>
+    <div class="row" style="margin:8px 0"><select id="ord-add" aria-label="Add a dish" style="max-width:320px"><option value="">Add a dish</option>${(A.menuAll || []).filter(m => m.available).map(m => html`<option value="${m.id}">${m.section}: ${m.name}${m.price != null ? `, ${pm(m.price)}` : ''}</option>`)}</select><button type="button" class="btn xs ghost" data-act="ord-add">${icon('plus')} Add</button><b id="ord-total" style="margin-left:auto">${pm(ordTotal())}</b></div>
+    <div class="field"><label for="ord-why">Reason for the change<span class="req" aria-hidden="true">*</span></label><textarea id="ord-why" name="why" rows="2" maxlength="500" required placeholder="For example: no beef patties, changed to a chicken burger with the guest's agreement"></textarea></div>
+    <p class="err" data-err role="alert"></p><div class="row end"><button type="button" class="btn ghost" data-act="modal-close">Back</button><button class="btn" type="submit">Save amendment</button></div></form>`, { cls: 'wide' });
+}
+const ordTotal = () => A.ordEdit.lines.reduce((a, l) => a + (Number(l.qty) || 0) * (Number(l.price) || 0), 0);
+const ordLinesHtml = () => A.ordEdit.lines.map((l, i) => html`<tr><td>${l.name}</td><td><input type="number" min="0" max="50" step="1" value="${l.qty}" data-ord-q="${i}" aria-label="Quantity of ${l.name}"></td><td>${pm(l.price)}</td></tr>`);
+UPD_ACT['ord-amend'] = b => { const o = A.rows.orders.find(x => x.id === b.dataset.id); if (o) orderForm(o); };
+UPD_ACT['ord-add'] = () => { const sel = $('#ord-add'), m = (A.menuAll || []).find(x => x.id === sel.value); if (!m) return; const ex = A.ordEdit.lines.find(l => l.id === m.id); if (ex) ex.qty = Number(ex.qty) + 1; else A.ordEdit.lines.push({ id: m.id, name: m.name, price: Number(m.price) || 0, qty: 1 }); $('#ord-lines').innerHTML = String(ordLinesHtml()); $('#ord-total').textContent = pm(ordTotal()); sel.value = ''; };
+UPD_ACT['ord-hist'] = async b => { const o = A.rows.orders.find(x => x.id === b.dataset.id); openModal(`Order ${o ? o.order_no : ''} history`, html`<div id="o-hist"><p class="muted">No changes recorded.</p></div>`); loadHistory('order', b.dataset.id, '#o-hist'); };
+UPD_ACT['ord-cancel'] = async b => {
+  const o = A.rows.orders.find(x => x.id === b.dataset.id); if (!o) return;
+  const why = await askReason(`Cancel order ${o.order_no}`, `Cancel ${orderLines(o)}?`, 'Cancel order'); if (!why) return;
+  const lg = await sb.rpc('log_change', { p_entity: 'order', p_id: o.id, p_kind: 'cancel', p_reason: why, p_details: orderLines(o) });
+  if (lg.error) return toast(errText(lg.error), 'error');
+  const { error } = await sb.from('orders').update({ status: 'cancelled' }).eq('id', o.id);
+  if (error) return toast(errText(error), 'error');
+  toast(`Order ${o.order_no} cancelled.`); ADM.orders();
+};
+document.addEventListener('input', e => { const t = e.target; if (!t.dataset || t.dataset.ordQ == null || !A.ordEdit) return; A.ordEdit.lines[Number(t.dataset.ordQ)].qty = Math.max(0, Math.min(50, parseInt(t.value, 10) || 0)); $('#ord-total').textContent = pm(ordTotal()); });
+document.addEventListener('change', async e => {
+  const t = e.target; if (!t.dataset || t.dataset.change !== 'ord-status') return;
+  const { error } = await sb.from('orders').update({ status: t.value }).eq('id', t.dataset.id);
+  if (error) { toast(errText(error), 'error'); return ADM.orders(); }
+  toast('Order status updated.');
+});
+UPD_FORMS['ord-amend'] = async f => {
+  const err = $('[data-err]', f), why = f.elements.why.value.trim(), { o } = A.ordEdit;
+  if (why.length < 3) { err.textContent = 'Please give the reason for this change.'; f.elements.why.focus(); return; }
+  const items = A.ordEdit.lines.filter(l => Number(l.qty) > 0).map(l => ({ id: l.id, name: l.name, price: Number(l.price) || 0, qty: Number(l.qty) }));
+  if (!items.length && !(o.requests || []).length) { err.textContent = 'An order needs at least one dish. To stop the whole order, ask a Super Administrator to cancel it.'; return; }
+  const total = items.reduce((a, l) => a + l.qty * l.price, 0);
+  const lg = await sb.rpc('log_change', { p_entity: 'order', p_id: o.id, p_kind: 'amend', p_reason: why, p_details: `Before: ${orderLines(o) || 'nothing'} (${pm(o.total)})\nAfter: ${items.map(i => `${i.qty} x ${i.name}`).join(', ')} (${pm(total)})` });
+  if (lg.error) { err.textContent = errText(lg.error); return; }
+  const { error } = await sb.from('orders').update({ items, total }).eq('id', o.id);
+  if (error) { err.textContent = errText(error); return; }
+  closeModal(); toast(`Order ${o.order_no} amended.`); ADM.orders();
+};
+
+/* Dashboard: check-outs due, new website bookings (bouncing until seen), alerts on/off */
+async function dashAlerts() {
+  const el = $('#dash-alerts'); if (!el || !can(OPS)) return;
+  const t = todayISO();
+  const [co, nb] = await Promise.all([
+    sb.from('bookings').select('id,reference,customer_name,end_date,room_id,checked_in_at,checked_out_at,status').not('checked_in_at', 'is', null).is('checked_out_at', null).lte('end_date', t).in('status', ['confirmed', 'completed', 'pending']).order('end_date'),
+    sb.from('bookings').select('id,reference,customer_name,booking_date,end_date,start_time,room_id,status,source,created_at,services(name)').eq('source', 'website').gt('created_at', seenAt()).order('created_at', { ascending: false }).limit(20)]);
+  const due = co.data || [], fresh = nb.data || [];
+  const perm = 'Notification' in window ? Notification.permission : 'denied';
+  el.innerHTML = String(html`${due.length ? html`<div class="card pad due-card" role="alert"><div class="row between"><h2 class="h-sm" style="margin:0">${icon('clock')} Check-outs: ${due.length}</h2><a class="btn xs" href="#/admin/reception">Open Reception</a></div><ul class="list-plain">${due.map(b => html`<li class="due-out"><div>${pill('bad', dueOut(b) || 'Check-out')} <button class="linkbtn" data-act="file-open" data-id="${b.id}"><b>${b.customer_name}</b></button>${roomName(b) ? `, ${roomName(b)}` : ''}<br><span class="small">Due out ${fmtDay(b.end_date)}${set('checkout_time') ? ` by ${set('checkout_time')}` : ''}, ${b.reference}</span></div><button class="btn xs" data-act="rx-checkout" data-id="${b.id}">Check out</button></li>`)}</ul></div>` : ''}
+    ${fresh.length ? html`<div class="card pad new-card bounce"><div class="row between"><h2 class="h-sm" style="margin:0">${icon('calendar')} New website bookings: ${fresh.length}</h2><button class="btn xs ghost" data-act="bk-seen">Mark all as seen</button></div><ul class="list-plain">${fresh.map(b => html`<li><div><button class="linkbtn" data-act="file-open" data-id="${b.id}"><b>${b.customer_name}</b></button>, ${b.services?.name}${roomName(b) ? `, ${roomName(b)}` : ''}<br><span class="muted small">${fmtDay(b.booking_date)}${b.end_date ? ` to ${fmtDay(b.end_date)}` : ''}, booked ${fmtDT(b.created_at)}, <span class="mono">${b.reference}</span></span></div>${pill(b.status, STATUS[b.status])}</li>`)}</ul></div>` : ''}
+    ${perm === 'default' ? html`<p class="small muted" style="margin:0 0 12px"><button class="btn xs ghost" data-act="alerts-on">${icon('megaphone')} Turn on booking alerts on this device</button> A sound and a pop-up when a website booking or enquiry arrives, while the portal is open.</p>` : ''}`);
+}
+UPD_ACT['bk-seen'] = () => { try { localStorage.setItem(seenKey, new Date().toISOString()); } catch {} toast('Marked as seen.'); A.counts.newbk = 0; refreshCounts(); const sec = location.hash.split('/')[2] || 'dashboard'; if (sec === 'bookings') redrawBookings(); else dashAlerts(); };
+UPD_ACT['alerts-on'] = async () => { try { const p = await Notification.requestPermission(); toast(p === 'granted' ? 'Booking alerts are on for this device.' : 'Alerts were not allowed. You will still see new bookings on the dashboard.'); } catch {} Alerts.chime(); dashAlerts(); };
+SECTIONS.find(s => s.k === 'bookings').c = 'newbk';
+/* Live alerts: every 30 seconds while the portal is open, look for new website bookings and enquiries */
+const Alerts = (() => {
+  let timer = 0, last = '', ctx = null;
+  function chime() {
+    try { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); const t = ctx.currentTime;
+      [880, 1175, 1568].forEach((f, i) => { const o = ctx.createOscillator(), g = ctx.createGain(), s = t + i * .16; o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(.22, s + .02); g.gain.exponentialRampToValueAtTime(.0001, s + .6); o.connect(g).connect(ctx.destination); o.start(s); o.stop(s + .65); });
+    } catch {}
+  }
+  function notify(title, body) { try { if ('Notification' in window && Notification.permission === 'granted') { const n = new Notification(title, { body, tag: 'gb-' + Date.now() }); n.onclick = () => { window.focus(); location.hash = '#/admin'; n.close(); }; } } catch {} }
+  async function check() {
+    if (!A.staff || !can(OPS)) return stop();
+    const [b, e] = await Promise.all([sb.from('bookings').select('id,reference,customer_name,booking_date,created_at,room_id,services(name)').eq('source', 'website').gt('created_at', last).order('created_at'),
+      sb.from('enquiries').select('id,name,subject,created_at').gt('created_at', last).order('created_at')]);
+    const nb = b.data || [], ne = e.data || [];
+    [...nb, ...ne].forEach(x => { if (x.created_at > last) last = x.created_at; });
+    if (!nb.length && !ne.length) return;
+    chime();
+    nb.forEach(x => { const msg = `${x.customer_name}, ${x.services?.name || 'booking'} on ${fmtDay(x.booking_date)}${roomName(x) ? `, ${roomName(x)}` : ''} (${x.reference})`; toast('New booking: ' + msg, 'ok', 9000); notify('New booking', msg); });
+    ne.forEach(x => { const msg = `${x.name}${x.subject ? ': ' + x.subject : ''}`; toast('New enquiry: ' + msg, 'ok', 9000); notify('New enquiry', msg); });
+    refreshCounts();
+    const sec = location.hash.split('/')[2] || 'dashboard';
+    if (sec === 'dashboard' && !modal.open) ADM.dashboard(); else if (sec === 'dashboard') dashAlerts();
+  }
+  async function start() {
+    if (timer || !can(OPS)) return;
+    const { data } = await sb.from('bookings').select('created_at').order('created_at', { ascending: false }).limit(1);
+    const { data: en } = await sb.from('enquiries').select('created_at').order('created_at', { ascending: false }).limit(1);
+    last = [data?.[0]?.created_at, en?.[0]?.created_at, new Date(Date.now() - 60000).toISOString()].filter(Boolean).sort().pop();
+    timer = setInterval(() => { if (!document.hidden || ('Notification' in window && Notification.permission === 'granted')) check().catch(() => {}); }, 30000);
+  }
+  function stop() { clearInterval(timer); timer = 0; }
+  return { start, stop, chime };
+})();
+
 /* ================= Events ================= */
 const ACT = {
   'nav-toggle': b => { const n = $('#nav-links'); const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', tf(o)); b.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); },
@@ -3838,7 +4231,7 @@ const ACT = {
   'b-back': () => {
     B.errors = {};
     if (B.step === 2 && B.cart.length) { B.queue.unshift(B.sid); Object.assign(B, B.cart.pop(), { month: null, avail: {}, availKey: '' }); }
-    else if (B.step === 2) { B.picks = [B.sid, ...B.queue].filter(Boolean); Object.assign(B, { queue: [], sid: null, pid: null, date: null, end: null, time: '', month: null, avail: {}, availKey: '', step: 1 }); }
+    else if (B.step === 2) { B.picks = [B.sid, ...B.queue].filter(Boolean); Object.assign(B, { queue: [], sid: null, pid: null, date: null, end: null, time: '', etime: '', room: null, month: null, avail: {}, availKey: '', step: 1 }); }
     else B.step--;
     redrawStep(); focusStep();
   },
@@ -3856,7 +4249,7 @@ const ACT = {
   },
   'b-new': () => { resetBooking(); location.hash = '#/book'; render(); },
   /* admin */
-  'logout': async () => { await sb.auth.signOut(); A.staff = null; location.hash = '#/admin'; render(); },
+  'logout': async () => { Alerts.stop(); await sb.auth.signOut(); A.staff = null; location.hash = '#/admin'; render(); },
   'forgot': async () => {
     const email = $('#l-e')?.value.trim(), err = $('form[data-form=login] [data-err]');
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email || '')) { err.textContent = 'Type your email above first, then choose "Forgot password?".'; $('#l-e').focus(); return; }
@@ -3918,10 +4311,10 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#nav-links')?.classList.contains('open')) { $('#nav-links').classList.remove('open'); const mb = $('.menu-btn'); mb?.setAttribute('aria-expanded', 'false'); mb?.setAttribute('aria-label', 'Open menu'); mb?.focus(); } });
 
-const curItem = () => ({ sid: B.sid, pid: B.pid, date: B.date, end: B.end, time: B.time, guests: B.guests });
+const curItem = () => ({ sid: B.sid, pid: B.pid, date: B.date, end: B.end, time: B.time, etime: B.etime, room: B.room, guests: B.guests });
 function nextInQueue() {
   const prevDate = B.date, prevGuests = B.guests, s = svcById(B.queue[0]);
-  Object.assign(B, { sid: B.queue.shift(), pid: null, date: prevDate && prevDate >= todayISO() ? prevDate : null, end: null, time: '', guests: s && Number(prevGuests) <= s.max_guests ? prevGuests : '', month: null, avail: {}, availKey: '', errors: {} });
+  Object.assign(B, { sid: B.queue.shift(), pid: null, date: prevDate && prevDate >= todayISO() ? prevDate : null, end: null, time: '', etime: '', room: null, guests: s && Number(prevGuests) <= s.max_guests ? prevGuests : '', month: null, avail: {}, availKey: '', errors: {} });
 }
 function loginGuard() {
   try { const g = JSON.parse(localStorage.getItem('gb_login') || 'null'); if (g && Date.now() - (g.at || 0) < 864e5) return { fails: g.fails | 0, locks: g.locks | 0, until: +g.until || 0 }; } catch {}
@@ -3976,8 +4369,18 @@ const FORMS = {
     const prevB = id ? A.bookings.find(x => x.id === id) : null;
     if (o.room_id && (!prevB || prevB.room_id !== o.room_id || prevB.booking_date !== o.booking_date || prevB.end_date !== o.end_date) && !(await roomFree(o.room_id, o.booking_date, o.end_date, id))) return;
     if (o.total_amount != null && (!prevB || Number(prevB.total_amount) !== o.total_amount) && (!prevB || (prevB.items || []).length <= 1)) o.items = [{ desc: estDesc(o), qty: 1, price: o.total_amount }];
-    const prev = id ? A.bookings.find(x => x.id === id) : null;
+    const prev = id ? A.bookings.find(x => x.id === id) || (A.file && A.file.b.id === id ? A.file.b : null) : null;
     if (!(await availabilityWarning(o, prev))) return;
+    if (id) {
+      const why = (f.elements.change_reason?.value || '').trim();
+      if (why.length < 3) { err.textContent = 'Please give the reason for this change.'; f.elements.change_reason?.focus(); return; }
+      const same = (a, z) => String(a ?? '') === String(z ?? '') || (a != null && z != null && a !== '' && z !== '' && !isNaN(a) && !isNaN(z) && Number(a) === Number(z));
+      const show = (k, x) => k.endsWith('_id') ? (k === 'service_id' ? svcName(x) : k === 'room_id' ? (roomName({ room_id: x }) || 'none') : k === 'package_id' ? ((A.packages.find(p => p.id === x) || {}).name || 'none') : x) : x ?? '';
+      const diff = prev ? Object.keys(o).filter(k => k !== 'items' && !same(k.endsWith('time') && prev[k] ? String(prev[k]).slice(0, 5) : prev[k], o[k])).map(k => `${k.replace(/_id$/, '').replace(/_/g, ' ')}: ${show(k, prev[k])} to ${show(k, o[k])}`).join('\n') : '';
+      const cancel = o.status === 'cancelled' && (!prev || prev.status !== 'cancelled');
+      const lg = await sb.rpc('log_change', { p_entity: 'booking', p_id: id, p_kind: cancel ? 'cancel' : 'amend', p_reason: why, p_details: diff.slice(0, 3900) });
+      if (lg.error) { err.textContent = errText(lg.error); return; }
+    }
     const { data, error } = id ? await sb.from('bookings').update(o).eq('id', id).select('*, services(name)').single() : await sb.from('bookings').insert(o).select('*, services(name)').single();
     if (error) { if (modal.open) err.textContent = errText(error); else toast(errText(error), 'error'); return; }
     closeModal(); toast(id ? 'Booking updated.' : `Booking ${data.reference} added.`);
@@ -3993,7 +4396,12 @@ const FORMS = {
     const o = collect(E.fields, f);
     if (o.image_url && !safeUrl(o.image_url)) { err.textContent = 'Image links must start with https://'; return; }
     if (k === 'ads' && o.cta_link && !safeLink(o.cta_link)) { err.textContent = 'The button link must start with #/ or https://'; return; }
-    if (k === 'services') { if (o.time_slots && !o.time_slots.split(',').every(t => /^[0-2]\d:[0-5]\d$/.test(t.trim()))) { err.textContent = 'Start times must look like 09:00,12:00'; return; } o.time_slots = o.time_slots.split(',').map(t => t.trim()).filter(Boolean).join(','); }
+    if (k === 'services') {
+      o.time_slots = String(o.time_slots || '').replace(/\s/g, '');
+      if (o.time_range) { if (!/^[0-2]\d:[0-5]\d-[0-2]\d:[0-5]\d$/.test(o.time_slots) || o.time_slots.split('-')[1] <= o.time_slots.split('-')[0]) { err.textContent = 'For a start and end time, write the opening hours like 11:00-22:30.'; return; } }
+      else { if (o.time_slots && !o.time_slots.split(',').every(t => /^[0-2]\d:[0-5]\d$/.test(t))) { err.textContent = 'Start times must look like 09:00,12:00'; return; } o.time_slots = o.time_slots.split(',').filter(Boolean).join(','); }
+    }
+    if (o.images) { const badImg = o.images.find(u => !safeUrl(u)); if (badImg) { err.textContent = 'Every photo link must start with https://'; return; } }
     const btn = $('button[type=submit]', f); btn.disabled = true;
     const { error } = id ? await sb.from(E.table).update(o).eq('id', id) : await sb.from(E.table).insert(o);
     btn.disabled = false;
@@ -4030,7 +4438,7 @@ const FORMS = {
     closeModal(); toast('Password updated. Share it privately with the staff member.');
   }
 };
-Object.assign(ACT, RX_ACT, MORE_ACT, PUB_ACT, FIN_ACT, GUEST_ACT, OPS_ACT, FB_ACT); Object.assign(FORMS, RX_FORMS, MORE_FORMS, FIN_FORMS, GUEST_FORMS, OPS_FORMS, FB_FORMS, MENU_FORMS);
+Object.assign(ACT, RX_ACT, MORE_ACT, PUB_ACT, FIN_ACT, GUEST_ACT, OPS_ACT, FB_ACT, UPD_ACT); Object.assign(FORMS, RX_FORMS, MORE_FORMS, FIN_FORMS, GUEST_FORMS, OPS_FORMS, FB_FORMS, MENU_FORMS, UPD_FORMS);
 document.addEventListener('submit', e => {
   const f = e.target.closest('form[data-form]'); if (!f) return; e.preventDefault();
   const m = f.querySelector('[data-method]'), mm = f.querySelector('[name="mm_provider"]');
@@ -4044,7 +4452,7 @@ const redrawCrud = debounce((k, q) => { const b = $('#crud-body'); if (b) b.inne
 const redrawBk = debounce(redrawBookings, 150);
 document.addEventListener('input', e => {
   const t = e.target;
-  if (t.dataset.b) { B[t.dataset.b] = t.type === 'checkbox' ? t.checked : t.value; if (B.errors[t.dataset.b]) { delete B.errors[t.dataset.b]; t.removeAttribute('aria-invalid'); $('#err-' + t.dataset.b)?.remove(); } if (t.dataset.b === 'guests') $('#bsum').innerHTML = String(bookSummary()); }
+  if (t.dataset.b) { B[t.dataset.b] = t.type === 'checkbox' ? t.checked : t.value; if (B.errors[t.dataset.b]) { delete B.errors[t.dataset.b]; t.removeAttribute('aria-invalid'); $('#err-' + t.dataset.b)?.remove(); } if (t.dataset.b === 'guests') $('#bsum').innerHTML = String(bookSummary()); if (t.dataset.redraw) { if (B.time && B.etime && B.etime <= B.time) B.etime = ''; const fid = t.id; delete B.errors.time; redrawStep(); document.getElementById(fid)?.focus(); } }
   if (t.dataset.bf) { A.bf[t.dataset.bf] = t.value; redrawBk(); }
   if (t.hasAttribute('data-cust-q')) redrawCust(t.value);
   if (t.hasAttribute('data-menu-q')) menuSearch(t.value);
@@ -4164,9 +4572,9 @@ const Season = (() => {
   }
   // Greeting strip in the announcement bar. A staff announcement always wins. Text: setting xmas_greeting (empty hides it).
   function greet() {
-    const a = $('#announce'); if (!a || set('announcement')) return;
+    const a = $('#announce'); if (!a || annOn()) return;
     let closed = false; try { closed = sessionStorage.getItem('xm-greet-closed') === '1'; } catch {}
-    const msg = String(set('xmas_greeting', "Season's greetings from " + set('short_name', 'Grand Bay Resort') + '!') || '').trim();
+    const msg = String(set('xmas_greeting', "Season's greetings from " + set('short_name', 'Grand Bay Botanical Gardens & Resort (Pty) Ltd') + '!') || '').trim();
     if (closed || !msg) return;
     a.textContent = ''; a.classList.add('xm-greet'); a.hidden = false;
     const t = document.createElement('span'); t.textContent = msg;
@@ -4174,7 +4582,7 @@ const Season = (() => {
     x.addEventListener('click', () => { ungreet(); try { sessionStorage.setItem('xm-greet-closed', '1'); } catch {} });
     a.append(t, x);
   }
-  function ungreet() { const a = $('#announce'); if (a && a.classList.contains('xm-greet')) { a.classList.remove('xm-greet'); if (!set('announcement')) { a.hidden = true; a.textContent = ''; } } }
+  function ungreet() { const a = $('#announce'); if (a && a.classList.contains('xm-greet') && !annOn()) { a.classList.remove('xm-greet'); a.hidden = true; a.textContent = ''; } }
   function build(mode) {
     off(); cur = mode;
     box = document.createElement('div'); box.className = 'season'; box.setAttribute('aria-label', mode === 'xmas' ? 'Christmas decorations' : 'New Year greeting');
@@ -4191,7 +4599,7 @@ const Season = (() => {
       if (c) {
         const fill = s => String(s).split('{year}').join(String(y));
         c.querySelector('.ny-t').textContent = fill(set('newyear_title', 'Happy New Year {year}!'));
-        c.querySelector('.ny-m').textContent = fill(set('newyear_message', 'Thank you for celebrating with us. We look forward to welcoming you to ' + set('short_name', 'Grand Bay Resort') + ' in {year}.'));
+        c.querySelector('.ny-m').textContent = fill(set('newyear_message', 'Thank you for celebrating with us. We look forward to welcoming you to ' + set('short_name', 'Grand Bay Botanical Gardens & Resort (Pty) Ltd') + ' in {year}.'));
         c.querySelector('.ny-x').addEventListener('click', () => { c.remove(); try { sessionStorage.setItem(key, '1'); } catch {} });
       }
     }
@@ -4208,7 +4616,7 @@ const Season = (() => {
     const mode = which();
     if (!mode) { if (cur) off(); return; }
     if (mode !== cur || !box?.isConnected) build(mode);
-    $('#announce')?.classList.remove('xm-greet');
+    if (!annOn()) $('#announce')?.classList.remove('xm-greet');
     if (mode === 'xmas') { lights(); greet(); }
     box.classList.toggle('hide-m', pg === 'book');
   }
@@ -4284,7 +4692,7 @@ async function render() {
   const r = parseHash(); if (!r) return;
   const { path, q } = r;
   if (path[0] === 'staff') { history.replaceState(null, '', '#/admin' + (path[1] ? '/' + path[1] : '')); path[0] = 'admin'; }
-  if (path[0] === 'admin') { clearInterval(heroTimer); Season.off(); if (modal.open) closeModal(); if (!S.settings.business_name) await loadSettings().catch(() => {}); renderAdmin(path[1]); return; }
+  if (path[0] === 'admin') { clearInterval(heroTimer); rotTimers.forEach(clearInterval); rotTimers = []; Season.off(); if (modal.open) closeModal(); if (!S.settings.business_name) await loadSettings().catch(() => {}); renderAdmin(path[1]); return; }
   renderToken++;
   if (!S.loaded) { publicReady ||= loadPublic(); try { await publicReady; } catch (e) { publicReady = null; $('#main').innerHTML = String(html`<div class="wrap" style="padding:120px 16px"><div class="empty">${icon('ban')}<p>We could not load the website right now. Please check your connection.</p><button class="btn sm" data-act="reload">Try again</button></div></div>`); ACT.reload = () => location.reload(); return; } }
   if (modal.open && !modal.classList.contains('ad-pop')) closeModal();
@@ -4330,6 +4738,7 @@ async function render() {
   if (pg === 'about') startCollage();
   if (pg === 'book' && B.step === 2) loadAvail();
   if (pg === 'restaurant' && $('.mbook')) menuGo(1);
+  startRotators();
   window.scrollTo(0, 0); onScroll();
   const h1 = $('h1', main); if (h1 && document.activeElement !== document.body) h1.focus({ preventScroll: true });
 }
@@ -4345,7 +4754,7 @@ window.addEventListener('hashchange', render);
       declined: ['Payment declined', 'The bank declined the card payment, so nothing was charged. You can try another card, or use the payment details shown on our website.'],
       cancelled: ['Payment cancelled', 'You cancelled the card payment, so nothing was charged.'],
       pending: ['Payment being confirmed', `We are still waiting for the bank to confirm your payment for booking ${ref}. You will receive your receipt once it is confirmed.`] }[st] || ['Payment not confirmed', 'We could not confirm this payment. Please contact us on WhatsApp with your booking reference, and do not pay twice.'];
-    openModal(msg[0], html`<p>${msg[1]}</p><div class="row end"><a class="btn ghost" href="${waLink(`Hello Grand Bay Resort, about my payment for booking ${ref}.`)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} WhatsApp us</a><button class="btn" data-act="modal-close">Done</button></div>`);
+    openModal(msg[0], html`<p>${msg[1]}</p><div class="row end"><a class="btn ghost" href="${waLink(`Hello ${set('business_name')}, about my payment for booking ${ref}.`)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} WhatsApp us</a><button class="btn" data-act="modal-close">Done</button></div>`);
     return;
   }
   if (qs.get('pp')) {
@@ -4357,7 +4766,7 @@ window.addEventListener('hashchange', render);
     try {
       const resp = await fetch(`${SUPABASE_URL}/functions/v1/create-payment`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY }, body: JSON.stringify({ action: 'capture', provider: 'paypal', order_id: order }) });
       const j = await resp.json().catch(() => ({}));
-      openModal(j.ok ? 'Payment received' : 'Payment not completed', j.ok ? html`<p>Thank you. We received ${moneyP(j.amount)} for booking <b>${j.reference}</b>${j.receipt ? html`, receipt <b>${j.receipt}</b>` : ''}.</p><div class="row end"><button class="btn" data-act="modal-close">Done</button></div>` : html`<p>${j.error || j.message || 'PayPal did not complete the payment.'}</p><div class="row end"><a class="btn wa" href="${waLink('Hello Grand Bay Resort, I tried to pay with PayPal and need help.')}" target="_blank" rel="noopener noreferrer">Ask us on WhatsApp</a><button class="btn ghost" data-act="modal-close">Close</button></div>`);
+      openModal(j.ok ? 'Payment received' : 'Payment not completed', j.ok ? html`<p>Thank you. We received ${moneyP(j.amount)} for booking <b>${j.reference}</b>${j.receipt ? html`, receipt <b>${j.receipt}</b>` : ''}.</p><div class="row end"><button class="btn" data-act="modal-close">Done</button></div>` : html`<p>${j.error || j.message || 'PayPal did not complete the payment.'}</p><div class="row end"><a class="btn wa" href="${waLink(`Hello ${set('business_name')}, I tried to pay with PayPal and need help.`)}" target="_blank" rel="noopener noreferrer">Ask us on WhatsApp</a><button class="btn ghost" data-act="modal-close">Close</button></div>`);
     } catch { toast('We could not confirm the payment. Please contact us.', 'error'); }
     return;
   }
