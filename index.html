@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-1a9uYTR6ZfieHIjlUG7PoCrJUb00cAINP7JVcGldwOg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-Uwiom/TAF+Lt5zd5FBwhzQSHiXBOT1BxkpS4O0skX+8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -2561,10 +2561,10 @@ function notifyText(b, status) {
 function notifyModal(b, status, custom) {
   const msg = custom || notifyText(b, status);
   const wa = digits(b.phone) ? `${waUrl(digits(b.phone), msg)}` : '';
-  const mail = b.email ? `mailto:${encodeURIComponent(b.email)}?subject=${encodeURIComponent(`Your booking ${b.reference}`)}&body=${encodeURIComponent(msg)}` : '';
+  const mail = !!b.email;
   openModal('Let the customer know', html`<p class="muted">Booking <b class="mono">${b.reference}</b> is now ${pill(status, STATUS[status])}. Send this message:</p>
     <textarea readonly rows="4" style="margin-bottom:16px">${msg}</textarea>
-    <div class="row end">${mail ? html`<a class="btn ghost" href="${raw(esc(mail))}">${icon('mail')} Email</a>` : ''}${wa ? html`<a class="btn wa" href="${wa}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} WhatsApp</a>` : ''}<button class="btn ghost" data-act="modal-close">Skip</button></div>`);
+    <div class="row end">${mail ? html`<button type="button" class="btn ghost" data-act="mail-compose" data-to="${b.email}" data-subject="Your booking ${b.reference}" data-text="${msg}">${icon('mail')} Email</button>` : ''}${wa ? html`<a class="btn wa" href="${wa}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} WhatsApp</a>` : ''}<button class="btn ghost" data-act="modal-close">Skip</button></div>`);
 }
 
 const ADM = {};
@@ -3203,7 +3203,7 @@ const RX_ACT = {
   'cal-day': b => dayModal(b.dataset.d),
   'enq-reply': async b => {
     const e = A.rows.enquiries.find(x => x.id === b.dataset.id), href = b.getAttribute('href');
-    if (href) { if (href.startsWith('mailto:')) location.href = href; else if (href.startsWith('https://web.whatsapp.com/')) waChoose(href); else window.open(href, '_blank', 'noopener'); }
+    if (href) { if (href.startsWith('mailto:')) { const u = new URL(href); composeEmail(decodeURIComponent(u.pathname), u.searchParams.get('subject') || '', u.searchParams.get('body') || ''); } else if (href.startsWith('https://web.whatsapp.com/')) waChoose(href); else window.open(href, '_blank', 'noopener'); }
     if (e && !e.responded_at) {
       const patch = { responded_at: new Date().toISOString(), responded_via: b.dataset.via, responded_by: staffName() };
       if (e.status === 'new') patch.status = 'in_progress';
@@ -3563,7 +3563,7 @@ function preqMsg(f) { const m = f.elements.message; if (m.dataset.edited === '1'
 function sendPreq(r, b, channel) {
   const msg = r.message || preqText(b, r.amount, r.due_date);
   if ((channel === 'whatsapp' || channel === 'both') && digits(b.phone)) waOpen(digits(b.phone), msg);
-  if ((channel === 'email' || channel === 'both') && b.email) location.href = `mailto:${encodeURIComponent(b.email)}?subject=${encodeURIComponent(`Payment request ${r.request_no} for booking ${b.reference}`)}&body=${encodeURIComponent(msg)}`;
+  if ((channel === 'email' || channel === 'both') && b.email) composeEmail(b.email, `Payment request ${r.request_no} for booking ${b.reference}`, msg);
   if (channel === 'print') printPreq(r, b);
 }
 function printPreq(r, b) {
@@ -3825,7 +3825,7 @@ function welcomeText(b) {
   return `Hello ${firstName(b.customer_name)}, welcome to ${set('business_name')}! Your booking ${b.reference} for ${svc} on ${fmtDate(b.booking_date)}${b.start_time ? ' at ' + String(b.start_time).slice(0, 5) : ''} is confirmed.${stay ? ` Check-in is from ${set('checkin_time', '14:00')} and check-out is by ${set('checkout_time', '10:00')}.` : ''} ${set('welcome_note')} We look forward to welcoming you.`;
 }
 function sendText(b, ch, subject, text) {
-  if (ch === 'email') { if (!b.email) { toast('There is no email address on this booking.', 'error'); return; } location.href = `mailto:${encodeURIComponent(b.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`; }
+  if (ch === 'email') { if (!b.email) { toast('There is no email address on this booking.', 'error'); return; } composeEmail(b.email, subject, text); }
   else { if (!digits(b.phone)) { toast('There is no mobile number on this booking.', 'error'); return; } waOpen(digits(b.phone), text); }
 }
 async function ensureInvoiceNo() {
@@ -4114,6 +4114,26 @@ UPD_ACT['b-room'] = b => {
   if (id) toast(`${roomById(id)?.name} selected.`);
 };
 UPD_ACT['rv-open'] = () => reviewForm();
+/* Email from the resort's own address (bookings@grandbayresortbw.com via Resend). Staff can edit before sending. */
+function composeEmail(to, subject, text) {
+  openModal('Send email', html`<form data-form="mail-send" novalidate><p class="muted small" style="margin-top:0">Sent from ${set('business_name', 'Grand Bay')} &lt;bookings@grandbayresortbw.com&gt;. Replies come to the resort inbox.</p>
+    <div class="field"><label for="ml-to">To<span class="req" aria-hidden="true">*</span></label><input id="ml-to" name="to" type="email" maxlength="200" required value="${to || ''}"></div>
+    <div class="field"><label for="ml-s">Subject<span class="req" aria-hidden="true">*</span></label><input id="ml-s" name="subject" maxlength="200" required value="${subject || ''}"></div>
+    <div class="field"><label for="ml-m">Message<span class="req" aria-hidden="true">*</span></label><textarea id="ml-m" name="text" rows="10" maxlength="8000" required>${text || ''}</textarea></div>
+    <p class="err" data-err role="alert"></p><div class="row end"><button type="button" class="btn ghost" data-act="modal-close">Cancel</button><button class="btn" type="submit">${icon('mail')} Send email</button></div></form>`, { cls: 'wide' });
+}
+UPD_ACT['mail-compose'] = b => composeEmail(b.dataset.to, b.dataset.subject, b.dataset.text);
+UPD_FORMS['mail-send'] = async f => {
+  const v = Object.fromEntries(new FormData(f)), err = $('[data-err]', f), btn = $('button[type=submit]', f);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(v.to || '').trim())) { err.textContent = 'Enter a valid email address.'; f.elements.to.focus(); return; }
+  if (!String(v.subject || '').trim() || !String(v.text || '').trim()) { err.textContent = 'Write a subject and a message.'; return; }
+  btn.disabled = true; btn.textContent = 'Sending';
+  const { data, error } = await sb.functions.invoke('send-email', { body: { to: String(v.to).trim(), subject: v.subject, text: v.text } });
+  let msg = data && data.error; if (error) { try { msg = (await error.context.json()).error; } catch { msg = errText(error); } }
+  if (msg === 'not_configured') { closeModal(); toast('Email sending is not set up yet, so your mail app was opened instead.', 'error', 7000); location.href = `mailto:${encodeURIComponent(v.to)}?subject=${encodeURIComponent(v.subject)}&body=${encodeURIComponent(v.text)}`; return; }
+  if (msg || !data || !data.sent) { btn.disabled = false; btn.textContent = 'Send email'; err.textContent = msg || 'The email could not be sent. Please try again.'; return; }
+  closeModal(); toast(`Email sent to ${v.to}.`);
+};
 /* Remove a photo from a form; the item keeps an empty photo space until a new one is added. */
 UPD_ACT['img-clear'] = b => { const fm = b.closest('form'), inp = fm?.elements[b.dataset.k]; if (!inp) return; inp.value = ''; b.closest('.field')?.querySelector('img.thumb')?.remove(); toast('Photo removed. Press Save to keep the change.'); };
 UPD_ACT['img-rm'] = b => { const fm = b.closest('form'), ta = fm?.elements[b.dataset.k]; if (!ta) return; ta.value = ta.value.split(/\r?\n/).filter(x => x.trim() && x.trim() !== b.dataset.u).join('\n'); b.closest('.thumb-w')?.remove(); toast('Photo removed. Press Save to keep the change.'); };
@@ -4147,7 +4167,7 @@ UPD_FORMS['rv-back'] = async f => {
   if (note.length < 3) { err.textContent = 'Write a short note for the guest.'; return; }
   closeModal(); await UPD_ACT['rv-set']({ dataset: { s: 'returned', id: r.id } }, note);
   const msg = `Hello ${r.author}, thank you for your review of ${set('business_name', 'Grand Bay Botanical Gardens & Resort')}. Before we publish it: ${note}`;
-  if (/@/.test(r.contact)) location.href = `mailto:${encodeURIComponent(r.contact)}?subject=${encodeURIComponent('Your review')}&body=${encodeURIComponent(msg)}`;
+  if (/@/.test(r.contact)) composeEmail(r.contact, 'Your review', msg);
   else if (digits(r.contact).length >= 7) waOpen(normPhone(r.contact) || digits(r.contact), msg);
 };
 UPD_ACT['modal-go-ext'] = b => { window.open(b.href, '_blank', 'noopener'); closeModal(); };
