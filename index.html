@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-hlJTlBNQzrtLCFzn0nYBeQtdKhG6GW0uFjIFFx2LAOw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-1a9uYTR6ZfieHIjlUG7PoCrJUb00cAINP7JVcGldwOg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -4128,7 +4128,7 @@ ADM.testimonials = async () => {
     <div class="chips" style="margin-bottom:14px">${[['pending', `Waiting (${n('pending')})`], ['approved', `Approved (${n('approved')})`], ['returned', `Sent back (${n('returned')})`], ['rejected', `Rejected (${n('rejected')})`], ['all', `All (${data.length})`]].map(([k, l]) => html`<button class="chip-btn" data-act="rv-filter" data-f="${k}" aria-pressed="${tf(f === k)}">${l}</button>`)}</div>
     ${list.length ? html`<div class="stack">${list.map(r => html`<article class="card pad"><div class="row between"><div><span class="fb-stars" aria-label="${r.rating} out of 5">${starsTxt(r.rating || 5)}</span> <b>${r.author}</b>${r.context ? html` <span class="muted small">${r.context}</span>` : ''}<br><span class="faint small">${r.source === 'website' ? 'From the website' : 'Guest feedback'}, ${fmtDT(r.created_at)}${r.contact ? html`, contact: ${r.contact}` : ''}</span></div>${pill(RV_ST[r.status][0], RV_ST[r.status][1])}</div>
       <p style="white-space:pre-line;margin:10px 0">${r.quote}</p>${r.staff_note ? html`<p class="small muted">Note: ${r.staff_note}${r.reviewed_by ? ` (${r.reviewed_by}, ${fmtDT(r.reviewed_at)})` : ''}</p>` : ''}
-      <div class="row">${r.status !== 'approved' ? html`<button class="btn xs" data-act="rv-set" data-id="${r.id}" data-s="approved">Approve and publish</button>` : ''}${r.status !== 'rejected' ? html`<button class="btn xs ghost" data-act="rv-set" data-id="${r.id}" data-s="rejected">Reject</button>` : ''}<button class="btn xs ghost" data-act="rv-back" data-id="${r.id}">Send back</button>${can(['super_admin']) ? html`<button class="icon-btn" style="width:32px;height:32px" data-act="crud-del" data-key="testimonials" data-id="${r.id}" aria-label="Delete review">${icon('trash')}</button>` : ''}</div></article>`)}</div>` : html`<div class="empty">${icon('star')}<p>No reviews here.</p></div>`}`);
+      <div class="row">${r.status !== 'approved' ? html`<button class="btn xs" data-act="rv-set" data-id="${r.id}" data-s="approved">Approve and publish</button>` : ''}${r.status !== 'rejected' ? html`<button class="btn xs ghost" data-act="rv-set" data-id="${r.id}" data-s="rejected">Reject</button>` : ''}<button class="btn xs ghost" data-act="rv-back" data-id="${r.id}">Send back</button>${can(MKT) ? html`<button class="btn xs ghost" data-act="crud-del" data-key="testimonials" data-id="${r.id}">${icon('trash')} Delete</button>` : ''}</div></article>`)}</div>` : html`<div class="empty">${icon('star')}<p>No reviews here.</p></div>`}`);
 };
 UPD_ACT['rv-filter'] = b => { A.rvf = b.dataset.f; ADM.testimonials(); };
 UPD_ACT['rv-set'] = async (b, note = '') => {
@@ -4412,7 +4412,7 @@ function focusStep() { const h = $('#step h2'); if (!h) return; h.setAttribute('
 async function afterContentChange(k) {
   if (['services', 'packages'].includes(k)) await loadAdminCatalogue();
   if (k === 'rooms') A.rooms = null;
-  await crudSection(k);
+  await (k === 'testimonials' ? ADM.testimonials() : crudSection(k));
   loadPublic().catch(() => {});
 }
 document.addEventListener('click', e => {
