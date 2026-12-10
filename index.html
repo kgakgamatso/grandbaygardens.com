@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-E7RJDG12ZTT7T/hN7e1WO0KCZcu3HACpHmvk/ZTpaX4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-qz+5hBiDGsMkMn76e31IAB10fSPLrxBIU5OPf8PCwe8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -1700,11 +1700,12 @@ async function loadTaken() {
   const el = $('#room-pick'); if (el && B.step === 2) { el.outerHTML = String(roomPicker(svcById(B.sid))); $('#bsum').innerHTML = String(bookSummary()); }
 }
 function rulesBox() {
-  const general = lines('house_rules'), per = [...new Set(allItems().map(c => c.sid))].map(svcById).filter(s => s && svcRules(s).length);
-  if (!general.length && !per.length) return '';
+  /* One combined list: house rules plus each booked experience's rules, each rule shown once. */
+  const seen = new Set(), all = [...lines('house_rules'), ...[...new Set(allItems().map(c => c.sid))].map(svcById).filter(Boolean).flatMap(svcRules)]
+    .filter(x => { const k = String(x).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); if (!k || seen.has(k)) return false; seen.add(k); return true; });
+  if (!all.length) return '';
   return html`<div class="card pad rules" style="margin:18px 0 10px"><h3 class="h-sm">Rules for your visit</h3>
-    ${general.length ? html`<ul class="ticks">${general.map(x => html`<li>${icon('info')}<span>${x}</span></li>`)}</ul>` : ''}
-    ${per.map(s => html`<h4 style="margin:12px 0 4px">${s.name}</h4><ul class="ticks">${svcRules(s).map(x => html`<li>${icon('info')}<span>${x}</span></li>`)}</ul>`)}</div>`;
+    <ul class="ticks">${all.map(x => html`<li>${icon('info')}<span>${x}</span></li>`)}</ul></div>`;
 }
 function calHtml() {
   const s = svcById(B.sid), t = todayISO(), max = addDays(t, 730);
