@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-jM7DR7qcxRnzzlMPqEYDMqEYxHZiR/Orsa45tp+rwgE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-hlJTlBNQzrtLCFzn0nYBeQtdKhG6GW0uFjIFFx2LAOw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -203,7 +203,7 @@ section{padding:clamp(40px,5.5vw,76px) 0}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:1px;font:500 .875rem/1.5 var(--sans);border:1px solid var(--line-2);color:var(--muted);background:var(--paper);white-space:nowrap}
 .pill.confirmed,.pill.instant,.pill.closed,.pill.done,.pill.ok{color:#22603d;border-color:#9cc3a8;background:#eef6f0}
 .pill.pending,.pill.request,.pill.new,.pill.open,.pill.warn{color:#8a5a12;border-color:#e2c48d;background:#fbf3e3}
-.pill.quote,.pill.completed,.pill.in_progress,.pill.info{color:#285e78;border-color:#a9cbdb;background:#eef5f9}
+.pill.quote,.pill.completed,.pill.in_progress,.pill.standby,.pill.reopened,.pill.info{color:#285e78;border-color:#a9cbdb;background:#eef5f9}
 .pill.rejected,.pill.cancelled,.pill.declined,.pill.bad{color:#9b3a30;border-color:#e3b0a9;background:#fbefed}
 
 /* Spa band */
@@ -475,6 +475,8 @@ input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--fore
 @keyframes pageP{from{transform:rotateY(70deg);opacity:.2;transform-origin:right center}to{transform:none;opacity:1}}
 .mi-img{flex:none;padding:0;border:0;background:none;cursor:zoom-in}
 .mi-img img{width:78px;height:78px;object-fit:cover;display:block}
+.mi-empty{width:78px;height:78px;display:block;cursor:default;border:1px dashed var(--line);background:#f6f1e6}
+.specials .mi-empty{width:56px;height:56px}
 .mi-act{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;min-height:34px}
 .mo-q{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
 .mo-q b{min-width:1.4em;text-align:center}
@@ -603,8 +605,10 @@ body.is-admin .field{margin-bottom:12px}
 .mcal .dn{font-size:.875rem;color:var(--muted)}
 .cb{all:unset;box-sizing:border-box;cursor:pointer;display:block;font-size:.875rem;line-height:1.3;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .cb:focus-visible{outline:2px solid var(--brass)}
-.cb.confirmed,.legend-s i.confirmed,.rb td.o-confirmed{background:#d6e8da;color:#1d4d31}
-.cb.pending,.legend-s i.pending,.rb td.o-pending{background:#f4e2bd;color:#6e4810}
+.cb.confirmed,.legend-s i.confirmed,.rb td.o-confirmed{background:#e8a59c;color:#6b140c}
+.cb.pending,.legend-s i.pending,.rb td.o-pending{background:#f3c9a2;color:#6e2f10}
+.rb td.tday{box-shadow:inset 0 0 0 2px var(--sage)}
+.rb th.tday{font-weight:700}
 .cb.completed,.legend-s i.completed,.rb td.o-completed{background:#d7e5ee;color:#23506a}
 .cb.more{color:var(--forest-2);text-decoration:underline}
 .legend-s{display:inline-flex;gap:12px;flex-wrap:wrap;font-size:.875rem;color:var(--muted)}
@@ -930,9 +934,10 @@ tr.due-out td:first-child{border-left:4px solid var(--rose)}
 @keyframes bounceIn{0%{opacity:0;transform:translateY(-26px) scale(.97)}60%{opacity:1;transform:translateY(6px)}80%{transform:translateY(-3px)}100%{transform:none}}
 @keyframes glow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--sky) 40%,transparent)}50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--sky) 0%,transparent)}}
 tr.is-new td{background:#eef6fb}
-.rb td.o-due,.legend-s i.due{background:#f3b8b0!important;color:#7a1f16;outline:2px solid var(--rose);outline-offset:-2px}
+.rb td.o-due,.legend-s i.due{background:#c9463a!important;color:#fff;outline:2px solid #7a1f16;outline-offset:-2px}
 .imgs-field{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}.imgs-field textarea{flex:1;min-width:220px}
 .thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.thumbs .thumb{margin:0}
+.thumb-w{position:relative;display:inline-block}.thumb-x{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#9b3a30;color:#fff;font-size:15px;line-height:20px;cursor:pointer;padding:0}
 .menu-pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:10px}
 .menu-pics figure{margin:0}.menu-pics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}.menu-pics figcaption{margin-top:4px}
 .hist summary{cursor:pointer}
@@ -1065,7 +1070,7 @@ const nights = (a, b) => Math.round((parseISO(b) - parseISO(a)) / 864e5);
 const digits = p => { let d = String(p || '').replace(/\D/g, ''); if (d.length === 8) d = '267' + d; return d; };
 const firstName = n => String(n || '').trim().split(/\s+/)[0] || '';
 const MODE = { instant: 'Instant confirmation', request: 'Request to book', quote: 'Quotation' };
-const STATUS = { pending: 'Pending', confirmed: 'Confirmed', rejected: 'Rejected', cancelled: 'Cancelled', completed: 'Completed' };
+const STATUS = { pending: 'Pending', confirmed: 'Confirmed', standby: 'Standby (waiting list)', rejected: 'Rejected', cancelled: 'Cancelled', completed: 'Completed' };
 const SOURCE = { website: 'Website', phone: 'Phone', walk_in: 'Walk-in', whatsapp: 'WhatsApp', email: 'Email' };
 const ROLE_LABEL = { super_admin: 'Super Administrator', manager: 'Manager', receptionist: 'Receptionist', finance: 'Finance Officer', marketing: 'Marketing Officer' };
 const pill = (k, label) => html`<span class="pill ${k}">${label ?? k}</span>`;
@@ -1080,7 +1085,24 @@ const pairs = k => lines(k).map(l => l.split('|').map(s => s.trim()));
 const priceText = s => s.price_from != null ? `From ${money(s.price_from, s.stay_mode)}${s.price_unit ? ' ' + s.price_unit : ''}` : (s.price_note || 'Price on request');
 const svcById = id => S.services.find(s => s.id === id);
 const svcBySlug = sl => S.services.find(s => s.slug === sl);
-const waLink = (msg, num) => { const d = String(num ?? set('whatsapp')).replace(/\D/g, ''); return d ? `https://wa.me/${d}?text=${encodeURIComponent(msg || set('whatsapp_default'))}` : '#/contact'; };
+/* Computers open WhatsApp Web directly (no app download page); phones open the app. */
+const WA_DESKTOP = !/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+const waUrl = (d, text) => { d = String(d || "").replace(/\D/g, ""); const q = text ? encodeURIComponent(text) : ""; return WA_DESKTOP ? `https://web.whatsapp.com/send?${d ? "phone=" + d + "&" : ""}text=${q}` : `https://wa.me/${d}${q ? "?text=" + q : ""}`; };
+/* On computers, WhatsApp links go straight to whichever WhatsApp the person uses: the desktop app is tried first,
+   and if it does not open within a second, WhatsApp Web opens. The browser remembers what worked for next time. Phones open the app. */
+function waChoose(url) {
+  const u = new URL(url), app = "whatsapp://send?" + u.searchParams.toString();
+  let pref = ""; try { pref = localStorage.getItem("gb_wa") || ""; } catch {}
+  const web = () => { const w = window.open(url, "_blank", "noopener"); if (!w) location.href = url; };
+  if (pref === "web") return web();
+  let opened = false; const onBlur = () => { opened = true; };
+  window.addEventListener("blur", onBlur, { once: true });
+  const l = document.createElement("a"); l.href = app; l.style.display = "none"; document.body.appendChild(l); l.click(); l.remove();
+  setTimeout(() => { window.removeEventListener("blur", onBlur); try { localStorage.setItem("gb_wa", opened || document.hidden ? "app" : "web"); } catch {} if (!opened && !document.hidden) web(); }, 1000);
+}
+function waOpen(d, text) { const u = waUrl(d, text); if (WA_DESKTOP) waChoose(u); else window.open(u, "_blank", "noopener"); }
+document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("a[href^=\"https://web.whatsapp.com/send\"]"); if (!a || a.dataset.act) return; e.preventDefault(); e.stopPropagation(); waChoose(a.href); }, true);
+const waLink = (msg, num) => { const d = String(num ?? set('whatsapp')).replace(/\D/g, ''); return d ? `${waUrl(d, msg || set('whatsapp_default'))}` : '#/contact'; };
 const telHref = p => 'tel:' + String(p).replace(/[^\d+]/g, '');
 const mapsQ = () => encodeURIComponent(set('map_query', set('business_name')));
 
@@ -1144,7 +1166,13 @@ function confirmDialog(msg, ok = 'Confirm', danger = false) {
   });
 }
 const media = (url, alt, ic, eager) => { const u = safeUrl(url); return u ? html`<img src="${u}" alt="${alt}" ${eager ? '' : raw('loading="lazy"')} decoding="async">` : html`<div class="art">${icon(ic)}</div>`; };
-const errText = e => { const m = (e && (e.message || e.error_description || e.error)) || ''; return /abort|timeout|timed out|failed to fetch|networkerror|load failed|network request/i.test(String(m)) ? 'The connection is slow or was lost. Please check your signal and try again.' : (m || 'Something went wrong. Please try again.'); };
+/* After a 'permission denied' (expired login), renew the session quietly; only show the login page when it truly cannot be renewed. */
+let sessionChecking = null;
+function sessionCheck() { return sessionChecking ||= (async () => { try { const { data, error } = await sb.auth.refreshSession(); if (error || !data.session) { toast('Your login has ended. Please sign in again.', 'error', 8000); await sb.auth.signOut({ scope: 'local' }); location.hash = '#/admin'; render(); return; }
+    const me = await sb.rpc('my_staff'); if (me.data && me.data.other_device) replacedHere(); } catch {} finally { setTimeout(() => { sessionChecking = null; }, 5000); } })(); }
+const errText = e => { const m = (e && (e.message || e.error_description || e.error)) || ''; if (/permission denied for (table|function|sequence)|JWT expired|invalid JWT/i.test(String(m)) && location.hash.startsWith('#/admin')) { sessionCheck(); return 'Your login needed renewing, so this was not saved. Please press Save again.'; }
+  if (/ROOM_TAKEN: /.test(String(m))) return String(m).split('ROOM_TAKEN: ')[1];
+  return /abort|timeout|timed out|failed to fetch|networkerror|load failed|network request/i.test(String(m)) ? 'The connection is slow or was lost. Please check your signal and try again.' : (m || 'Something went wrong. Please try again.'); };
 function download(name, text, type = 'text/csv;charset=utf-8') {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([type.startsWith('text/csv') ? '﻿' + text : text], { type }));
@@ -1223,7 +1251,7 @@ function promoOpen(id) {
   const s = svcById(p.service_id), url = promoUrl(p), txt = `${p.title} at ${set('short_name', 'Grand Bay Botanical Gardens & Resort (Pty) Ltd')}: ${p.body}`, img = safeUrl(p.image_url);
   openModal(p.title, html`<div class="promo-full">${img ? html`<img src="${img}" alt="${p.title}">` : ''}<p>${p.body}</p><p class="faint small">${promoWhen(p)}</p>
     <div class="row">${s ? html`<a class="btn sm" href="#/book?service=${s.slug}">Book</a>` : ''}<a class="btn sm ghost" href="${waLink(`Hello ${set('short_name', 'Grand Bay Botanical Gardens & Resort (Pty) Ltd')}, I am interested in: ${p.title}`)}" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></div>
-    <p class="kicker" style="margin:18px 0 8px">Share this special</p><div class="row"><a class="btn sm wa" href="https://wa.me/?text=${encodeURIComponent(txt + ' ' + url)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} WhatsApp</a><a class="btn sm ghost" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer">${icon('facebook')} Facebook</a><button type="button" class="btn sm ghost" data-act="promo-copy" data-url="${url}">Copy link</button></div></div>`);
+    <p class="kicker" style="margin:18px 0 8px">Share this special</p><div class="row"><a class="btn sm wa" href="${waUrl('', txt + ' ' + url)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} WhatsApp</a><a class="btn sm ghost" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer">${icon('facebook')} Facebook</a><button type="button" class="btn sm ghost" data-act="promo-copy" data-url="${url}">Copy link</button></div></div>`);
 }
 function promoRail(top) {
   if (!S.promos.length) return '';
@@ -1304,7 +1332,8 @@ function reviewForm() {
     <fieldset class="rate-pick"><legend>Your rating<span class="req" aria-hidden="true">*</span></legend>${[5, 4, 3, 2, 1].map(n => html`<label><input type="radio" name="rating" value="${n}" ${n === 5 ? 'checked' : ''}> ${n} ${n === 1 ? 'star' : 'stars'}</label>`)}</fieldset>
     <div class="form-grid"><div class="field"><label for="rv-n">Your name<span class="req" aria-hidden="true">*</span></label><input id="rv-n" name="name" maxlength="80" required autocomplete="name"></div>
       <div class="field"><label for="rv-c">Occasion <span class="muted small">(optional)</span></label><input id="rv-c" name="context" maxlength="120" placeholder="For example: Family day, March 2026"></div>
-      <div class="field full"><label for="rv-q">Your review<span class="req" aria-hidden="true">*</span></label><textarea id="rv-q" name="quote" rows="5" minlength="10" maxlength="1000" required></textarea></div></div>
+      <div class="field full"><label for="rv-q">Your review<span class="req" aria-hidden="true">*</span></label><textarea id="rv-q" name="quote" rows="5" minlength="10" maxlength="1000" required></textarea></div>
+      <div class="field full"><label for="rv-k">Email or WhatsApp number <span class="muted small">(optional, never shown)</span></label><input id="rv-k" name="contact" maxlength="200" autocomplete="email"><small class="help">Only so our team can contact you about your review.</small></div></div>
     <p class="err" data-err role="alert"></p><div class="row end"><button type="button" class="btn ghost" data-act="modal-close">Cancel</button><button class="btn" type="submit">Send review</button></div></form>`);
 }
 /* Rotate groups of items (specials, reviews) so guests see them all without scrolling */
@@ -1501,7 +1530,7 @@ function openLightbox(i) {
 function pageRestaurant() {
   const specials = S.menu.filter(m => m.is_special), secs = [...new Set(S.menu.map(m => m.section))], r = svcBySlug('restaurant');
   const item = m => { const u = safeUrl(m.image_url) || safeUrl((m.images || [])[0]), q = MO.items[m.id] || 0;
-    return html`<div class="menu-item" data-mid="${m.id}">${u ? html`<button type="button" class="mi-img" data-act="menu-photo" data-src="${u}" data-name="${m.name}" data-price="${m.price != null && Number(m.price) > 0 ? money(m.price) : ''}" aria-label="View photo of ${m.name}"><img src="${u}" alt="" loading="lazy"></button>` : ''}<div class="mi"><div class="mt"><span>${m.name}</span><span>${m.price != null ? money(m.price) : ''}</span></div>${m.description ? html`<p>${m.description}</p>` : ''}
+    return html`<div class="menu-item" data-mid="${m.id}">${u ? html`<button type="button" class="mi-img" data-act="menu-photo" data-src="${u}" data-name="${m.name}" data-price="${m.price != null && Number(m.price) > 0 ? money(m.price) : ''}" aria-label="View photo of ${m.name}"><img src="${u}" alt="" loading="lazy"></button>` : html`<span class="mi-img mi-empty" aria-hidden="true"></span>`}<div class="mi"><div class="mt"><span>${m.name}</span><span>${m.price != null ? money(m.price) : ''}</span></div>${m.description ? html`<p>${m.description}</p>` : ''}
       <div class="mi-act">${u ? html`<button type="button" class="linkbtn mi-photo" data-act="menu-photo" data-src="${u}" data-name="${m.name}">View photo</button>` : ''}${m.price != null && Number(m.price) > 0 && orderOn() ? html`<span class="mo-q" data-q="${m.id}">${moQtyCtl(m.id, q)}</span>` : ''}</div></div></div>`; };
   return html`${pageHead('Dining', 'The restaurant and bar', set('restaurant_intro'), [[0, 'Dining']])}
   <section style="padding-top:30px"><div class="wrap book-grid">
@@ -2044,7 +2073,7 @@ function bookDone() {
       <p class="small muted">Please use ${items[0].reference} as your payment reference.</p>${onlinePayOn() || paypalOn() ? html`<div class="row" style="margin:8px 0">${onlinePayOn() ? html`<button class="btn gold" data-act="pay-online" data-p="fnb">Pay online with ${set('payment_gateway_name', 'card')}${payMode() === 'test' ? ' (test mode)' : ''}</button>` : ''}${paypalOn() ? html`<button class="btn ghost" data-act="pay-online" data-p="paypal">Pay with PayPal (charged in ${set('paypal_currency', 'USD')})</button>` : ''}</div><p class="small muted">Once we have priced your booking, you can pay online on the provider's secure page. You only pay the amount still owing.</p>` : ''}<div id="proof-status">${proofStatus()}</div>
       <label class="btn sm ghost">${icon('upload')} Upload proof of payment<input type="file" class="sr" accept="image/jpeg,image/png,image/webp,application/pdf" data-proof-later></label></div>`}
     <div class="row center" style="margin-top:18px"><a class="btn wa" href="${waLink(msg)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} Send to us on WhatsApp</a>
-      <a class="btn ghost" href="https://wa.me/?text=${encodeURIComponent(mine)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} Share to my WhatsApp</a>
+      <a class="btn ghost" href="${waUrl('', mine)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} Share to my WhatsApp</a>
       <button class="btn ghost" data-act="ics">${icon('calendar')} Add to calendar</button><button class="btn ghost" data-act="print">${icon('print')} Print</button></div>
     <p class="muted" style="margin-top:18px">After your visit, <a href="#/feedback?ref=${items[0].reference}">share your feedback and photos</a> with us.</p><p style="margin-top:10px"><button class="btn sm ghost" data-act="b-new">Make another booking</button></p></div></section>`;
 }
@@ -2393,8 +2422,8 @@ function fieldHtml(f, v) {
   if (t === 'textarea') ctl = html`<textarea id="${id}" name="${f.k}" rows="${f.rows || 4}" maxlength="${f.max || 8000}" ${req}>${val}</textarea>`;
   else if (t === 'select') { const o = typeof f.opts === 'function' ? f.opts() : f.opts; ctl = html`<select id="${id}" name="${f.k}" ${req}>${o.map(x => html`<option value="${x.v}" ${String(x.v) === String(val ?? '') ? 'selected' : ''}>${x.l}</option>`)}</select>`; }
   else if (t === 'number' || t === 'money') ctl = html`<input id="${id}" name="${f.k}" type="number" inputmode="decimal" step="${t === 'money' ? '0.01' : '1'}" min="${f.min ?? 0}" value="${val}" ${req}>`;
-  else if (t === 'images') { const arr = (Array.isArray(val) ? val : String(val || '').split(/\r?\n/)).map(x => String(x).trim()).filter(Boolean); ctl = html`<div class="imgs-field"><textarea id="${id}" name="${f.k}" rows="3" maxlength="6000" placeholder="One https:// link per line, or upload">${arr.join('\n')}</textarea><label class="btn sm ghost">${icon('upload')} Upload photos<input type="file" class="sr" multiple accept="image/jpeg,image/png,image/webp" data-upload-many="${f.k}"></label></div><div class="thumbs" data-thumbs="${f.k}">${arr.map(safeUrl).filter(Boolean).map(u => html`<img class="thumb" src="${u}" alt="">`)}</div>`; }
-  else if (t === 'image') { const u = safeUrl(val); ctl = html`<div class="img-field"><input id="${id}" name="${f.k}" type="url" placeholder="https:// link, or upload" value="${val}" ${req}><label class="btn sm ghost">${icon('upload')} Upload<input type="file" class="sr" accept="image/jpeg,image/png,image/webp,image/gif${f.video ? ',video/mp4,video/webm' : ''}" data-upload="${f.k}"></label></div>${u ? html`<img class="thumb" src="${u}" alt="Current image">` : ''}`; }
+  else if (t === 'images') { const arr = (Array.isArray(val) ? val : String(val || '').split(/\r?\n/)).map(x => String(x).trim()).filter(Boolean); ctl = html`<div class="imgs-field"><textarea id="${id}" name="${f.k}" rows="3" maxlength="6000" placeholder="One https:// link per line, or upload">${arr.join('\n')}</textarea><label class="btn sm ghost">${icon('upload')} Upload photos<input type="file" class="sr" multiple accept="image/jpeg,image/png,image/webp" data-upload-many="${f.k}"></label></div><div class="thumbs" data-thumbs="${f.k}">${arr.map(safeUrl).filter(Boolean).map(u => html`<span class="thumb-w"><img class="thumb" src="${u}" alt=""><button type="button" class="thumb-x" data-act="img-rm" data-k="${f.k}" data-u="${u}" aria-label="Remove this photo">&times;</button></span>`)}</div>`; }
+  else if (t === 'image') { const u = safeUrl(val); ctl = html`<div class="img-field"><input id="${id}" name="${f.k}" type="url" placeholder="https:// link, or upload" value="${val}" ${req}><label class="btn sm ghost">${icon('upload')} Upload<input type="file" class="sr" accept="image/jpeg,image/png,image/webp,image/gif${f.video ? ',video/mp4,video/webm' : ''}" data-upload="${f.k}"></label>${!f.req ? html`<button type="button" class="btn sm ghost" data-act="img-clear" data-k="${f.k}">${icon('trash')} Remove photo</button>` : ''}</div>${u ? html`<img class="thumb" src="${u}" alt="Current image">` : ''}`; }
   else ctl = html`<input id="${id}" name="${f.k}" type="${['date', 'time', 'email', 'url', 'color'].includes(t) ? t : 'text'}" value="${val}" maxlength="${f.max || 300}" ${f.pattern ? raw(`pattern="${esc(f.pattern)}"`) : ''} ${f.list ? raw(`list="dl_${f.k}"`) : ''} ${req}>${f.list ? html`<datalist id="dl_${f.k}">${f.list.map(x => html`<option value="${x}">`)}</datalist>` : ''}`;
   return html`<div class="${cls}"><label for="${id}">${f.l}${f.req ? html`<span class="req" aria-hidden="true">*</span>` : ''}</label>${ctl}${help}</div>`;
 }
@@ -2449,6 +2478,17 @@ async function uploadFile(file, folder = 'uploads', stamp = true) {
 
 /* Admin shell */
 let renderToken = 0;
+/* One login per account */
+async function claimLogin() { try { await sb.rpc('claim_session'); } catch {} try { await sb.auth.signOut({ scope: 'others' }); } catch {} }
+async function replacedHere() {
+  if (A.replacing) return; A.replacing = true;
+  try { Alerts.stop(); } catch {}
+  try { await sb.auth.signOut({ scope: 'local' }); } catch {}
+  A.staff = null; A.replacing = false; closeModal(); location.hash = '#/admin'; await render();
+  openModal('Signed out on this device', html`<p>This account was signed in on another device or browser. Only one login per account is allowed, so this one has been closed.</p><p class="muted small">If that was not you, sign in again and change your password straight away.</p><div class="row end"><button class="btn" data-act="modal-close">OK</button></div>`);
+}
+setInterval(async () => { if (!A.staff || document.hidden) return; const { data } = await sb.rpc('my_staff'); if (data && data.other_device) replacedHere(); }, 45000);
+document.addEventListener('visibilitychange', async () => { if (document.hidden || !A.staff) return; const { data } = await sb.rpc('my_staff'); if (data && data.other_device) replacedHere(); });
 async function renderAdmin(sub) {
   const tok = ++renderToken;
   document.body.classList.add('is-admin');
@@ -2457,11 +2497,17 @@ async function renderAdmin(sub) {
   const { data: { session } } = await sb.auth.getSession();
   if (tok !== renderToken) return;
   if (!session) { A.staff = null; main.innerHTML = String(loginView()); document.title = 'Staff login'; $('#l-e')?.focus(); return; }
+  if ((() => { try { return sessionStorage.getItem('gb_reset') === '1'; } catch { return false; } })()) {
+    document.title = 'Choose a new password';
+    main.innerHTML = String(html`<div class="login"><div class="ph"></div><div class="fm"><div style="max-width:420px"><h1 style="font-size:2rem">Choose a new password</h1><p class="muted">You opened a password reset link for ${session.user.email}. Set a new password to continue.</p><form data-form="new-pass" novalidate>${pwField('np1', 'p1', 'New password', 'new-password', 'minlength="10"')}${pwField('np2', 'p2', 'Type it again', 'new-password', 'minlength="10"')}<p class="err" data-err role="alert"></p><div class="row"><button class="btn" type="submit">Save new password</button><button class="btn ghost" type="button" data-act="logout">Cancel and sign out</button></div></form></div></div></div>`);
+    $('#np1')?.focus(); return;
+  }
   if (!A.staff) {
     main.innerHTML = String(html`<div class="boot"><div class="spinner" role="status" aria-label="Opening the portal"></div></div>`);
     const [me] = await Promise.all([sb.rpc('my_staff'), loadAdminCatalogue()]);
     if (tok !== renderToken) return;
     if (me.error || !me.data) { main.innerHTML = String(html`<div class="login"><div class="ph"></div><div class="fm"><div><h1 style="font-size:2rem">No staff access</h1><p class="muted">You are signed in as ${session.user.email}, but this account does not have a staff role. Ask a Super Administrator to add you.</p><div class="row"><button class="btn" data-act="logout">Sign out</button><a class="btn ghost" href="#/">Back to website</a></div></div></div></div>`); return; }
+    if (me.data.other_device) { await replacedHere(); return; }
     A.staff = me.data;
   }
   const sec = SECTIONS.find(s => s.k === (sub || 'dashboard') && can(s.r)) || SECTIONS[0];
@@ -2483,7 +2529,7 @@ async function loadAdminCatalogue() {
 async function refreshCounts() {
   if (!can([...OPS, 'marketing'])) return;
   const none = Promise.resolve({ count: 0 });
-  const [r, e, v, nbk] = await Promise.all([can(OPS) ? sb.from('booking_requests').select('id', { count: 'exact', head: true }).eq('status', 'open') : none, can(OPS) ? sb.from('enquiries').select('id', { count: 'exact', head: true }).eq('status', 'new') : none, can(MKT) ? sb.from('testimonials').select('id', { count: 'exact', head: true }).eq('published', false).eq('source', 'website') : none, can(OPS) ? sb.from('bookings').select('id', { count: 'exact', head: true }).eq('source', 'website').gt('created_at', seenAt()) : none]);
+  const [r, e, v, nbk] = await Promise.all([can(OPS) ? sb.from('booking_requests').select('id', { count: 'exact', head: true }).eq('status', 'open') : none, can(OPS) ? sb.from('enquiries').select('id', { count: 'exact', head: true }).in('status', ['new', 'reopened']) : none, can(MKT) ? sb.from('testimonials').select('id', { count: 'exact', head: true }).eq('status', 'pending') : none, can(OPS) ? sb.from('bookings').select('id', { count: 'exact', head: true }).eq('source', 'website').gt('created_at', seenAt()) : none]);
   A.counts = { req: r.count || 0, enq: e.count || 0, rev: v.count || 0, newbk: nbk.count || 0 };
   $$('.side a').forEach(a => { const sec = SECTIONS.find(s => s.k === a.getAttribute('href').split('/').pop()); if (!sec || !sec.c) return; let c = $('.count', a); if (A.counts[sec.c]) { if (!c) { c = document.createElement('span'); c.className = 'count'; a.append(c); } c.textContent = A.counts[sec.c]; } else c?.remove(); });
 }
@@ -2514,7 +2560,7 @@ function notifyText(b, status) {
 }
 function notifyModal(b, status, custom) {
   const msg = custom || notifyText(b, status);
-  const wa = digits(b.phone) ? `https://wa.me/${digits(b.phone)}?text=${encodeURIComponent(msg)}` : '';
+  const wa = digits(b.phone) ? `${waUrl(digits(b.phone), msg)}` : '';
   const mail = b.email ? `mailto:${encodeURIComponent(b.email)}?subject=${encodeURIComponent(`Your booking ${b.reference}`)}&body=${encodeURIComponent(msg)}` : '';
   openModal('Let the customer know', html`<p class="muted">Booking <b class="mono">${b.reference}</b> is now ${pill(status, STATUS[status])}. Send this message:</p>
     <textarea readonly rows="4" style="margin-bottom:16px">${msg}</textarea>
@@ -2591,7 +2637,7 @@ ADM.bookings = async () => {
 const redrawBookings = () => { const b = $('#bk-body'); if (b) { b.innerHTML = ser(bookingRows()); $('#bk-count').textContent = filteredBookings().length + ' booking(s)'; } };
 const BK_FIELDS = () => [
   { k: 'service_id', l: 'Experience', t: 'select', opts: () => svcOpts(), req: true },
-  { k: 'package_id', l: 'Package', t: 'select', opts: () => [{ v: '', l: 'None' }, ...A.packages.map(p => ({ v: p.id, l: `${svcName(p.service_id)}: ${p.name}` }))] },
+  { k: 'package_id', l: 'Package (optional)', t: 'select', opts: () => [{ v: '', l: 'None' }, ...A.packages.map(p => ({ v: p.id, l: `${svcName(p.service_id)}: ${p.name}${p.price != null ? ', ' + money(p.price) : ''}${p.price_note ? ' ' + p.price_note : ''}` }))], help: 'Only the packages of the chosen experience are listed, for example Room only or Room with breakfast.' },
   { k: 'customer_name', l: 'Customer name', req: true, max: 120 }, { k: 'phone', l: 'Mobile number', req: true, max: 20, help: 'Botswana mobile such as 71 234 567, or an international number with +.' },
   { k: 'email', l: 'Email', t: 'email', max: 200 }, { k: 'guests', l: 'Guests', t: 'number', min: 1, def: 1 },
   { k: 'booking_date', l: 'Date or check-in', t: 'date', req: true }, { k: 'end_date', l: 'Check-out (stays only)', t: 'date' },
@@ -2608,9 +2654,14 @@ function bookingForm(b, pre = {}) {
   openModal(b ? `Edit booking ${b.reference}` : 'Add booking', html`<form data-form="bk-save" data-id="${b ? b.id : ''}" novalidate>
     <div class="est" id="bk-est" aria-live="polite"></div><div class="form-grid">${BK_FIELDS().map(f => fieldHtml(f, v[f.k]))}
       ${b ? html`<div class="field full"><label for="bk-why">Reason for this change<span class="req" aria-hidden="true">*</span></label><textarea id="bk-why" name="change_reason" rows="2" maxlength="500" required placeholder="For example: kitchen has no beef patties, changed to chicken burger with the guest's agreement"></textarea><small class="help">Saved in the booking history with your name.</small></div>` : ''}</div><p class="err" data-err role="alert"></p>
-    <div class="row between">${b && can(CAT) ? html`<button type="button" class="btn sm danger" data-act="bk-del" data-id="${b.id}">${icon('trash')} Delete</button>` : html`<span></span>`}
+    <div class="row between">${b && can(['super_admin']) ? html`<button type="button" class="btn sm danger" data-act="bk-del" data-id="${b.id}">${icon('trash')} Delete</button>` : html`<span></span>`}
       <div class="row"><button type="button" class="btn ghost" data-act="modal-close">Cancel</button><button class="btn" type="submit">Save</button></div></div></form>`, { cls: 'wide' });
-  updateEstimate($('form[data-form="bk-save"]'));
+  const bf = $('form[data-form="bk-save"]');
+  const syncPk = () => { const sid = bf.elements.service_id.value, sel = bf.elements.package_id; if (!sel) return;
+    [...sel.options].forEach(o => { if (!o.value) return; const p = A.packages.find(x => x.id === o.value); o.hidden = o.disabled = !p || (sid && p.service_id !== sid) || (!p.active && o.value !== v.package_id); });
+    if (sel.selectedOptions[0]?.disabled) { sel.value = ''; updateEstimate(bf); } };
+  bf.elements.service_id?.addEventListener('change', syncPk); syncPk();
+  updateEstimate(bf);
 }
 async function availabilityWarning(o, prev) {
   if (!['pending', 'confirmed'].includes(o.status)) return true;
@@ -2675,11 +2726,11 @@ ADM.enquiries = async () => {
     ${data.length ? html`<div class="tbl-wrap"><table><thead><tr><th>Received and reply</th><th>From</th><th>Message</th><th>Status</th><th>Reply</th></tr></thead><tbody>${data.map(e => html`<tr>
       <td class="small">${fmtDT(e.created_at)}<br>${slaCell(e)}</td><td><b>${e.name}</b><br><span class="muted small">${e.phone}${e.email ? html`<br>${e.email}` : ''}</span></td>
       <td style="min-width:260px">${e.services?.name ? html`${pill('info', e.services.name)} ` : ''}${e.subject ? html`<b>${e.subject}</b><br>` : ''}<span style="white-space:pre-line">${e.message}</span>${e.admin_notes ? html`<br><span class="faint small">Note: ${e.admin_notes}</span>` : ''}</td>
-      <td><select data-change="enq-status" data-id="${e.id}" aria-label="Status for ${e.name}" style="min-width:140px">${[['new', 'New'], ['in_progress', 'In progress'], ['closed', 'Closed']].map(([v, l]) => html`<option value="${v}" ${e.status === v ? 'selected' : ''}>${l}</option>`)}</select></td>
-      <td><div class="row">${digits(e.phone) ? html`<a class="icon-btn" data-act="enq-reply" data-id="${e.id}" data-via="whatsapp" style="width:34px;height:34px;color:var(--wa)" href="https://wa.me/${digits(e.phone)}?text=${encodeURIComponent(set('whatsapp_reply_template') ? fillTpl(set('whatsapp_reply_template'), { name: firstName(e.name), business: set('business_name') }) : `Hello ${firstName(e.name)}, thank you for contacting ${set('business_name')}. `)}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ${e.name}">${icon('whatsapp')}</a>` : ''}
+      <td><select data-change="enq-status" data-id="${e.id}" aria-label="Status for ${e.name}" style="min-width:140px">${[['new', 'New'], ['open', 'Open'], ['in_progress', 'In progress'], ['closed', 'Closed'], ['reopened', 'Reopened']].map(([v, l]) => html`<option value="${v}" ${e.status === v ? 'selected' : ''}>${l}</option>`)}</select></td>
+      <td><div class="row">${digits(e.phone) ? html`<a class="icon-btn" data-act="enq-reply" data-id="${e.id}" data-via="whatsapp" style="width:34px;height:34px;color:var(--wa)" href="${waUrl(digits(e.phone), set('whatsapp_reply_template') ? fillTpl(set('whatsapp_reply_template'), { name: firstName(e.name), business: set('business_name') }) : `Hello ${firstName(e.name)}, thank you for contacting ${set('business_name')}. `)}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ${e.name}">${icon('whatsapp')}</a>` : ''}
         ${e.email ? html`<a class="icon-btn" data-act="enq-reply" data-id="${e.id}" data-via="email" style="width:34px;height:34px" href="${raw(esc(`mailto:${encodeURIComponent(e.email)}?subject=${encodeURIComponent('Re: ' + (e.subject || 'Your enquiry'))}`))}" aria-label="Email ${e.name}">${icon('mail')}</a>` : ''}
         ${e.responded_at ? '' : html`<button class="btn xs ghost" data-act="enq-reply" data-id="${e.id}" data-via="phone">Called</button>`}<button class="icon-btn" style="width:34px;height:34px" data-act="enq-note" data-id="${e.id}" aria-label="Add a note">${icon('edit')}</button>
-        ${can(CAT) ? html`<button class="icon-btn" style="width:34px;height:34px" data-act="enq-del" data-id="${e.id}" aria-label="Delete enquiry">${icon('trash')}</button>` : ''}</div></td></tr>`)}</tbody></table></div>`
+        ${can(['super_admin']) ? html`<button class="icon-btn" style="width:34px;height:34px" data-act="enq-del" data-id="${e.id}" aria-label="Delete enquiry">${icon('trash')}</button>` : ''}</div></td></tr>`)}</tbody></table></div>`
       : html`<div class="empty">${icon('inbox')}<p>No enquiries yet.</p></div>`}`);
 };
 
@@ -2716,7 +2767,7 @@ ADM.reports = async () => {
 };
 async function runReport() {
   const r = A.rep;
-  let q = sb.from('bookings').select('id,reference,service_id,customer_name,phone,email,guests,booking_date,status,source,heard_from,created_at,services(name)').limit(10000);
+  let q = sb.from('bookings').select('id,reference,service_id,package_id,customer_name,phone,email,guests,booking_date,end_date,start_time,status,source,heard_from,created_at,total_amount,services(name)').limit(10000);
   q = r.basis === 'created_at' ? q.gte('created_at', r.from + 'T00:00:00+02:00').lte('created_at', r.to + 'T23:59:59+02:00') : q.gte('booking_date', r.from).lte('booking_date', r.to);
   const { data, error } = await q, out = $('#rep-out'); if (!out) return;
   if (error) { out.innerHTML = String(html`<p class="err">${errText(error)}</p>`); return; }
@@ -2736,8 +2787,25 @@ async function runReport() {
     <div class="card pad" style="margin-top:18px"><div class="row between"><h2 style="font-size:1.5rem;margin:0">Bookings by ${r.group}</h2><div class="row"><button class="btn xs ghost" data-act="rep-csv" data-k="per">Export summary</button><button class="btn xs ghost" data-act="rep-csv" data-k="all">Export all bookings</button></div></div>
       <div class="tbl-wrap" style="margin-top:14px"><table><thead><tr><th>Period</th><th>Total</th><th>Pending</th><th>Confirmed</th><th>Cancelled</th><th>Guests</th><th style="width:28%"><span class="sr">Chart</span></th></tr></thead><tbody>${per.length ? per.map(p => html`<tr><td>${p.label}</td><td><b>${p.n}</b></td><td>${p.p}</td><td>${p.c}</td><td>${p.x}</td><td>${p.g}</td><td><span class="track"><span class="fill" style="width:${Math.round(p.n / maxp * 100)}%"></span></span></td></tr>`) : html`<tr><td colspan="7" class="muted">No bookings in this period.</td></tr>`}</tbody></table></div></div>`);
   out.insertAdjacentHTML('beforeend', String(heardCard(data)));
+  out.insertAdjacentHTML('beforeend', String(expDetailCard(data)));
   A.repSvc = svc; A.repPer = per;
   revenueReport();
+}
+/* Reports: details for each experience */
+function expDetailCard(data) {
+  const live = b => ['confirmed', 'completed'].includes(b.status);
+  const groups = {}; data.forEach(b => (groups[b.service_id || 'x'] ||= []).push(b));
+  const rows = Object.entries(groups).map(([id, v]) => { const l = v.filter(live), days = {}; l.forEach(b => { const w = parseISO(b.booking_date).toLocaleDateString('en-GB', { weekday: 'long' }); days[w] = (days[w] || 0) + 1; });
+    const pk = {}; l.forEach(b => { const p = A.packages.find(x => x.id === b.package_id); if (p) pk[p.name] = (pk[p.name] || 0) + 1; });
+    return { id, name: v[0].services?.name || 'Unknown', n: v.length, c: l.length, p: v.filter(b => b.status === 'pending').length, x: v.filter(b => ['cancelled', 'rejected'].includes(b.status)).length, g: l.reduce((a, b) => a + b.guests, 0), rev: l.reduce((a, b) => a + Number(b.total_amount || 0), 0), day: Object.entries(days).sort((a, z) => z[1] - a[1])[0]?.[0] || '', pkg: Object.entries(pk).sort((a, z) => z[1] - a[1])[0]?.[0] || '' }; }).sort((a, z) => a.name.localeCompare(z.name));
+  A.repExp = rows;
+  return html`<div class="card pad" style="margin-top:18px"><div class="row between"><h2 style="font-size:1.5rem;margin:0">Experiences in detail</h2><button class="btn xs ghost" data-act="rep-exp-csv">Export</button></div>
+    <div class="tbl-wrap" style="margin-top:14px"><table><thead><tr><th>Experience</th><th>Bookings</th><th>Confirmed</th><th>Pending</th><th>Cancelled</th><th>Guests</th><th>Value (confirmed)</th><th>Busiest day</th><th>Top package</th><th><span class="sr">Open</span></th></tr></thead><tbody>${rows.length ? rows.map(r => html`<tr><td><b>${r.name}</b></td><td>${r.n}</td><td>${r.c}</td><td>${r.p}</td><td>${r.x}</td><td>${r.g}</td><td>${money(r.rev)}</td><td>${r.day || 'None'}</td><td>${r.pkg || 'None'}</td><td><button class="btn xs ghost" data-act="rep-exp" data-id="${r.id}">Bookings</button></td></tr>`) : html`<tr><td colspan="10" class="muted">No bookings in this period.</td></tr>`}</tbody></table></div></div>`;
+}
+function expDetailModal(id) {
+  const list = (A.repData || []).filter(b => (b.service_id || 'x') === id).sort((a, z) => a.booking_date < z.booking_date ? -1 : 1), r = (A.repExp || []).find(x => x.id === id);
+  if (!r) return;
+  openModal(r.name, html`<p class="muted small">${fmtDate(A.rep.from)} to ${fmtDate(A.rep.to)}: ${r.n} bookings, ${r.g} confirmed guests, ${money(r.rev)} confirmed value.</p><div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Reference</th><th>Customer</th><th>Guests</th><th>Package</th><th>Status</th><th>Amount</th></tr></thead><tbody>${list.map(b => html`<tr><td>${fmtDate(b.booking_date)}${b.end_date ? ' to ' + fmtDate(b.end_date) : ''}${b.start_time ? ', ' + String(b.start_time).slice(0, 5) : ''}</td><td class="mono"><button class="linkbtn" data-act="file-open" data-id="${b.id}">${b.reference}</button></td><td>${b.customer_name}</td><td>${b.guests}</td><td>${(A.packages.find(p => p.id === b.package_id) || {}).name || ''}</td><td>${pill(b.status, STATUS[b.status])}</td><td>${b.total_amount != null ? money(b.total_amount) : ''}</td></tr>`)}</tbody></table></div>`, { cls: 'wide' });
 }
 function repPreset(p) {
   const t = todayISO(), d = new Date(), r = A.rep;
@@ -2757,7 +2825,7 @@ function crudRows(key, q = '') {
   if (!list.length) return html`<tr><td colspan="${E.cols.length + 2}" class="muted" style="text-align:center;padding:30px">${rows.length ? 'Nothing matches your search.' : 'Nothing here yet. Add the first one.'}</td></tr>`;
   return list.map(r => html`<tr>${E.cols.map(c => html`<td>${c[1](r)}</td>`)}
     ${E.toggle ? html`<td><label class="switch" style="margin:0"><input type="checkbox" data-change="crud-toggle" data-key="${key}" data-id="${r.id}" ${r[E.toggle] ? 'checked' : ''} aria-label="Show ${r.name || r.title || r.question || r.caption || r.author || 'item'} on the website"><span class="sw" aria-hidden="true"></span></label></td>` : ''}
-    <td><div class="row"><button class="icon-btn" style="width:34px;height:34px" data-act="crud-edit" data-key="${key}" data-id="${r.id}" aria-label="Edit">${icon('edit')}</button><button class="icon-btn" style="width:34px;height:34px" data-act="crud-del" data-key="${key}" data-id="${r.id}" aria-label="Delete">${icon('trash')}</button></div></td></tr>`);
+    <td><div class="row"><button class="icon-btn" style="width:34px;height:34px" data-act="crud-edit" data-key="${key}" data-id="${r.id}" aria-label="Edit">${icon('edit')}</button>${A.staff?.role === 'manager' ? '' : html`<button class="icon-btn" style="width:34px;height:34px" data-act="crud-del" data-key="${key}" data-id="${r.id}" aria-label="Delete">${icon('trash')}</button>`}</div></td></tr>`);
 }
 async function crudSection(key) {
   const E = ENT[key];
@@ -2824,7 +2892,7 @@ function staffRows() {
       <td>${x.active ? pill('ok', 'Active') : pill('bad', 'Deactivated')}</td><td class="small">${m.last_sign_in_at ? fmtDT(m.last_sign_in_at) : 'Never'}</td>
       <td><div class="row">${me ? '' : x.active ? html`<button class="btn xs ghost" data-act="staff-toggle" data-id="${x.user_id}" data-on="0">Deactivate</button>` : html`<button class="btn xs" data-act="staff-toggle" data-id="${x.user_id}" data-on="1">Activate</button>`}
         <button class="btn xs ghost" data-act="staff-edit" data-id="${x.user_id}">Edit</button><button class="btn xs ghost" data-act="staff-pass" data-id="${x.user_id}" data-email="${x.email}">Reset password</button>
-        ${me ? '' : html`<button class="icon-btn" style="width:32px;height:32px" data-act="staff-del" data-id="${x.user_id}" data-email="${x.email}" aria-label="Delete ${x.email}">${icon('trash')}</button>`}</div></td></tr>`; });
+        ${me || !can(['super_admin']) ? '' : html`<button class="icon-btn" style="width:32px;height:32px" data-act="staff-del" data-id="${x.user_id}" data-email="${x.email}" aria-label="Delete ${x.email}">${icon('trash')}</button>`}</div></td></tr>`; });
 }
 function staffForm() {
   openModal('Add staff member', html`<form data-form="staff-add" novalidate><div class="form-grid">
@@ -3046,7 +3114,7 @@ ADM.payments = async () => {
     ${data.length ? data.map(p => html`<tr><td class="mono">${p.receipt_no}</td><td class="small">${fmtDT(p.received_at)}</td><td>${p.customer_name || p.bookings?.customer_name}</td>
       <td>${p.booking_id ? html`<button class="linkbtn" data-act="file-open" data-id="${p.booking_id}">${p.bookings?.reference}</button>, ${p.bookings?.services?.name}` : (p.note || p.services?.name || 'Walk-in')}</td>
       <td>${payMethod(p)}${p.reference ? html`<br><span class="faint small">${p.reference}</span>` : ''}</td><td>${KIND[p.kind]}</td><td style="text-align:right;white-space:nowrap"><b>${p.kind === 'refund' ? '-' : ''}${pm(p.amount)}</b></td><td class="small">${p.received_by_name}</td>
-      <td><div class="row"><button class="icon-btn" style="width:32px;height:32px" data-act="pay-receipt" data-id="${p.id}" aria-label="Print receipt ${p.receipt_no}">${icon('print')}</button>${can(CAT) ? html`<button class="icon-btn" style="width:32px;height:32px" data-act="pay-del" data-id="${p.id}" aria-label="Delete payment">${icon('trash')}</button>` : ''}</div></td></tr>`)
+      <td><div class="row"><button class="icon-btn" style="width:32px;height:32px" data-act="pay-receipt" data-id="${p.id}" aria-label="Print receipt ${p.receipt_no}">${icon('print')}</button>${can(['super_admin']) ? html`<button class="icon-btn" style="width:32px;height:32px" data-act="pay-del" data-id="${p.id}" aria-label="Delete payment">${icon('trash')}</button>` : ''}</div></td></tr>`)
       : html`<tr><td colspan="9" class="muted" style="text-align:center;padding:26px">No payments in this period.</td></tr>`}</tbody></table></div>`);
 };
 
@@ -3135,7 +3203,7 @@ const RX_ACT = {
   'cal-day': b => dayModal(b.dataset.d),
   'enq-reply': async b => {
     const e = A.rows.enquiries.find(x => x.id === b.dataset.id), href = b.getAttribute('href');
-    if (href) { if (href.startsWith('mailto:')) location.href = href; else window.open(href, '_blank', 'noopener'); }
+    if (href) { if (href.startsWith('mailto:')) location.href = href; else if (href.startsWith('https://web.whatsapp.com/')) waChoose(href); else window.open(href, '_blank', 'noopener'); }
     if (e && !e.responded_at) {
       const patch = { responded_at: new Date().toISOString(), responded_via: b.dataset.via, responded_by: staffName() };
       if (e.status === 'new') patch.status = 'in_progress';
@@ -3187,13 +3255,15 @@ const RX_FORMS = {
 
 /* ================= Room planner, check-in, check-out, estimates, staff reports ================= */
 const mondayOf = d => { const x = parseISO(d); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return iso(x); };
-async function roomFree(roomId, start, end, excludeId) {
+async function roomFree(roomId, start, end, excludeId, standby = false) {
   const e = end || addDays(start, 1);
-  let q = sb.from('bookings').select('reference,customer_name').eq('room_id', roomId).in('status', ['pending', 'confirmed', 'completed']).lt('booking_date', e).or(`end_date.gt.${start},and(end_date.is.null,booking_date.gte.${start})`).limit(1);
+  let q = sb.from('bookings').select('reference,customer_name').eq('room_id', roomId).in('status', ['pending', 'confirmed']).lt('booking_date', e).or(`end_date.gt.${start},and(end_date.is.null,booking_date.gte.${start})`).limit(1);
   if (excludeId) q = q.neq('id', excludeId);
   const { data } = await q;
   if (!data || !data.length) return true;
-  return confirmDialog(`${roomName({ room_id: roomId }) || 'That room'} is already given to ${data[0].customer_name} (${data[0].reference}) on some of these nights. Save anyway?`, 'Save anyway', true);
+  const who = `${roomName({ room_id: roomId }) || 'That room'} is already booked by ${data[0].customer_name} (${data[0].reference}) on some of these nights.`;
+  if (!standby) { await confirmDialog(`${who} Choose another room.`, 'OK'); return false; }
+  return (await confirmDialog(`${who} A room cannot be double-booked. You can save this as a standby booking instead: it is kept on the waiting list and does not hold the room until you confirm it.`, 'Save as standby')) ? 'standby' : false;
 }
 function estDesc(o) {
   const s = A.services.find(x => x.id === o.service_id), p = A.packages.find(x => x.id === o.package_id), n = o.end_date ? nights(o.booking_date, o.end_date) : 0;
@@ -3216,7 +3286,7 @@ ADM.planner = async () => {
   const pl = A.pl ||= { start: todayISO(), span: 14 };
   if (!A.rooms) await loadRooms();
   fill(html`${admTop('Room planner', 'Click an empty night to book that room. Click a booking to open, amend, check in or check out.', html`<div class="row" role="group" aria-label="View">${[[7, 'Week'], [14, '2 weeks'], [31, 'Month']].map(([n, l]) => html`<button class="btn xs ${pl.span === n ? '' : 'ghost'}" data-act="pl-span" data-n="${n}" aria-pressed="${tf(pl.span === n)}">${l}</button>`)}</div>
-    <button class="icon-btn" data-act="pl-move" data-dir="-1" aria-label="Earlier">${icon('back')}</button><button class="btn xs ghost" data-act="pl-today">Today</button><button class="icon-btn" data-act="pl-move" data-dir="1" aria-label="Later">${icon('arrow')}</button>`)}
+    <button class="icon-btn" data-act="pl-move" data-dir="-1" aria-label="Earlier">${icon('back')}</button><button class="btn xs ${pl.start <= todayISO() && addDays(pl.start, pl.span) > todayISO() ? '' : 'ghost'}" data-act="pl-today" aria-label="Show today">Today</button><button class="icon-btn" data-act="pl-move" data-dir="1" aria-label="Later">${icon('arrow')}</button>`)}
     <div id="planner" class="card pad"><div class="skel" style="height:300px"></div></div>`);
   await renderRoomsBoard('#planner', pl.start, pl.span, true);
 };
@@ -3234,13 +3304,13 @@ async function renderRoomsBoard(sel = '#rooms-board', start = todayISO(), span =
   const ini = b => b.customer_name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
   el.innerHTML = String(html`<div class="row between" style="margin-bottom:6px"><h2 class="h-sm" style="margin:0">${full ? `${fmtDate(start)} to ${fmtDate(end)}` : `Rooms, next ${span} nights`}</h2>
       <span class="muted small">${tonight} of ${rooms.length} rooms taken tonight, ${Math.round(booked / (rooms.length * span) * 100)}% of nights booked in this view${full ? '' : html`. <a href="#/admin/planner">Open the planner</a>`}</span></div>
-    <div class="legend-s" style="margin-bottom:6px"><span><i class="confirmed"></i>Confirmed</span><span><i class="pending"></i>Waiting for approval</span><span><i class="completed"></i>Checked out</span><span><i class="due"></i>Check-out due or late</span>${can(OPS) ? html`<span>Click an empty night to book it</span>` : ''}</div>
+    <div class="legend-s" style="margin-bottom:6px"><span><i class="confirmed"></i>Booked (room taken)</span><span><i class="pending"></i>Booked, waiting for approval</span><span><i class="completed"></i>Checked out</span><span><i class="due"></i>Check-out due or late</span>${can(OPS) ? html`<span>Click an empty night to book it</span>` : ''}</div>
     <div style="overflow-x:auto"><table class="rb"><thead><tr><th>Room</th>${days.map(d => html`<th class="${d === t ? 'tday' : ''} ${[0, 6].includes(parseISO(d).getDay()) ? 'wknd' : ''}">${fmtDate(d, { weekday: 'short' })}<br>${parseISO(d).getDate()}</th>`)}</tr></thead><tbody>
     ${rooms.map(r => html`<tr><td title="${r.room_type}, sleeps ${r.sleeps}">${r.name}</td>${days.map(d => {
       const b = occ(r, d);
-      if (!b) return can(OPS) && d >= t ? html`<td><button class="cell-new" data-act="room-new" data-room="${r.id}" data-d="${d}" aria-label="Book ${r.name} on ${fmtDay(d)}"></button></td>` : html`<td></td>`;
+      if (!b) return can(OPS) && d >= t ? html`<td class="${d === t ? 'tday' : ''}"><button class="cell-new" data-act="room-new" data-room="${r.id}" data-d="${d}" aria-label="Book ${r.name} on ${fmtDay(d)}"></button></td>` : html`<td></td>`;
       const first = d === b.booking_date || d === start;
-      return html`<td class="o-${b.checked_out_at ? 'completed' : b.status} ${dueOut(b) ? 'o-due' : ''}"><button class="linkbtn" data-act="file-open" data-id="${b.id}" title="${b.customer_name}, ${b.reference}, ${fmtDate(b.booking_date)} to ${fmtDate(b.end_date || addDays(b.booking_date, 1))}${b.checked_in_at && !b.checked_out_at ? ', checked in' : ''}">${first ? ini(b) : html`<span class="sr">${b.customer_name}</span>`}</button></td>`;
+      return html`<td class="o-${b.checked_out_at ? 'completed' : b.status} ${dueOut(b) ? 'o-due' : ''} ${d === t ? 'tday' : ''}"><button class="linkbtn" data-act="file-open" data-id="${b.id}" title="${b.customer_name}, ${b.reference}, ${fmtDate(b.booking_date)} to ${fmtDate(b.end_date || addDays(b.booking_date, 1))}${b.checked_in_at && !b.checked_out_at ? ', checked in' : ''}">${first ? ini(b) : html`<span class="sr">${b.customer_name}</span>`}</button></td>`;
     })}</tr>`)}
     <tr><td class="muted">Not assigned</td>${days.map(d => { const n = un.filter(b => night(b, d)); return html`<td>${n.length ? html`<button class="linkbtn" data-act="file-open" data-id="${n[0].id}" title="${n.map(b => b.customer_name).join(', ')}">${n.length}</button>` : ''}</td>`; })}</tr></tbody></table></div>`);
 }
@@ -3327,7 +3397,7 @@ const MORE_ACT = {
   'cal-new': b => bookingForm(null, { booking_date: b.dataset.d, guests: 2, status: 'confirmed', source: 'phone' }),
   'pl-span': b => { const n = Number(b.dataset.n); A.pl.span = n; if (n === 31) { const d = parseISO(A.pl.start); A.pl.start = iso(new Date(d.getFullYear(), d.getMonth(), 1)); } else if (n === 7) A.pl.start = mondayOf(A.pl.start < todayISO() ? todayISO() : A.pl.start); else if (A.pl.start < todayISO()) A.pl.start = todayISO(); ADM.planner(); },
   'pl-move': b => { const dir = Number(b.dataset.dir); if (A.pl.span === 31) { const d = parseISO(A.pl.start); A.pl.start = iso(new Date(d.getFullYear(), d.getMonth() + dir, 1)); } else A.pl.start = addDays(A.pl.start, dir * A.pl.span); ADM.planner(); },
-  'pl-today': () => { A.pl.start = A.pl.span === 31 ? iso(new Date(new Date().getFullYear(), new Date().getMonth(), 1)) : A.pl.span === 7 ? mondayOf(todayISO()) : todayISO(); ADM.planner(); },
+  'pl-today': async () => { A.pl ||= { start: todayISO(), span: 14 }; A.pl.start = A.pl.span === 31 ? iso(new Date(new Date().getFullYear(), new Date().getMonth(), 1)) : A.pl.span === 7 ? mondayOf(todayISO()) : todayISO(); await ADM.planner(); const th = $('#planner th.tday'); if (th) { th.scrollIntoView({ block: 'nearest', inline: 'center' }); th.animate([{ background: 'var(--brass)' }, { background: 'var(--sage)' }], { duration: 900 }); } toast(`Showing today, ${fmtDay(todayISO())}.`); },
   'file-back': () => drawFile(),
   'co-complete': () => completeCheckout()
 };
@@ -3342,6 +3412,7 @@ const MORE_FORMS = {
     const { data: { user } } = await sb.auth.getUser();
     const check = await sb.auth.signInWithPassword({ email: user.email, password: v.current });
     if (check.error) { btn.disabled = false; btn.textContent = 'Change password'; err.textContent = 'Your current password is not correct.'; return; }
+    await claimLogin();
     const { error } = await sb.auth.updateUser({ password: v.p1 });
     btn.disabled = false; btn.textContent = 'Change password';
     if (error) { err.textContent = /pwned|leak|compromis/i.test(error.message) ? 'That password has appeared in a data breach. Please choose another.' : errText(error); return; }
@@ -3491,7 +3562,7 @@ async function preqForm(id) {
 function preqMsg(f) { const m = f.elements.message; if (m.dataset.edited === '1' || !A.pq) return; m.value = preqText(A.pq, Number(f.elements.amount.value) || 0, f.elements.due.value || nextWeek()); }
 function sendPreq(r, b, channel) {
   const msg = r.message || preqText(b, r.amount, r.due_date);
-  if ((channel === 'whatsapp' || channel === 'both') && digits(b.phone)) window.open(`https://wa.me/${digits(b.phone)}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  if ((channel === 'whatsapp' || channel === 'both') && digits(b.phone)) waOpen(digits(b.phone), msg);
   if ((channel === 'email' || channel === 'both') && b.email) location.href = `mailto:${encodeURIComponent(b.email)}?subject=${encodeURIComponent(`Payment request ${r.request_no} for booking ${b.reference}`)}&body=${encodeURIComponent(msg)}`;
   if (channel === 'print') printPreq(r, b);
 }
@@ -3755,7 +3826,7 @@ function welcomeText(b) {
 }
 function sendText(b, ch, subject, text) {
   if (ch === 'email') { if (!b.email) { toast('There is no email address on this booking.', 'error'); return; } location.href = `mailto:${encodeURIComponent(b.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`; }
-  else { if (!digits(b.phone)) { toast('There is no mobile number on this booking.', 'error'); return; } window.open(`https://wa.me/${digits(b.phone)}?text=${encodeURIComponent(text)}`, '_blank', 'noopener'); }
+  else { if (!digits(b.phone)) { toast('There is no mobile number on this booking.', 'error'); return; } waOpen(digits(b.phone), text); }
 }
 async function ensureInvoiceNo() {
   const f = A.file;
@@ -3811,7 +3882,7 @@ function svcStaffCard() {
       <button class="btn sm" type="submit">${icon('plus')} Add name</button><p class="err" data-err role="alert" style="flex-basis:100%;margin:0"></p></form>
     <div class="tbl-wrap"><table><thead><tr><th>First name</th><th>Job</th><th>Status</th><th>Actions</th></tr></thead><tbody>
       ${list.length ? list.map(s => html`<tr><td><b>${s.first_name}</b></td><td>${s.role || ''}</td><td>${s.active ? pill('ok', 'Accepted') : pill('bad', 'Switched off')}</td>
-        <td><div class="row"><button class="btn xs ghost" data-act="ss-toggle" data-id="${s.id}">${s.active ? 'Switch off' : 'Switch on'}</button><button class="btn xs ghost" data-act="ss-del" data-id="${s.id}" aria-label="Delete ${s.first_name}">${icon('trash')}</button></div></td></tr>`)
+        <td><div class="row"><button class="btn xs ghost" data-act="ss-toggle" data-id="${s.id}">${s.active ? 'Switch off' : 'Switch on'}</button>${A.staff?.role === 'manager' ? '' : html`<button class="btn xs ghost" data-act="ss-del" data-id="${s.id}" aria-label="Delete ${s.first_name}">${icon('trash')}</button>`}</div></td></tr>`)
         : html`<tr><td colspan="4" class="muted" style="text-align:center;padding:18px">No names yet.</td></tr>`}</tbody></table></div></div>`;
 }
 const OPS_ACT = {
@@ -3944,7 +4015,7 @@ const FB_ACT = {
     const bk = f.bookings || {}, nm = String(bk.customer_name || '').trim().split(/\s+/);
     const author = nm[0] + (nm[1] ? ' ' + nm[1][0] + '.' : '');
     const context = `${bk.services?.name || 'Visit'}, ${parseISO(bk.booking_date).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}`;
-    const { error } = await sb.from('testimonials').insert({ author, context, quote: f.comment.slice(0, 1000), rating: f.rating, published: true });
+    const { error } = await sb.from('testimonials').insert({ author, context, quote: f.comment.slice(0, 1000), rating: f.rating, published: true, status: 'approved', source: 'feedback', reviewed_by: staffName(), reviewed_at: new Date().toISOString() });
     if (error) return toast(errText(error), 'error');
     await sb.from('feedback').update({ status: 'published', reviewed_by_name: staffName(), reviewed_at: new Date().toISOString() }).eq('id', f.id);
     toast('Published on the website as a testimonial.'); loadPublic().catch(() => {}); ADM.feedback();
@@ -4043,13 +4114,49 @@ UPD_ACT['b-room'] = b => {
   if (id) toast(`${roomById(id)?.name} selected.`);
 };
 UPD_ACT['rv-open'] = () => reviewForm();
+/* Remove a photo from a form; the item keeps an empty photo space until a new one is added. */
+UPD_ACT['img-clear'] = b => { const fm = b.closest('form'), inp = fm?.elements[b.dataset.k]; if (!inp) return; inp.value = ''; b.closest('.field')?.querySelector('img.thumb')?.remove(); toast('Photo removed. Press Save to keep the change.'); };
+UPD_ACT['img-rm'] = b => { const fm = b.closest('form'), ta = fm?.elements[b.dataset.k]; if (!ta) return; ta.value = ta.value.split(/\r?\n/).filter(x => x.trim() && x.trim() !== b.dataset.u).join('\n'); b.closest('.thumb-w')?.remove(); toast('Photo removed. Press Save to keep the change.'); };
+
+/* Staff: website reviews. Staff do not write reviews; they approve, reject or send back what guests submit. */
+const RV_ST = { pending: ['warn', 'Waiting for approval'], approved: ['ok', 'Approved, on website'], rejected: ['bad', 'Rejected'], returned: ['info', 'Sent back to guest'] };
+ADM.testimonials = async () => {
+  const { data, error } = await sb.from('testimonials').select('*').order('created_at', { ascending: false }).limit(1000);
+  if (error) throw error;
+  A.rows.testimonials = data; const f = A.rvf || 'pending', list = data.filter(r => f === 'all' || r.status === f), n = s => data.filter(r => r.status === s).length;
+  fill(html`${admTop('Reviews', 'Reviews written by guests on the website. Approve to publish, reject, or send back to the guest with a note.')}
+    <div class="chips" style="margin-bottom:14px">${[['pending', `Waiting (${n('pending')})`], ['approved', `Approved (${n('approved')})`], ['returned', `Sent back (${n('returned')})`], ['rejected', `Rejected (${n('rejected')})`], ['all', `All (${data.length})`]].map(([k, l]) => html`<button class="chip-btn" data-act="rv-filter" data-f="${k}" aria-pressed="${tf(f === k)}">${l}</button>`)}</div>
+    ${list.length ? html`<div class="stack">${list.map(r => html`<article class="card pad"><div class="row between"><div><span class="fb-stars" aria-label="${r.rating} out of 5">${starsTxt(r.rating || 5)}</span> <b>${r.author}</b>${r.context ? html` <span class="muted small">${r.context}</span>` : ''}<br><span class="faint small">${r.source === 'website' ? 'From the website' : 'Guest feedback'}, ${fmtDT(r.created_at)}${r.contact ? html`, contact: ${r.contact}` : ''}</span></div>${pill(RV_ST[r.status][0], RV_ST[r.status][1])}</div>
+      <p style="white-space:pre-line;margin:10px 0">${r.quote}</p>${r.staff_note ? html`<p class="small muted">Note: ${r.staff_note}${r.reviewed_by ? ` (${r.reviewed_by}, ${fmtDT(r.reviewed_at)})` : ''}</p>` : ''}
+      <div class="row">${r.status !== 'approved' ? html`<button class="btn xs" data-act="rv-set" data-id="${r.id}" data-s="approved">Approve and publish</button>` : ''}${r.status !== 'rejected' ? html`<button class="btn xs ghost" data-act="rv-set" data-id="${r.id}" data-s="rejected">Reject</button>` : ''}<button class="btn xs ghost" data-act="rv-back" data-id="${r.id}">Send back</button>${can(['super_admin']) ? html`<button class="icon-btn" style="width:32px;height:32px" data-act="crud-del" data-key="testimonials" data-id="${r.id}" aria-label="Delete review">${icon('trash')}</button>` : ''}</div></article>`)}</div>` : html`<div class="empty">${icon('star')}<p>No reviews here.</p></div>`}`);
+};
+UPD_ACT['rv-filter'] = b => { A.rvf = b.dataset.f; ADM.testimonials(); };
+UPD_ACT['rv-set'] = async (b, note = '') => {
+  const s = b.dataset.s, r = A.rows.testimonials.find(x => x.id === b.dataset.id); if (!r) return;
+  if (s === 'rejected' && !(await confirmDialog(`Reject the review from ${r.author}? It will not appear on the website.`, 'Reject', true))) return;
+  const { error } = await sb.from('testimonials').update({ status: s, published: s === 'approved', staff_note: note || r.staff_note || '', reviewed_by: staffName(), reviewed_at: new Date().toISOString() }).eq('id', r.id);
+  if (error) return toast(errText(error), 'error');
+  toast(s === 'approved' ? 'Approved. The review is now on the website.' : s === 'rejected' ? 'Review rejected.' : 'Review sent back.'); loadPublic().catch(() => {}); refreshCounts?.(); ADM.testimonials();
+};
+UPD_ACT['rv-back'] = b => {
+  const r = A.rows.testimonials.find(x => x.id === b.dataset.id); if (!r) return;
+  openModal(`Send back the review from ${r.author}`, html`<form data-form="rv-back" data-id="${r.id}" novalidate><p class="muted small">The review is taken off the website and kept as "Sent back". Say what the guest should change.</p><div class="field"><label for="rvb-n">Note to the guest<span class="req" aria-hidden="true">*</span></label><textarea id="rvb-n" name="note" rows="3" maxlength="1000" required>${r.staff_note || ''}</textarea></div>${r.contact ? html`<p class="small">The guest left: <b>${r.contact}</b>. After saving, we open a message to them.</p>` : html`<p class="small muted">The guest left no contact details, so the note is kept for the team only.</p>`}<p class="err" data-err role="alert"></p><div class="row end"><button type="button" class="btn ghost" data-act="modal-close">Cancel</button><button class="btn" type="submit">Send back</button></div></form>`);
+};
+UPD_FORMS['rv-back'] = async f => {
+  const r = A.rows.testimonials.find(x => x.id === f.dataset.id), note = f.note.value.trim(), err = $('[data-err]', f);
+  if (note.length < 3) { err.textContent = 'Write a short note for the guest.'; return; }
+  closeModal(); await UPD_ACT['rv-set']({ dataset: { s: 'returned', id: r.id } }, note);
+  const msg = `Hello ${r.author}, thank you for your review of ${set('business_name', 'Grand Bay Botanical Gardens & Resort')}. Before we publish it: ${note}`;
+  if (/@/.test(r.contact)) location.href = `mailto:${encodeURIComponent(r.contact)}?subject=${encodeURIComponent('Your review')}&body=${encodeURIComponent(msg)}`;
+  else if (digits(r.contact).length >= 7) waOpen(normPhone(r.contact) || digits(r.contact), msg);
+};
 UPD_ACT['modal-go-ext'] = b => { window.open(b.href, '_blank', 'noopener'); closeModal(); };
 UPD_FORMS.review = async f => {
   const v = Object.fromEntries(new FormData(f)), err = $('[data-err]', f), btn = $('button[type=submit]', f);
   if (String(v.name || '').trim().length < 2) { err.textContent = 'Please enter your name.'; f.elements.name.focus(); return; }
   if (String(v.quote || '').trim().length < 10) { err.textContent = 'Please write a few words about your visit (at least 10 characters).'; f.elements.quote.focus(); return; }
   btn.disabled = true; btn.textContent = 'Sending';
-  let error; try { ({ error } = await sb.rpc('submit_review', { p_name: v.name, p_context: v.context || '', p_rating: Number(v.rating) || 5, p_quote: v.quote, p_hp: v.hp || '', p_elapsed: Date.now() - Number(f.dataset.shown || 0) })); } catch (e) { error = e; }
+  let error; try { ({ error } = await sb.rpc('submit_review', { p_name: v.name, p_context: v.context || '', p_rating: Number(v.rating) || 5, p_quote: v.quote, p_hp: v.hp || '', p_elapsed: Date.now() - Number(f.dataset.shown || 0), p_contact: String(v.contact || '').trim() })); } catch (e) { error = e; }
   if (error) { btn.disabled = false; btn.textContent = 'Send review'; err.textContent = errText(error); return; }
   closeModal(); toast('Thank you. Your review will appear once our team has checked it.');
 };
@@ -4249,11 +4356,13 @@ const ACT = {
   },
   'b-new': () => { resetBooking(); location.hash = '#/book'; render(); },
   /* admin */
-  'logout': async () => { Alerts.stop(); await sb.auth.signOut(); A.staff = null; location.hash = '#/admin'; render(); },
+  'logout': async () => { Alerts.stop(); try { sessionStorage.removeItem('gb_reset'); } catch {} await sb.auth.signOut({ scope: 'local' }); A.staff = null; location.hash = '#/admin'; render(); },
   'forgot': async () => {
     const email = $('#l-e')?.value.trim(), err = $('form[data-form=login] [data-err]');
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email || '')) { err.textContent = 'Type your email above first, then choose "Forgot password?".'; $('#l-e').focus(); return; }
-    await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname + '#/admin' });
+    /* Implicit flow so the emailed link works on any phone or computer, not only this browser. */
+    const rc = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { flowType: 'implicit', persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
+    await rc.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
     err.textContent = ''; toast('If that email belongs to a staff account, a reset link is on its way.');
   },
   'adm-reload': async () => { await loadAdminCatalogue(); render(); },
@@ -4271,9 +4380,11 @@ const ACT = {
   'enq-csv': () => download(`enquiries-${todayISO()}.csv`, toCSV(A.rows.enquiries, [['Received', e => e.created_at], ['Name', e => e.name], ['Phone', e => e.phone], ['Email', e => e.email], ['Experience', e => e.services?.name], ['Subject', e => e.subject], ['Message', e => e.message], ['Status', e => e.status], ['Marketing consent', e => e.marketing_consent ? 'Yes' : 'No']])),
   'cust-view': b => { const c = A.customers[Number(b.dataset.i)]; if (!c) return; openModal(c.name, html`<p class="muted">${c.phone}${c.email ? ', ' + c.email : ''}</p><h3>Bookings (${c.bookings.length})</h3>${c.bookings.length ? html`<ul class="list-plain">${c.bookings.map(x => html`<li><div><span class="mono">${x.reference}</span>, ${x.services?.name}<br><span class="muted small">${fmtDay(x.booking_date)}, ${x.guests} guests</span></div>${pill(x.status, STATUS[x.status])}</li>`)}</ul>` : html`<p class="muted">None</p>`}
     ${c.enquiries.length ? html`<h3 style="margin-top:18px">Enquiries (${c.enquiries.length})</h3><ul class="list-plain">${c.enquiries.map(x => html`<li><div><b>${x.subject || 'Enquiry'}</b><br><span class="muted small">${x.message.slice(0, 160)}</span></div><span class="faint small">${fmtDate(x.created_at.slice(0, 10))}</span></li>`)}</ul>` : ''}
-    <div class="row end" style="margin-top:16px">${digits(c.phone) ? html`<a class="btn wa sm" href="https://wa.me/${digits(c.phone)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} WhatsApp</a>` : ''}</div>`, { cls: 'wide' }); },
+    <div class="row end" style="margin-top:16px">${digits(c.phone) ? html`<a class="btn wa sm" href="${waUrl(digits(c.phone))}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} WhatsApp</a>` : ''}</div>`, { cls: 'wide' }); },
   'cust-csv': () => download(`customers-${todayISO()}.csv`, toCSV(A.customers, [['Name', c => c.name], ['Phone', c => c.phone], ['Email', c => c.email], ['Bookings', c => c.bookings.length], ['Enquiries', c => c.enquiries.length], ['Last booking', c => c.last], ['Marketing consent', c => c.consent ? 'Yes' : 'No']])),
   'rep-preset': b => repPreset(b.dataset.p),
+  'rep-exp': b => expDetailModal(b.dataset.id),
+  'rep-exp-csv': () => download(`experiences-${A.rep.from}-to-${A.rep.to}.csv`, toCSV(A.repExp || [], [['Experience', r => r.name], ['Bookings', r => r.n], ['Confirmed', r => r.c], ['Pending', r => r.p], ['Cancelled or rejected', r => r.x], ['Guests', r => r.g], ['Confirmed value (P)', r => r.rev], ['Busiest day', r => r.day], ['Top package', r => r.pkg]])),
   'rep-csv': b => {
     const k = b.dataset.k, nm = `report-${A.rep.from}-to-${A.rep.to}`;
     if (k === 'svc') download(nm + '-experiences.csv', toCSV(A.repSvc, [['Experience', s => s.k], ['Bookings', s => s.n], ['Confirmed or completed', s => s.c], ['Guests (confirmed)', s => s.g]]));
@@ -4343,6 +4454,8 @@ const FORMS = {
       return;
     }
     saveLoginGuard({ fails: 0, locks: 0, until: 0 }); A.lastActive = Date.now(); A.staff = null;
+    /* One login per account: this session becomes the only one; other devices are signed out. */
+    await claimLogin();
     if (!location.hash.startsWith('#/admin')) location.hash = '#/admin'; else renderAdmin(location.hash.split('/')[2]);
   },
   'new-pass': async f => {
@@ -4351,7 +4464,8 @@ const FORMS = {
     if (v.p1 !== v.p2) { err.textContent = 'The passwords do not match.'; return; }
     const { error } = await sb.auth.updateUser({ password: v.p1 });
     if (error) { err.textContent = errText(error); return; }
-    closeModal(); toast('Password updated.'); location.hash = '#/admin'; render();
+    try { sessionStorage.removeItem('gb_reset'); } catch {}
+    closeModal(); toast('Password updated. You are signed in.'); location.hash = '#/admin'; render();
   },
   'bk-save': async f => {
     const err = $('[data-err]', f), id = f.dataset.id;
@@ -4367,7 +4481,7 @@ const FORMS = {
     if (!svcB || !svcB.stay_mode) o.room_id = null;
     if (o.guests < 1 || (svcB && o.guests > svcB.max_guests)) { err.textContent = `Guests must be between 1 and ${svcB ? svcB.max_guests : 5000}.`; return; }
     const prevB = id ? A.bookings.find(x => x.id === id) : null;
-    if (o.room_id && (!prevB || prevB.room_id !== o.room_id || prevB.booking_date !== o.booking_date || prevB.end_date !== o.end_date) && !(await roomFree(o.room_id, o.booking_date, o.end_date, id))) return;
+    if (o.room_id && ['pending', 'confirmed'].includes(o.status) && (!prevB || prevB.room_id !== o.room_id || prevB.booking_date !== o.booking_date || prevB.end_date !== o.end_date || !['pending', 'confirmed'].includes(prevB.status))) { const free = await roomFree(o.room_id, o.booking_date, o.end_date, id, true); if (!free) return; if (free === 'standby') o.status = 'standby'; }
     if (o.total_amount != null && (!prevB || Number(prevB.total_amount) !== o.total_amount) && (!prevB || (prevB.items || []).length <= 1)) o.items = [{ desc: estDesc(o), qty: 1, price: o.total_amount }];
     const prev = id ? A.bookings.find(x => x.id === id) || (A.file && A.file.b.id === id ? A.file.b : null) : null;
     if (!(await availabilityWarning(o, prev))) return;
@@ -4523,10 +4637,13 @@ document.addEventListener('focusout', e => {
   else { delete B.errors[k]; t.removeAttribute('aria-invalid'); s?.remove(); }
 });
 /* Sign staff out after 30 minutes without activity */
-['pointerdown', 'keydown', 'scroll'].forEach(ev => document.addEventListener(ev, () => { A.lastActive = Date.now(); }, { passive: true }));
-setInterval(async () => { if (A.staff && Date.now() - A.lastActive > IDLE_LIMIT_MS) { await sb.auth.signOut(); A.staff = null; toast('Signed out after 30 minutes without activity.'); if (location.hash.startsWith('#/admin')) render(); } }, 60000);
+/* Activity is shared across tabs, so a forgotten second tab never signs out the tab in use. Idle sign-out only ends this browser's session. */
+const markActive = () => { A.lastActive = Date.now(); try { if (Date.now() - Number(localStorage.getItem('gb_active') || 0) > 15000) localStorage.setItem('gb_active', String(A.lastActive)); } catch {} };
+['pointerdown', 'keydown', 'scroll', 'input', 'touchstart', 'wheel'].forEach(ev => document.addEventListener(ev, markActive, { passive: true, capture: true }));
+const lastActiveAny = () => { let s = 0; try { s = Number(localStorage.getItem('gb_active') || 0); } catch {} return Math.max(A.lastActive, s); };
+setInterval(async () => { if (A.staff && Date.now() - lastActiveAny() > IDLE_LIMIT_MS) { await sb.auth.signOut({ scope: 'local' }); A.staff = null; toast('Signed out after 30 minutes without activity.'); if (location.hash.startsWith('#/admin')) render(); } }, 60000);
 sb.auth.onAuthStateChange(event => {
-  if (event === 'PASSWORD_RECOVERY') setTimeout(() => openModal('Choose a new password', html`<form data-form="new-pass" novalidate>${pwField('np1', 'p1', 'New password', 'new-password', 'minlength="10"')}${pwField('np2', 'p2', 'Type it again', 'new-password', 'minlength="10"')}<p class="err" data-err role="alert"></p><button class="btn" type="submit">Save password</button></form>`), 300);
+  if (event === 'PASSWORD_RECOVERY') { claimLogin(); try { sessionStorage.setItem('gb_reset', '1'); } catch {} A.staff = null; if (location.hash !== '#/admin') location.hash = '#/admin'; else render(); }
   if (event === 'SIGNED_OUT') A.staff = null;
 });
 
@@ -4745,6 +4862,14 @@ async function render() {
 window.addEventListener('hashchange', render);
 (async () => {
   const qs = new URLSearchParams(location.search);
+  { const h = new URLSearchParams(location.hash.replace(/^#/, ''));
+    if (h.get('type') === 'recovery' && h.get('access_token') && h.get('refresh_token')) {
+      await sb.auth.setSession({ access_token: h.get('access_token'), refresh_token: h.get('refresh_token') });
+      await claimLogin();
+      try { sessionStorage.setItem('gb_reset', '1'); } catch {}
+      history.replaceState(null, '', location.pathname + '#/admin');
+    } else if (h.get('error_description')) { history.replaceState(null, '', location.pathname + '#/admin'); setTimeout(() => toast('That reset link has expired or was already used. Ask for a new one with "Forgot password?".', 'error', 9000), 600); }
+  }
   if (qs.get('paytest') === '1') { try { sessionStorage.setItem('gb_paytest', '1'); } catch {} history.replaceState(null, '', location.pathname + (location.hash || '#/pay')); }
   if (qs.get('pg')) {
     const st = qs.get('pg'), ref = (qs.get('ref') || '').replace(/[^A-Z0-9-]/g, ''), rc = (qs.get('rc') || '').replace(/[^A-Z0-9-]/g, '');
