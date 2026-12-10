@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-Uwiom/TAF+Lt5zd5FBwhzQSHiXBOT1BxkpS4O0skX+8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-E7RJDG12ZTT7T/hN7e1WO0KCZcu3HACpHmvk/ZTpaX4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -1674,17 +1674,20 @@ function timeRangeHtml([open, close]) {
 }
 function roomPicker(s) {
   const rooms = roomsFor(s); if (!rooms.length) return '';
-  if (!B.date || !B.end) return html`<div class="room-pick"><h3 style="margin-top:18px">Choose your room</h3><p class="muted small">Pick your check-in and check-out dates first. Then you can see which rooms are free and look at their photos.</p></div>`;
-  const key = B.date + '|' + B.end;
-  if (B.takenKey !== key) loadTaken();
-  const mine = B.cart.filter(c => c.room && c.date < B.end && c.end > B.date).map(c => c.room), loading = B.takenKey !== key || B.takenBusy;
-  return html`<div class="room-pick" id="room-pick"><h3 style="margin-top:18px">Choose your room <span class="muted small" style="font-family:var(--sans)">(optional)</span></h3>
-    <p class="muted small">Tap a photo to see the room. A free room you choose is confirmed straight away.${B.cart.length ? '' : ' Prefer us to choose? Leave it on "Any free room".'}</p>
-    <div class="room-grid" role="radiogroup" aria-label="Room"><article class="room-card any ${!B.room ? 'sel' : ''}"><div class="rc-img">${icon('bed')}</div><div class="rc-b"><b>Any free room</b><small>We choose a free room for you</small><button type="button" class="btn sm ${!B.room ? '' : 'ghost'}" role="radio" aria-checked="${tf(!B.room)}" data-act="b-room" data-id="">${!B.room ? 'Selected' : 'Choose'}</button></div></article>
-    ${rooms.map(r => { const pics = roomPics(r), busy = !loading && (B.taken.has(r.id) || mine.includes(r.id)), sel = B.room === r.id; return html`<article class="room-card ${sel ? 'sel' : ''} ${busy ? 'busy' : ''}">
+  const dated = !!(B.date && B.end), key = dated ? B.date + '|' + B.end : '';
+  if (dated && B.takenKey !== key) loadTaken();
+  const mine = dated ? B.cart.filter(c => c.room && c.date < B.end && c.end > B.date).map(c => c.room) : [], loading = dated && (B.takenKey !== key || B.takenBusy);
+  /* Before dates: every room, so guests can pick the one they like. With dates: only rooms free for those nights. */
+  const list = dated && !loading ? rooms.filter(r => !B.taken.has(r.id) && !mine.includes(r.id)) : rooms;
+  const hidden = rooms.length - list.length;
+  const card = r => { const pics = roomPics(r), sel = B.room === r.id; return html`<article class="room-card ${sel ? 'sel' : ''}">
       <button type="button" class="rc-img" data-act="room-pics" data-id="${r.id}" ${pics.length ? '' : 'disabled'} aria-label="View photos of ${r.name}">${pics[0] ? html`<img src="${pics[0]}" alt="" loading="lazy">` : icon('bed')}${pics.length ? html`<span class="rc-n">${icon('image')} ${pics.length} photo${pics.length === 1 ? '' : 's'}</span>` : ''}</button>
       <div class="rc-b"><b>${r.name}</b><small>${r.room_type}, sleeps ${r.sleeps}</small>${r.rate != null ? html`<small>${money(r.rate, true)} a night</small>` : ''}
-        ${loading ? html`<small class="muted">Checking</small>` : busy ? html`${pill('rejected', mine.includes(r.id) ? 'In your booking' : 'Booked for these dates')}` : html`<button type="button" class="btn sm ${sel ? '' : 'ghost'}" role="radio" aria-checked="${tf(sel)}" data-act="b-room" data-id="${r.id}">${sel ? 'Selected' : 'Choose this room'}</button>`}</div></article>`; })}</div>${fErr('room')}</div>`;
+        ${loading ? html`<small class="muted">Checking</small>` : html`<button type="button" class="btn sm ${sel ? '' : 'ghost'}" role="radio" aria-checked="${tf(sel)}" data-act="b-room" data-id="${r.id}">${sel ? 'Selected' : 'Choose this room'}</button>`}</div></article>`; };
+  return html`<div class="room-pick" id="room-pick"><h3 style="margin-top:18px">Choose your room <span class="muted small" style="font-family:var(--sans)">(optional)</span></h3>
+    <p class="muted small">${dated ? (loading ? 'Checking which rooms are free for your dates.' : list.length ? `${list.length} room${list.length === 1 ? ' is' : 's are'} free for your dates${hidden ? `. ${hidden} booked room${hidden === 1 ? ' is' : 's are'} not shown` : ''}. Tap a photo to see the room.` : 'All rooms are booked for these dates. Please try other dates or chat with us on WhatsApp.') : 'Here are all our rooms. Tap a photo to see the room and choose the one you like, then pick your dates. We only show rooms that are free for your dates.'}</p>
+    <div class="room-grid" role="radiogroup" aria-label="Room">${!dated || list.length ? html`<article class="room-card any ${!B.room ? 'sel' : ''}"><div class="rc-img">${icon('bed')}</div><div class="rc-b"><b>Any free room</b><small>We choose a free room for you</small><button type="button" class="btn sm ${!B.room ? '' : 'ghost'}" role="radio" aria-checked="${tf(!B.room)}" data-act="b-room" data-id="">${!B.room ? 'Selected' : 'Choose'}</button></div></article>` : ''}
+    ${list.map(card)}</div>${fErr('room')}</div>`;
 }
 async function loadTaken() {
   const key = B.date + '|' + B.end; if (B.takenBusy === key) return;
@@ -1713,9 +1716,11 @@ function calHtml() {
   for (let i = 0; i < offset; i++) cells.push(html`<span></span>`);
   for (let d = 1; d <= days; d++) {
     const ds = `${y}-${pad(m + 1)}-${pad(d)}`, st = B.avail[ds] || 'open';
-    const dis = ds < t || ds > max || st === 'full' || st === 'blocked';
+    /* A fully booked day can still be the check-out day: the guest does not stay that night. */
+    const outOk = !!(svcById(B.sid)?.stay_mode && B.date && !B.end && ds > B.date && st === 'full');
+    const dis = ds < t || ds > max || ((st === 'full' || st === 'blocked') && !outOk);
     const sel = ds === B.date || ds === B.end, rng = s.stay_mode && B.date && B.end && ds > B.date && ds < B.end;
-    const lbl = `${fmtDay(ds)}${st === 'full' ? ', fully booked' : st === 'blocked' ? ', unavailable' : st === 'limited' ? ', few spaces left' : ''}${sel ? ', selected' : ''}`;
+    const lbl = `${fmtDay(ds)}${outOk ? ', fully booked, check-out possible' : st === 'full' ? ', fully booked' : st === 'blocked' ? ', unavailable' : st === 'limited' ? ', few spaces left' : ''}${sel ? ', selected' : ''}`;
     cells.push(html`<button class="day ${st} ${ds === t ? 'today' : ''} ${sel ? 'sel' : ''} ${rng ? 'range' : ''}" data-act="b-day" data-d="${ds}" aria-label="${lbl}" aria-pressed="${tf(sel)}" ${dis ? 'disabled' : ''}>${d}</button>`);
   }
   return html`<div class="cal"><div class="cal-head"><button class="icon-btn" data-act="b-month" data-dir="-1" aria-label="Previous month" ${canPrev ? '' : 'disabled'}>${icon('back')}</button>
@@ -4346,9 +4351,9 @@ const ACT = {
     if (s.stay_mode) {
       if (!B.date || B.end || d <= B.date) { B.date = d; B.end = null; }
       else {
-        for (let x = B.date; x < d; x = addDays(x, 1)) if (['full', 'blocked'].includes(B.avail[x])) { toast(`${fmtDate(x)} is unavailable. Please choose a shorter stay.`, 'error'); return; }
-        if (nights(B.date, d) > 30) { toast('Online stays are limited to 30 nights. Please contact us for longer stays.', 'error'); return; }
-        B.end = d;
+        let clash = null; for (let x = B.date; x < d; x = addDays(x, 1)) if (['full', 'blocked'].includes(B.avail[x])) { clash = x; break; }
+        if (clash || nights(B.date, d) > 30) { B.date = d; B.end = null; toast(clash ? `${fmtDate(clash)} is fully booked, so ${fmtDate(d)} is now your check-in. Choose your check-out date.` : 'Online stays are limited to 30 nights, so this is now your check-in. Choose your check-out date.', 'error', 6000); }
+        else B.end = d;
       }
     } else B.date = d;
     B.errors = {}; redrawStep(); $(`.day[data-d="${d}"]`)?.focus();
