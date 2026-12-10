@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-0XfNs3NdTQYhd/hRT31AMMU8K1mCP9FfKdEbHK6C7TQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-bqcmZXqQLkVGHDR4vpKSbykrYHBUvMdI25lPkBegLgE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -857,6 +857,44 @@ section{padding:clamp(26px,3.2vw,46px) 0}
 /* Gallery videos: a play badge */
 .masonry button.is-video{cursor:pointer}
 .masonry button.is-video::after{content:"";position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:color-mix(in srgb,var(--ink) 62%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%23fff'/%3E%3C/svg%3E") center/28px no-repeat;pointer-events:none}
+
+/* Seasonal decorations */
+.announce.xm-greet{position:relative;background:#9b1c1c;color:#fff;font-weight:600;padding:10px 52px}
+.announce.xm-greet::before,.announce.xm-greet span::after{content:"\2605";color:#f6c945;margin:0 8px}
+.xm-gx{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer;border-radius:50%}
+.xm-gx:hover{background:rgba(255,255,255,.15)}.xm-gx:focus-visible{outline:2px solid #f6c945}
+@media (max-width:420px){.announce.xm-greet{padding:10px 46px 10px 12px;text-align:left}.announce.xm-greet::before{margin-left:0}}
+.xm-lights{position:absolute;left:0;right:0;top:100%;height:28px;display:flex;overflow:hidden;pointer-events:none;z-index:1}
+.xm-lights i{position:relative;flex:0 0 46px;height:12px;border-bottom:2px solid rgba(40,48,36,.8);border-radius:0 0 50% 50%/0 0 100% 100%}
+.xm-lights i::after{content:"";position:absolute;left:50%;bottom:-12px;width:8px;height:12px;margin-left:-4px;border-radius:45% 45% 50% 50%/35% 35% 65% 65%;background:var(--b);box-shadow:0 0 7px 1px var(--b);animation:xm-blink 1.8s ease-in-out infinite}
+.xm-lights i:nth-child(4n+1){--b:#ff4a4a}.xm-lights i:nth-child(4n+2){--b:#ffd23f}.xm-lights i:nth-child(4n+3){--b:#3fd47a}.xm-lights i:nth-child(4n){--b:#4fa3ff}
+.xm-lights i:nth-child(4n+2)::after{animation-delay:.45s}.xm-lights i:nth-child(4n+3)::after{animation-delay:.9s}.xm-lights i:nth-child(4n)::after{animation-delay:1.35s}
+.site-header:has(.nav-links.open) .xm-lights{display:none}
+@keyframes xm-blink{0%,100%{opacity:1}50%{opacity:.3;box-shadow:none}}
+.xm-snow{position:fixed;inset:0;pointer-events:none;z-index:54;overflow:hidden}
+.xm-snow b{position:absolute;top:-14px;border-radius:50%;background:#fff;box-shadow:0 0 2px 1px rgba(60,70,90,.45);opacity:.85;animation:xm-fall linear infinite}
+.xm-snow.conf b{border-radius:1px;box-shadow:none;opacity:.9}
+.xm-snow.conf b:nth-child(4n+1){background:#e8b84a}.xm-snow.conf b:nth-child(4n+2){background:#e5484d}.xm-snow.conf b:nth-child(4n+3){background:#3fb27f}.xm-snow.conf b:nth-child(4n){background:#4f8fe8}
+@keyframes xm-fall{to{transform:translate3d(36px,calc(100vh + 30px),0) rotate(320deg)}}
+.xm-tree{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 54px);width:64px;z-index:55;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.xm-tree svg{display:block;width:100%;height:auto}
+.xt-star{fill:#f6c945;transform-origin:30px 10px;animation:xm-twinkle 2.2s ease-in-out infinite}
+.xt-orn circle{animation:xm-blink 2s ease-in-out infinite}.xt-orn circle:nth-child(3n+1){fill:#e53935}.xt-orn circle:nth-child(3n+2){fill:#ffd23f;animation-delay:.6s}.xt-orn circle:nth-child(3n){fill:#4fa3ff;animation-delay:1.2s}
+@keyframes xm-twinkle{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.xm-music{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:55;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:#9b1c1c;color:#fff;font:600 14px/1.2 var(--sans);box-shadow:0 8px 20px -8px rgba(0,0,0,.55);cursor:pointer}
+.xm-music:hover{background:#b42323}.xm-music[aria-pressed=true]{background:#1f5a36}
+.xm-music:focus-visible{outline:3px solid #f6c945;outline-offset:2px}
+.xm-music .s{display:none}
+.ny-card{position:fixed;left:50%;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 84px);transform:translateX(-50%);z-index:56;width:min(calc(100vw - 24px),440px);box-sizing:border-box;background:linear-gradient(140deg,#14254a,#0b1630);border:2px solid #d9b45a;color:#fff;border-radius:16px;padding:20px 56px 20px 22px;box-shadow:0 24px 50px -20px rgba(0,0,0,.6);animation:ny-in .7s ease-out}
+.ny-card .ny-t{margin:0 0 6px;font:600 1.7rem/1.15 var(--serif);color:#f6d27a}
+.ny-card p{margin:0;font-size:1rem;line-height:1.45;overflow-wrap:anywhere}
+.ny-card .ny-x{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.ny-card .ny-x:hover{background:rgba(255,255,255,.12)}
+@keyframes ny-in{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (max-width:560px){.xm-tree{width:44px}.season.hide-m{display:none}}
+@media (max-width:420px){.xm-music .l{display:none}.xm-music .s{display:inline}.ny-card .ny-t{font-size:1.45rem}}
+@media (prefers-reduced-motion:reduce){.xm-snow{display:none}.xm-lights i::after,.xt-star,.xt-orn circle,.ny-card{animation:none}}
+@media print{.season,.xm-lights{display:none!important}}
 </style>
 </head>
 <body>
@@ -4095,12 +4133,158 @@ function parseHash() {
   const [p, qs] = (h.slice(2) || '').split('?');
   return { path: p.split('/').filter(Boolean).map(decodeURIComponent), q: Object.fromEntries(new URLSearchParams(qs || '')) };
 }
+/* Seasonal decorations (Botswana time): Christmas lights, tree, snow and carols from xmas_from to xmas_until (default 1 to 25 December),
+   then a New Year message for newyear_days days (default 2). Staff can switch it off with season_decor. Preview with ?season=xmas, newyear or off. */
+const Season = (() => {
+  let box = null, cur = '', music = null;
+  function today() {
+    const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Gaborone', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+    const g = t => (p.find(x => x.type === t) || {}).value || '';
+    return { y: +g('year'), md: g('month') + '-' + g('day') };
+  }
+  function which() {
+    const f = new URLSearchParams(location.search).get('season');
+    if (f === 'xmas' || f === 'newyear') return f;
+    if (f === 'off' || /^(no|off|false)$/i.test(set('season_decor', 'yes'))) return '';
+    const { md } = today(), ok = s => /^\d{2}-\d{2}$/.test(s) ? s : '';
+    const from = ok(set('xmas_from')) || '12-01', until = ok(set('xmas_until')) || '12-25';
+    if (md >= from && md <= until) return 'xmas';
+    const nd = Math.min(31, Math.max(0, parseInt(set('newyear_days', '2'), 10) || 0));
+    if (md.slice(0, 3) === '01-' && +md.slice(3) <= nd) return 'newyear';
+    return '';
+  }
+  const flakes = (n, conf) => Array.from({ length: n }, () => {
+    const s = conf ? 5 + Math.random() * 4 : 3 + Math.random() * 4;
+    return '<b style="left:' + (Math.random() * 100).toFixed(1) + '%;width:' + s.toFixed(1) + 'px;height:' + (conf ? s * 1.6 : s).toFixed(1) + 'px;animation-duration:' + (9 + Math.random() * 9).toFixed(1) + 's;animation-delay:-' + (Math.random() * 18).toFixed(1) + 's"></b>';
+  }).join('');
+  const TREE = '<svg viewBox="0 0 60 80" aria-hidden="true"><path class="xt-star" d="M30 2l2.6 5.3 5.8.8-4.2 4.1 1 5.8L30 15.3 24.8 18l1-5.8-4.2-4.1 5.8-.8z"/><path fill="#1d6b3c" d="M30 14 15 35h7L10 53h8L5 72h50L42 53h8L38 35h7z"/><path fill="#16552f" d="M30 14 38 35h7L30 24zM42 53h8L36 42zM55 72 44 58l-5 14z" opacity=".55"/><rect x="26" y="72" width="8" height="7" rx="1" fill="#6b4226"/><path d="M19 45q11 6 23-3M13 62q17 8 34-3" stroke="#e6c25e" stroke-width="1.3" fill="none"/><g class="xt-orn"><circle cx="26" cy="31" r="2.2"/><circle cx="35" cy="39" r="2.2"/><circle cx="22" cy="50" r="2.4"/><circle cx="38" cy="54" r="2.4"/><circle cx="29" cy="64" r="2.5"/><circle cx="16" cy="67" r="2.3"/><circle cx="44" cy="68" r="2.3"/></g></svg>';
+  function lights() {
+    const h = $('#hdr'); if (!h || h.querySelector('.xm-lights')) return;
+    const d = document.createElement('div'); d.className = 'xm-lights'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i></i>'.repeat(60); h.appendChild(d);
+  }
+  // Greeting strip in the announcement bar. A staff announcement always wins. Text: setting xmas_greeting (empty hides it).
+  function greet() {
+    const a = $('#announce'); if (!a || set('announcement')) return;
+    let closed = false; try { closed = sessionStorage.getItem('xm-greet-closed') === '1'; } catch {}
+    const msg = String(set('xmas_greeting', "Season's greetings from " + set('short_name', 'Grand Bay Resort') + '!') || '').trim();
+    if (closed || !msg) return;
+    a.textContent = ''; a.classList.add('xm-greet'); a.hidden = false;
+    const t = document.createElement('span'); t.textContent = msg;
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'xm-gx'; x.setAttribute('aria-label', 'Close greeting'); x.innerHTML = '&times;';
+    x.addEventListener('click', () => { ungreet(); try { sessionStorage.setItem('xm-greet-closed', '1'); } catch {} });
+    a.append(t, x);
+  }
+  function ungreet() { const a = $('#announce'); if (a && a.classList.contains('xm-greet')) { a.classList.remove('xm-greet'); if (!set('announcement')) { a.hidden = true; a.textContent = ''; } } }
+  function build(mode) {
+    off(); cur = mode;
+    box = document.createElement('div'); box.className = 'season'; box.setAttribute('aria-label', mode === 'xmas' ? 'Christmas decorations' : 'New Year greeting');
+    if (mode === 'xmas') {
+      box.innerHTML = '<div class="xm-snow" aria-hidden="true">' + flakes(26) + '</div><div class="xm-tree" aria-hidden="true">' + TREE + '</div><button type="button" class="xm-music" aria-pressed="false"><span aria-hidden="true">&#9835;</span><span class="l">Play Christmas music</span><span class="s">Carols</span></button>';
+      box.querySelector('.xm-music').addEventListener('click', toggleMusic);
+    } else {
+      const y = today().y, key = 'ny-closed-' + y;
+      let closed = false; try { closed = sessionStorage.getItem(key) === '1'; } catch {}
+      const t = document.createElement('div');
+      t.innerHTML = '<div class="xm-snow conf" aria-hidden="true">' + flakes(30, true) + '</div>' + (closed ? '' : '<div class="ny-card" role="status"><p class="ny-t"></p><p class="ny-m"></p><button type="button" class="ny-x" aria-label="Close message">&times;</button></div>');
+      box.append(...t.childNodes);
+      const c = box.querySelector('.ny-card');
+      if (c) {
+        const fill = s => String(s).split('{year}').join(String(y));
+        c.querySelector('.ny-t').textContent = fill(set('newyear_title', 'Happy New Year {year}!'));
+        c.querySelector('.ny-m').textContent = fill(set('newyear_message', 'Thank you for celebrating with us. We look forward to welcoming you to ' + set('short_name', 'Grand Bay Resort') + ' in {year}.'));
+        c.querySelector('.ny-x').addEventListener('click', () => { c.remove(); try { sessionStorage.setItem(key, '1'); } catch {} });
+      }
+    }
+    document.body.appendChild(box);
+  }
+  function off() { Carols.stop(); box?.remove(); box = null; cur = ''; document.querySelectorAll('.xm-lights').forEach(e => e.remove()); ungreet(); }
+  function toggleMusic(e) {
+    const b = e.currentTarget, on = b.getAttribute('aria-pressed') !== 'true';
+    if (on) Carols.start(() => setBtn(b, false)); else Carols.stop();
+    setBtn(b, on);
+  }
+  function setBtn(b, on) { if (!b.isConnected) return; b.setAttribute('aria-pressed', String(on)); b.querySelector('.l').textContent = on ? 'Pause music' : 'Play Christmas music'; b.querySelector('.s').textContent = on ? 'Pause' : 'Carols'; }
+  function mount(pg) {
+    const mode = which();
+    if (!mode) { if (cur) off(); return; }
+    if (mode !== cur || !box?.isConnected) build(mode);
+    $('#announce')?.classList.remove('xm-greet');
+    if (mode === 'xmas') { lights(); greet(); }
+    box.classList.toggle('hide-m', pg === 'book');
+  }
+  return { mount, off };
+})();
+/* Jingle Bells (public domain, 1857) played with bell tones generated in the browser (no audio files). */
+const Carols = (() => {
+  let ctx = null, master = null, timer = 0, next = 0, i = 0, onEnd = null;
+  const BEAT = 60 / 168;
+  const V = 'G4 1 E5 1 D5 1 C5 1 G4 3 G4 .5 G4 .5|G4 1 E5 1 D5 1 C5 1 A4 4|A4 1 F5 1 E5 1 D5 1 B4 4|G5 1 G5 1 F5 1 D5 1 E5 4|G4 1 E5 1 D5 1 C5 1 G4 4|G4 1 E5 1 D5 1 C5 1 A4 3 A4 1|A4 1 F5 1 E5 1 D5 1 G5 1 G5 1 G5 1 G5 1|A5 1 G5 1 F5 1 D5 1 C5 3 R 1';
+  const C = 'E5 1 E5 1 E5 2 E5 1 E5 1 E5 2|E5 1 G5 1 C5 1.5 D5 .5 E5 4|F5 1 F5 1 F5 1.5 F5 .5 F5 1 E5 1 E5 1 E5 .5 E5 .5|E5 1 D5 1 D5 1 E5 1 D5 2 G5 2|E5 1 E5 1 E5 2 E5 1 E5 1 E5 2|E5 1 G5 1 C5 1.5 D5 .5 E5 4|F5 1 F5 1 F5 1.5 F5 .5 F5 1 E5 1 E5 1 E5 .5 E5 .5|G5 1 G5 1 F5 1 D5 1 C5 4';
+  const CH = ['C C', 'C F', 'F G', 'G C', 'C C', 'C F', 'F G', 'G C', 'C C', 'C C', 'F C', 'D G', 'C C', 'C C', 'F C', 'G C'];
+  const SEMI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  const hz = n => 440 * Math.pow(2, (SEMI[n[0]] + 12 * (+n[1] + 1) - 69) / 12);
+  const BASS = { C: 'C3', F: 'F2', G: 'G2', D: 'D3' };
+  // One event list for the whole song: [beat, kind, freq, beats]
+  const SONG = (() => {
+    const ev = []; let beat = 0;
+    (V + '|' + C).split('|').forEach((line, li) => {
+      const start = beat, tk = line.trim().split(/\s+/);
+      for (let k = 0; k < tk.length; k += 2) { const d = +tk[k + 1]; if (tk[k] !== 'R') ev.push([beat, 'm', hz(tk[k]), d]); beat += d; }
+      CH[li].split(' ').forEach((ch, bar) => { const r = hz(BASS[ch]); for (let q = 0; q < 4; q += 2) ev.push([start + bar * 4 + q, 'b', q ? r * 1.4983 : r, 1.6]); });
+      for (let q = 0; q < 8; q++) ev.push([start + q, 's', 0, 0]);
+    });
+    ev.sort((a, b) => a[0] - b[0]); ev.len = beat; return ev;
+  })();
+  let noise = null;
+  function bell(t, f, d) {
+    const len = Math.max(.35, d * BEAT * 1.6);
+    [[1, .16, 'sine'], [2, .05, 'sine'], [3.01, .025, 'triangle']].forEach(([m, g0, type]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = f * m;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(g0, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + len / m);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + len / m + .05);
+    });
+  }
+  function bass(t, f, d) {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = f;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.13, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + d * BEAT);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + d * BEAT + .05);
+  }
+  function sleigh(t, strong) {
+    if (!noise) { const n = ctx.sampleRate * .3, b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0); for (let k = 0; k < n; k++) d[k] = Math.random() * 2 - 1; noise = b; }
+    const s = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noise; hp.type = 'highpass'; hp.frequency.value = 7000;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(strong ? .09 : .05, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + .14);
+    s.connect(hp); hp.connect(g); g.connect(master); s.start(t); s.stop(t + .16);
+  }
+  function tick() {
+    while (next < ctx.currentTime + .6) {
+      const e = SONG[i % SONG.length], loop = Math.floor(i / SONG.length), t = next0 + (loop * SONG.len + e[0]) * BEAT;
+      if (t > ctx.currentTime + .6) break;
+      if (e[1] === 'm') bell(t, e[2], e[3]); else if (e[1] === 'b') bass(t, e[2], e[3]); else sleigh(t, e[0] % 2 === 0);
+      next = t; i++;
+    }
+    timer = setTimeout(tick, 150);
+  }
+  let next0 = 0;
+  function start(cb) {
+    try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); } catch { return; }
+    stop(); onEnd = cb;
+    master = ctx.createGain(); master.gain.setValueAtTime(.0001, ctx.currentTime); master.gain.exponentialRampToValueAtTime(.6, ctx.currentTime + .8); master.connect(ctx.destination);
+    next0 = ctx.currentTime + .15; next = 0; i = 0; tick();
+  }
+  function stop() {
+    clearTimeout(timer); timer = 0;
+    if (master && ctx) { const m = master; m.gain.cancelScheduledValues(ctx.currentTime); m.gain.setValueAtTime(m.gain.value, ctx.currentTime); m.gain.linearRampToValueAtTime(0, ctx.currentTime + .25); setTimeout(() => { try { m.disconnect(); } catch {} }, 400); }
+    master = null; const f = onEnd; onEnd = null; f && f();
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden && master) stop(); });
+  return { start, stop };
+})();
 let publicReady = null;
 async function render() {
   const r = parseHash(); if (!r) return;
   const { path, q } = r;
   if (path[0] === 'staff') { history.replaceState(null, '', '#/admin' + (path[1] ? '/' + path[1] : '')); path[0] = 'admin'; }
-  if (path[0] === 'admin') { clearInterval(heroTimer); if (modal.open) closeModal(); if (!S.settings.business_name) await loadSettings().catch(() => {}); renderAdmin(path[1]); return; }
+  if (path[0] === 'admin') { clearInterval(heroTimer); Season.off(); if (modal.open) closeModal(); if (!S.settings.business_name) await loadSettings().catch(() => {}); renderAdmin(path[1]); return; }
   renderToken++;
   if (!S.loaded) { publicReady ||= loadPublic(); try { await publicReady; } catch (e) { publicReady = null; $('#main').innerHTML = String(html`<div class="wrap" style="padding:120px 16px"><div class="empty">${icon('ban')}<p>We could not load the website right now. Please check your connection.</p><button class="btn sm" data-act="reload">Try again</button></div></div>`); ACT.reload = () => location.reload(); return; } }
   if (modal.open && !modal.classList.contains('ad-pop')) closeModal();
@@ -4112,6 +4296,7 @@ async function render() {
   document.body.classList.toggle('has-hero', !!heroPage);
   if (!FX.ready) fxDetect();
   renderChrome(path);
+  Season.mount(pg);
   showCookie();
   vaMount(); agentTools();
   if (modal.open && pg !== 'specials') closeModal();
