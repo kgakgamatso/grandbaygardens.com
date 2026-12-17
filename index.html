@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-qz+5hBiDGsMkMn76e31IAB10fSPLrxBIU5OPf8PCwe8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-vuH9RQUBro7j1VX55z173Z0EzsexFRmXt/7zqnWZgQg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -756,6 +756,8 @@ body.is-admin .cookie{display:none}
 .doc-biz{text-align:right;font-size:14px;white-space:pre-line}
 .doc h1{font-size:26px;margin:0 0 2px}
 .doc .doc-no{margin:0 0 10px;color:var(--faint)}
+.doc .doc-sub{font-size:15px;margin:14px 0 4px;text-decoration:underline}
+.doc .doc-terms{margin:0 0 10px;padding-left:22px}.doc .doc-terms li{margin:2px 0}
 .doc table{width:100%;border-collapse:collapse;margin:12px 0}
 .doc th,.doc td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left;background:none}
 .doc .num{text-align:right}
@@ -1912,10 +1914,20 @@ const PUB_ACT = {
   'cookie-open': () => showCookie(true)
 };
 function addrLines() { const name = String(set('business_name') || '').trim().toLowerCase(); return String(set('address') || '').split(/\r?\n/).map(x => x.trim()).filter(x => x && x.toLowerCase() !== name); }
+/* Letterhead lines under the business name, skipping any line that repeats the name (the address setting may start with it). */
+function docBizLines() {
+  const seen = new Set([set('business_name').toLowerCase()]);
+  return [set('legal_name'), ...addrLines()].map(l => String(l || '').trim()).filter(l => l && !seen.has(l.toLowerCase()) && seen.add(l.toLowerCase())).map(l => '\n' + l);
+}
+/* Numbered terms and the bank details, printed on every quotation. Both are edited in Settings > Bookings. */
+function quoteTerms() {
+  const terms = set('quote_terms').split('\n').map(s => s.trim()).filter(Boolean), bank = set('bank_details');
+  return html`${bank ? html`<h3 class="doc-sub">Banking details</h3><p style="white-space:pre-line">${bank}</p>` : ''}${terms.length ? html`<h3 class="doc-sub">Terms and conditions</h3><ol class="doc-terms">${terms.map(x => html`<li>${x}</li>`)}</ol>` : ''}`;
+}
 function printDoc(body) {
   const logo = safeUrl(set('logo_url'));
   const p = $('#print-area');
-  p.innerHTML = String(html`<div class="doc"><header class="doc-head">${logo ? html`<img src="${logo}" alt="">` : logoSvg()}<div class="doc-biz"><b>${set('business_name')}</b>${set('legal_name') ? '\n' + set('legal_name') : ''}\n${addrLines().join('\n')}\n${phones().join(' | ')}${emails().length ? '\n' + emails().join(' | ') : ''}</div></header>${body}<footer class="doc-foot"><span>${set('receipt_footer')}</span><span class="doc-qr" aria-hidden="true"></span></footer></div>`);
+  p.innerHTML = String(html`<div class="doc"><header class="doc-head">${logo ? html`<img src="${logo}" alt="">` : logoSvg()}<div class="doc-biz"><b>${set('business_name')}</b>${docBizLines().join('')}\n${phones().join(' | ')}${emails().length ? '\n' + emails().join(' | ') : ''}</div></header>${body}<footer class="doc-foot"><span>${set('receipt_footer')}</span><span class="doc-qr" aria-hidden="true"></span></footer></div>`);
   const doc = $('.doc', p), title = $('h1', doc)?.textContent.trim() || '', no = $('.doc-no', doc)?.textContent.trim() || '';
   const ref = (doc.textContent.match(/GB-[A-Z0-9]{8}/) || [])[0];
   const text = [set('business_name'), `${title}: ${no}`, ref && !no.includes(ref) ? `Booking ${ref}` : '', phones()[0] ? `Questions: ${phones()[0]}` : '', location.origin + location.pathname].filter(Boolean).join('\n');
@@ -2013,13 +2025,13 @@ async function logQuote(subject) {
 function printGuestQuote() {
   const rows = allItems().map(c => ({ c, x: estParts(c) })).filter(r => r.x), total = rows.reduce((a, r) => a + (r.x.amount || 0), 0), open = rows.some(r => r.x.amount == null);
   const no = 'QW-' + todayISO().replace(/-/g, '').slice(2) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(3)), x => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('');
-  printDoc(html`${docHead('Quotation', no, todayISO())}<div class="doc-meta"><div><b>Prepared for</b><br>${B.name}<br>${B.phone}${B.email ? html`<br>${B.email}` : ''}</div><div><b>Valid until</b><br>${fmtDate(addDays(todayISO(), 14))}</div></div>
+  printDoc(html`${docHead('Quotation', no, todayISO())}<div class="doc-meta"><div><b>Prepared for</b><br>${B.name}<br>${B.phone}${B.email ? html`<br>${B.email}` : ''}</div><div><b>Valid until</b><br>${fmtDate(addDays(todayISO(), 30))}</div></div>
     <table><thead><tr><th>Service</th><th>Details</th><th class="num">Rate</th><th class="num">Qty</th><th class="num">Amount</th></tr></thead>
       <tbody>${rows.map(({ c, x }) => html`<tr><td>${x.s.name}${x.p ? ` (${x.p.name})` : ''}</td><td>${itemWhen(c)}, ${c.guests} guest${Number(c.guests) === 1 ? '' : 's'}</td><td class="num">${x.rate != null ? `${pm(x.rate)}${x.unit ? ' ' + x.unit : ''}` : 'On request'}</td><td class="num">${x.rate != null ? x.qtyText : '-'}</td><td class="num">${x.amount != null ? pm(x.amount) : x.nopay ? '' : 'On request'}</td></tr>`)}</tbody>
       <tfoot><tr><td colspan="4" class="num"><b>${open ? 'Estimated total (excluding items on request)' : 'Estimated total'}</b></td><td class="num"><b>${pm(total)}</b></td></tr></tfoot></table>
     ${B.notes ? html`<p><b>Notes:</b> ${B.notes}</p>` : ''}
     <p><b>This is not a confirmed booking.</b> A booking is only secured once payment is received or the resort confirms it.</p>
-    <p>This quotation is based on our published prices and is valid for 14 days. Availability is confirmed when you book.${open ? ' Items marked "On request" are priced by our team.' : ''}</p>${set('payment_instructions') ? html`<p>${set('payment_instructions')}</p>` : ''}`);
+    <p>This quotation is based on our published prices. Availability is confirmed when you book.${open ? ' Items marked "On request" are priced by our team.' : ''}</p>${set('payment_instructions') ? html`<p>${set('payment_instructions')}</p>` : ''}${quoteTerms()}`);
 }
 function reviewExtras() {
   const s = svcById(B.sid);
@@ -3054,7 +3066,7 @@ async function printQuote() {
     Object.assign(f.b, up.data); drawFile();
   }
   const t = fileTotals();
-  printDoc(html`${docHead('Quotation', f.b.quote_no, (f.b.quoted_at || '').slice(0, 10) || todayISO())}${docCustomer(f.b)}${docItems(f.items, t.total, null)}<p>This quotation is valid for 14 days from the date above. Your booking is secured once our team confirms it.</p>`);
+  printDoc(html`${docHead('Quotation', f.b.quote_no, (f.b.quoted_at || '').slice(0, 10) || todayISO())}${docCustomer(f.b)}${docItems(f.items, t.total, null)}${quoteTerms()}<p><b>Thank you for your business!</b></p>`);
 }
 function printConfirmation() {
   const f = A.file, t = fileTotals();
