@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-aSsqzHqBPBdmT2oBy8kYQENnlktukzpzR1P/XcK52wE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-bHxEDFwuVDTKf9PgbSnCIcI2Dn2ZaK3N2vho3VAcSuc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -1808,19 +1808,36 @@ function priceQty(s, p, guests, n) {
   }
   return { rate, unit, qty, parts, g, gl };
 }
-function estimate(s, p, guests, n, room) {
+/* A package can be limited to some nights of the week (packages.nights holds the weekday numbers of the nights it covers, 0 = Sunday night).
+   Other nights of the same stay are charged the normal rate: the room's own rate, or the service's standard package when no room is chosen. */
+const pkgNights = p => String(p?.nights ?? '').split(',').map(x => x.trim()).filter(x => /^[0-6]$/.test(x)).map(Number);
+const ratedRooms = () => ((typeof A !== 'undefined' && A.rooms) || S.rooms || []).filter(r => r.rate != null && r.active !== false);
+const anyPkgs = () => (typeof A !== 'undefined' && A.packages) || S.packages || [];
+function normalNight(s, room) {
+  if (room && room.rate != null) return Number(room.rate);
+  const q = anyPkgs().filter(x => x.service_id === s.id && x.active !== false && x.price != null && !pkgNights(x).length).sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))[0];
+  return q ? Number(q.price) : s.price_from != null ? Number(s.price_from) : null;
+}
+function estimate(s, p, guests, n, room, start) {
   const nn = Math.max(1, Number(n) || 1);
+  const extra = room && room.rate != null ? Math.max(0, Number(room.rate) - Math.min(...ratedRooms().map(r => Number(r.rate)), Number(room.rate))) : 0;
+  const days = s.stay_mode && start && p && p.price != null ? pkgNights(p) : [];
+  if (days.length) {
+    let on = 0; for (let i = 0; i < nn; i++) if (days.includes(parseISO(addDays(start, i)).getDay())) on++;
+    const off = nn - on, special = Number(p.price) + extra, reg = normalNight(s, room);
+    if (off && reg == null) return null;
+    if (off) return { amount: special * on + reg * off, night: on ? null : reg, text: [on ? `${money(special, true)} × ${on} night${on > 1 ? 's' : ''} (${p.name})` : '', `${money(reg, true)} × ${off} night${off > 1 ? 's' : ''} at the normal rate${on ? '' : `, ${p.name} is not available on these nights`}`].filter(Boolean).join(' + ') };
+  }
   if (room && room.rate != null) {
-    const base = Math.min(...((typeof A !== 'undefined' && A.rooms) || []).filter(r => r.rate != null).map(r => Number(r.rate)), Number(room.rate));
-    const night = p && p.price != null && s.stay_mode ? Number(p.price) + Math.max(0, Number(room.rate) - base) : Number(room.rate);
-    return { amount: night * nn, text: `${money(night, true)} a night × ${nn} night(s)` };
+    const night = p && p.price != null && s.stay_mode ? Number(p.price) + extra : Number(room.rate);
+    return { amount: night * nn, night, text: `${money(night, true)} a night × ${nn} night(s)` };
   }
   const q = priceQty(s, p, guests, n);
   if (q.rate == null) return null;
   return { amount: q.rate * q.qty, text: q.parts.length ? `${money(q.rate, s.stay_mode)} × ${q.parts.join(' × ')}` : `${money(q.rate, s.stay_mode)} ${q.unit}`.trim() };
 }
 function estRow(s, p) {
-  const est = estimate(s, p, B.guests, s.stay_mode && B.date && B.end ? nights(B.date, B.end) : 0, null);
+  const est = estimate(s, p, B.guests, s.stay_mode && B.date && B.end ? nights(B.date, B.end) : 0, s.stay_mode && B.room ? roomById(B.room) : null, B.date);
   return est ? html`<dt>Estimated total</dt><dd class="price">${money(est.amount, s.stay_mode)}</dd><dt></dt><dd class="faint small">${est.text}. We will confirm the final price.</dd>` : html`<dt>Price</dt><dd class="price">${priceText(s)}</dd>`;
 }
 /* Cookie and privacy notice */
@@ -1965,7 +1982,7 @@ Object.assign(ICONS, {
 });
 Object.assign(ROLE_LABEL, { housekeeping: 'Housekeeping', kitchen: 'Kitchen', maintenance: 'Maintenance Officer' });
 const PURPOSES = ['Leisure', 'Family day', 'Birthday', 'Anniversary', 'Honeymoon', 'Wedding', 'Business or meeting', 'Team building', 'Photoshoot', 'Other'];
-const itemEst = c => { const s = svcById(c.sid); if (!s) return null; return estimate(s, S.packages.find(x => x.id === c.pid), c.guests, s.stay_mode && c.date && c.end ? nights(c.date, c.end) : 0, null); };
+const itemEst = c => { const s = svcById(c.sid); if (!s) return null; return estimate(s, S.packages.find(x => x.id === c.pid), c.guests, s.stay_mode && c.date && c.end ? nights(c.date, c.end) : 0, s.stay_mode && c.room ? roomById(c.room) : null, c.date); };
 
 function bookSummary() {
   const s = svcById(B.sid), p = S.packages.find(x => x.id === B.pid);
@@ -1995,6 +2012,12 @@ function estParts(c) {
   const p = S.packages.find(x => x.id === c.pid), q = priceQty(s, p, c.guests, s.stay_mode && c.date && c.end ? nights(c.date, c.end) : 1);
   if (s.pay_at_booking === false) return { s, p, rate: null, unit: '', qty: q.g, qtyText: q.gl, amount: null, nopay: true };
   if (q.rate == null) return { s, p, rate: null, unit: q.unit, qty: q.g, qtyText: q.gl, amount: null };
+  // Stays priced per night: the chosen room's rate, and packages limited to some nights (the rest at the normal rate)
+  if (s.stay_mode && c.date && c.end && (c.room || pkgNights(p).length)) {
+    const e = itemEst(c), nn = nights(c.date, c.end);
+    if (e && e.night != null) return { s, p, rate: e.night, unit: 'per night', qty: nn, qtyText: `${nn} night${nn > 1 ? 's' : ''}`, amount: e.amount };
+    if (e) return { s, p, rate: e.amount, unit: e.text, qty: 1, qtyText: '1', amount: e.amount };
+  }
   return { s, p, rate: q.rate, unit: q.unit, qty: q.qty, qtyText: q.parts.join(' × ') || '1', amount: q.rate * q.qty };
 }
 const itemWhen = c => `${fmtDay(c.date)}${c.end ? ` to ${fmtDay(c.end)}` : ''}${c.time ? `, ${c.time}${c.etime ? ` to ${c.etime}` : ''}` : ''}${c.room && roomById(c.room) ? `, ${roomById(c.room).name}` : ''}`;
@@ -2388,6 +2411,7 @@ const ENT = {
     cols: [['', r => html`${safeUrl(r.image_url) ? html`<img class="thumb" style="margin:0" src="${safeUrl(r.image_url)}" alt="" loading="lazy">` : ''}`], ['Experience', r => html`<b>${r.name}</b><br><span class="faint small">${r.category}</span>`], ['Booking', r => pill(r.booking_mode, MODE[r.booking_mode])], ['Price', r => priceText(r)]], toggle: 'active' },
   packages: { table: 'packages', title: 'Packages & pricing', desc: 'Packages show on each experience page, the pricing page and in the booking form.', order: 'sort', search: ['name', 'price_note'],
     fields: [{ k: 'service_id', l: 'Experience', t: 'select', opts: () => svcOpts(), req: true }, { k: 'name', l: 'Package name', req: true, max: 80 }, { k: 'description', l: 'Description', t: 'textarea', rows: 3, full: true },
+      { k: 'nights', l: 'Nights this price is for (room packages)', t: 'select', opts: [{ v: '', l: 'Every night' }, { v: '0,1,2,3,4', l: 'Sunday to Thursday nights (midweek)' }, { v: '5,6', l: 'Friday and Saturday nights (weekend)' }], help: 'Other nights of the same stay are charged the normal room rate automatically.' },
       { k: 'inclusions', l: 'Inclusions (one per line)', t: 'textarea', full: true }, { k: 'price', l: 'Price (Pula)', t: 'money', help: 'Leave empty for "on request".' }, { k: 'price_note', l: 'Price note', help: 'For example: per person' },
       { k: 'active', l: 'Visible on website', t: 'bool', def: true }, { k: 'sort', l: 'Display order', t: 'number', def: 0, min: -999 }],
     cols: [['Package', r => html`<b>${r.name}</b>`], ['Experience', r => svcName(r.service_id)], ['Price', r => r.price != null ? `${money(r.price)} ${r.price_note}` : (r.price_note || 'On request')]], toggle: 'active' },
@@ -2981,13 +3005,13 @@ ADM.rooms = () => crudSection('rooms');
 
 /* Booking file: charges, payments, check-in and check-out */
 async function bookingFile(id) {
-  const [b, p] = await Promise.all([sb.from('bookings').select('*, services(name,slug,stay_mode,resource), packages(name,price)').eq('id', id).single(), sb.from('payments').select('*').eq('booking_id', id).order('received_at')]);
+  const [b, p] = await Promise.all([sb.from('bookings').select('*, services(id,name,slug,stay_mode,resource,price_from,price_unit), packages(id,service_id,name,price,price_note,nights)').eq('id', id).single(), sb.from('payments').select('*').eq('booking_id', id).order('received_at')]);
   if (b.error) { toast(errText(b.error), 'error'); return; }
   if (!A.rooms) await loadRooms();
   const bk = b.data, n = bk.end_date ? nights(bk.booking_date, bk.end_date) : 0, room = A.rooms.find(r => r.id === bk.room_id);
   let items = (bk.items || []).map(x => ({ desc: x.desc || '', qty: Number(x.qty) || 0, price: Number(x.price) || 0 })).filter(x => x.desc || x.price);
   if (!items.length) items = [bk.total_amount != null ? { desc: bk.services?.name || 'Booking', qty: 1, price: Number(bk.total_amount) }
-    : { desc: `${bk.services?.name || 'Booking'}${bk.packages?.name ? ': ' + bk.packages.name : ''}${n ? `, ${n} night(s)` : ''}`, qty: n || 1, price: room?.rate ?? bk.packages?.price ?? 0 }];
+    : stayItem(bk, n, room)];
   A.file = { b: bk, pays: p.data || [], items, dirty: bk.total_amount == null };
   drawFile();
 }
@@ -3049,6 +3073,14 @@ function docHead(title, no, date) { return html`<h1>${title}</h1><p class="doc-n
 function docCustomer(b) {
   return html`<div class="doc-meta"><div><b>Guest</b><br>${b.customer_name}<br>${b.phone}${b.email ? html`<br>${b.email}` : ''}</div>
     <div><b>Booking ${b.reference}</b><br>${b.services?.name || ''}<br>${fmtDay(b.booking_date)}${b.end_date ? ` to ${fmtDay(b.end_date)}` : ''}${b.start_time ? `, ${String(b.start_time).slice(0, 5)}` : ''}<br>${b.guests} guest(s)${roomName(b) ? `, ${roomName(b)}` : ''}</div></div>`;
+}
+/* First line for an unpriced stay: per-night price when every night costs the same, otherwise the whole stay with the breakdown. */
+function stayItem(bk, n, room) {
+  const desc = `${bk.services?.name || 'Booking'}${bk.packages?.name ? ': ' + bk.packages.name : ''}${n ? `, ${n} night(s)` : ''}`;
+  const e = bk.services?.stay_mode && n ? estimate(bk.services, bk.packages, bk.guests, n, room, bk.booking_date) : null;
+  if (e && e.night != null) return { desc, qty: n, price: e.night };
+  if (e) return { desc: `${desc} (${e.text})`, qty: 1, price: e.amount };
+  return { desc, qty: n || 1, price: room?.rate ?? bk.packages?.price ?? 0 };
 }
 function docItems(items, total, paid) {
   return html`<table><thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Amount</th></tr></thead>
@@ -3294,7 +3326,7 @@ function updateEstimate(form) {
   if (!s) { box.textContent = 'Choose an experience to see the price.'; return; }
   const p = A.packages.find(x => x.id === g('package_id') && x.service_id === s.id), room = s.stay_mode ? (A.rooms || []).find(r => r.id === g('room_id')) : null;
   const n = g('booking_date') && g('end_date') ? nights(g('booking_date'), g('end_date')) : 0;
-  const est = estimate(s, p, g('guests'), n, room), tot = form.elements.total_amount;
+  const est = estimate(s, p, g('guests'), n, room, g('booking_date')), tot = form.elements.total_amount;
   box.innerHTML = String(est ? html`Estimated price: <b>${money(est.amount)}</b> <span class="muted small">${est.text}</span>` : html`<span class="muted">This experience has no set price. Enter the agreed price below.</span>`);
   if (est && tot && (tot.dataset.auto === '1' || tot.value === '')) { tot.value = est.amount.toFixed(2); tot.dataset.auto = '1'; }
 }
