@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-2p7b57O4PUBumPjMmCxqhGnr5aNI004HEPDMAHyMNHI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-fjb9vhpkBjnjq+1NW6s9UJtF+ZYU6h7q3gHORVdfKBI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -2032,7 +2032,7 @@ const itemEst = c => { const s = svcById(c.sid); if (!s) return null; return est
 function bookSummary() {
   const s = svcById(B.sid), p = S.packages.find(x => x.id === B.pid);
   const cur = s ? curItem() : null, fresh = Date.now() - (B.addedAt || 0) < 1500;
-  const row = (c, i, now) => { const x = estSum(c); if (!x) return ''; return html`<tr class="${now ? 'now' : fresh && i === B.cart.length - 1 ? 'new' : ''}"><td><b>${x.s.name}</b>${x.p ? html` <span class="muted">(${x.p.name})</span>` : ''}<br><span class="small muted">${c.date ? itemWhen(c) : 'Date to choose'}${c.guests ? `, ${c.guests} guest${Number(c.guests) === 1 ? '' : 's'}` : ''}${x.amount != null && x.qtyText !== '1' ? `, ${money(x.rate, x.s.stay_mode)} × ${x.qtyText}` : ''}</span></td><td class="num">${x.amount != null ? money(x.amount, x.s.stay_mode) : x.nopay ? '' : 'On request'}</td><td class="ci-x">${now ? (B.step < 3 ? html`<span class="small muted">Adding</span>` : '') : html`<button class="linkbtn" data-act="b-cart-del" data-i="${i}" aria-label="Remove ${x.s.name}">${icon('close')}</button>`}</td></tr>`; };
+  const row = (c, i, now) => { const x = estSum(c); if (!x) return ''; return html`<tr class="${now ? 'now' : fresh && i === B.cart.length - 1 ? 'new' : ''}"><td><b>${x.s.name}</b>${x.p ? html` <span class="muted">(${x.p.name})</span>` : ''}<br><span class="small muted">${c.date ? itemWhen(c) : 'Date to choose'}${sizeText(c) ? `, ${sizeText(c)}` : ''}${x.amount != null && x.qtyText !== '1' ? `, ${money(x.rate, x.s.stay_mode)} × ${x.qtyText}` : ''}</span></td><td class="num">${x.amount != null ? money(x.amount, x.s.stay_mode) : x.nopay ? '' : 'On request'}</td><td class="ci-x">${now ? (B.step < 3 ? html`<span class="small muted">Adding</span>` : '') : html`<button class="linkbtn" data-act="b-cart-del" data-i="${i}" aria-label="Remove ${x.s.name}">${icon('close')}</button>`}</td></tr>`; };
   const priced = [...B.cart, ...(cur && B.date ? [cur] : [])].map(estSum).filter(Boolean), sum = priced.reduce((a, x) => a + (x.amount || 0), 0), open = priced.some(x => x.amount == null && !x.nopay);
   const waiting = [...B.queue, ...B.picks], count = B.cart.length + (cur ? 1 : 0) + waiting.length;
   const allIds = [...B.cart.map(c => c.sid), ...(cur ? [cur.sid] : []), ...waiting], allFree = allIds.length > 0 && allIds.every(id => svcById(id)?.pay_at_booking === false);
@@ -2046,10 +2046,12 @@ function bookSummary() {
       ${s.stay_mode ? html`<dt>Check-out</dt><dd>${B.end ? fmtDay(B.end) : 'Not chosen'}</dd>${B.date && B.end ? html`<dt>Nights</dt><dd>${nights(B.date, B.end)}</dd>` : ''}` : ''}
       ${s.time_slots ? html`<dt>Time</dt><dd>${B.time ? B.time + (B.etime ? ' to ' + B.etime : '') : 'Not chosen'}</dd>` : ''}
       ${roomsFor(s).length ? html`<dt>Room${B.rooms.length > 1 ? 's' : ''}</dt><dd>${roomNames(B) || 'Any free room'}</dd>` : ''}
-      <dt>Guests</dt><dd>${B.guests || 'Not set'}</dd>${s.pay_at_booking === false ? '' : estRow(s, p)}</dl>
+      ${B.rooms.length > 1 && Number(B.guests) <= B.rooms.length ? '' : html`<dt>Guests</dt><dd>${B.guests || 'Not set'}</dd>`}${s.pay_at_booking === false ? '' : estRow(s, p)}</dl>
     <p class="faint small" style="margin:8px 0 0">${s.stay_mode ? `Check-in from ${set('checkin_time', '14:00')}, check-out by ${set('checkout_time', '10:00')}. ` : ''}Prefer to talk? <a href="${waLink(s.whatsapp_message)}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>.</p>`;
 }
 const allItems = () => [...B.cart, curItem()].filter(c => c.sid).flatMap(splitItem);
+/* Several rooms: show rooms, and guests only when more than one per room was entered */
+const sizeText = c => { const n = (c.rooms || []).length, g = Number(c.guests) || 0, gt = g ? `${g} guest${g === 1 ? '' : 's'}` : ''; return n > 1 ? `${n} rooms${g > n ? `, ${gt}` : ''}` : gt; };
 const roomNames = c => (c.rooms || []).map(id => roomById(id)?.name).filter(Boolean).join(', ');
 /* One cart line with several rooms: the rooms priced one by one and added up */
 function estSum(c) {
@@ -2058,7 +2060,7 @@ function estSum(c) {
   return { ...parts[0], qtyText: '1', amount: parts.some(x => x.amount == null) ? null : parts.reduce((a, x) => a + x.amount, 0) };
 }
 const noPay = c => svcById(c.sid)?.pay_at_booking === false;
-const itemLine = c => { const s = svcById(c.sid), p = S.packages.find(x => x.id === c.pid); return `${s ? s.name : ''}${p ? ` (${p.name})` : ''}, ${itemWhen(c)}, ${c.guests} guest${Number(c.guests) === 1 ? '' : 's'}`; };
+const itemLine = c => { const s = svcById(c.sid), p = S.packages.find(x => x.id === c.pid); return `${s ? s.name : ''}${p ? ` (${p.name})` : ''}, ${itemWhen(c)}, ${sizeText(c)}`; };
 function estParts(c) {
   const s = svcById(c.sid); if (!s) return null;
   const p = S.packages.find(x => x.id === c.pid), q = priceQty(s, p, c.guests, s.stay_mode && c.date && c.end ? nights(c.date, c.end) : 1);
@@ -2077,11 +2079,11 @@ function reviewQuote() {
   const rows = allItems().map(c => ({ c, x: estParts(c) })).filter(r => r.x), total = rows.reduce((a, r) => a + (r.x.amount || 0), 0), open = rows.some(r => r.x.amount == null && !r.x.nopay), allFree = rows.length && rows.every(r => r.x.nopay);
   if (allFree) return html`<div class="card pad rq"><div class="rq-head"><div><b>Booked for</b><br>${B.name}<br>${B.phone}${B.email ? html`<br>${B.email}` : ''}</div></div>
     <div class="tbl-wrap"><table class="rq-tbl"><thead><tr><th>Service</th><th>Details</th></tr></thead>
-      <tbody>${rows.map(({ c, x }) => html`<tr><td><b>${x.s.name}</b></td><td>${itemWhen(c)}<br><span class="small muted">${c.guests} guest${Number(c.guests) === 1 ? '' : 's'}</span></td></tr>`)}</tbody></table></div>
+      <tbody>${rows.map(({ c, x }) => html`<tr><td><b>${x.s.name}</b></td><td>${itemWhen(c)}<br><span class="small muted">${sizeText(c)}</span></td></tr>`)}</tbody></table></div>
     ${B.notes ? html`<p class="small" style="margin:10px 0 0;white-space:pre-line"><b>Your notes:</b> ${B.notes}</p>` : ''}</div>`;
   return html`<div class="card pad rq"><div class="rq-head"><div><b>Prepared for</b><br>${B.name}<br>${B.phone}${B.email ? html`<br>${B.email}` : ''}</div><div><b>Date</b><br>${fmtDate(todayISO())}<br><span class="small muted">Prices valid for 30 days</span></div></div>
     <div class="tbl-wrap"><table class="rq-tbl"><thead><tr><th>Service</th><th>Details</th><th class="num">Rate</th><th class="num">Qty</th><th class="num">Amount</th></tr></thead>
-      <tbody>${rows.map(({ c, x }) => html`<tr><td><b>${x.s.name}</b>${x.p ? html`<br><span class="small muted">${x.p.name}</span>` : ''}</td><td>${itemWhen(c)}<br><span class="small muted">${c.guests} guest${Number(c.guests) === 1 ? '' : 's'}</span></td>
+      <tbody>${rows.map(({ c, x }) => html`<tr><td><b>${x.s.name}</b>${x.p ? html`<br><span class="small muted">${x.p.name}</span>` : ''}</td><td>${itemWhen(c)}<br><span class="small muted">${sizeText(c)}</span></td>
         <td class="num">${x.rate != null ? html`${money(x.rate, x.s.stay_mode)}${x.unit ? html`<br><span class="small muted">${x.unit}</span>` : ''}` : x.nopay ? '' : 'On request'}</td><td class="num ${x.rate != null ? '' : 'nq'}">${x.rate != null ? x.qtyText : '-'}</td><td class="num"><b>${x.amount != null ? money(x.amount, x.s.stay_mode) : x.nopay ? '' : 'On request'}</b></td></tr>`)}</tbody>
       ${allFree ? '' : html`<tfoot><tr><td colspan="4" class="num"><b>${open ? 'Estimated total (excluding items on request)' : 'Estimated total'}</b></td><td class="num"><b class="rq-total">${money(total)}</b></td></tr></tfoot>`}</table></div>
     ${B.notes ? html`<p class="small" style="margin:10px 0 0;white-space:pre-line"><b>Your notes:</b> ${B.notes}</p>` : ''}${fxNote()}
@@ -2102,7 +2104,7 @@ function printGuestQuote() {
   const no = 'QW-' + todayISO().replace(/-/g, '').slice(2) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(3)), x => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('');
   printDoc(html`${docHead('Quotation', no, todayISO())}<div class="doc-meta"><div><b>Prepared for</b><br>${B.name}<br>${B.phone}${B.email ? html`<br>${B.email}` : ''}</div><div><b>Valid until</b><br>${fmtDate(addDays(todayISO(), 30))}</div></div>
     <table><thead><tr><th>Service</th><th>Details</th><th class="num">Rate</th><th class="num">Qty</th><th class="num">Amount</th></tr></thead>
-      <tbody>${rows.map(({ c, x }) => html`<tr><td>${x.s.name}${x.p ? ` (${x.p.name})` : ''}</td><td>${itemWhen(c)}, ${c.guests} guest${Number(c.guests) === 1 ? '' : 's'}</td><td class="num">${x.rate != null ? `${pm(x.rate)}${x.unit ? ' ' + x.unit : ''}` : 'On request'}</td><td class="num">${x.rate != null ? x.qtyText : '-'}</td><td class="num">${x.amount != null ? pm(x.amount) : x.nopay ? '' : 'On request'}</td></tr>`)}</tbody>
+      <tbody>${rows.map(({ c, x }) => html`<tr><td>${x.s.name}${x.p ? ` (${x.p.name})` : ''}</td><td>${itemWhen(c)}, ${sizeText(c)}</td><td class="num">${x.rate != null ? `${pm(x.rate)}${x.unit ? ' ' + x.unit : ''}` : 'On request'}</td><td class="num">${x.rate != null ? x.qtyText : '-'}</td><td class="num">${x.amount != null ? pm(x.amount) : x.nopay ? '' : 'On request'}</td></tr>`)}</tbody>
       <tfoot><tr><td colspan="4" class="num"><b>${open ? 'Estimated total (excluding items on request)' : 'Estimated total'}</b></td><td class="num"><b>${pm(total)}</b></td></tr></tfoot></table>
     ${B.notes ? html`<p><b>Notes:</b> ${B.notes}</p>` : ''}
     <p><b>This is not a confirmed booking.</b> A booking is only secured once payment is received or the resort confirms it.</p>
