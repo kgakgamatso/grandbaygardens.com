@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-bHxEDFwuVDTKf9PgbSnCIcI2Dn2ZaK3N2vho3VAcSuc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-65KjbcJ/Ld16JPH3/cn4rZRcT/Xdc4ERVH+ivItlhZo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -912,6 +912,12 @@ section{padding:clamp(26px,3.2vw,46px) 0}
 .rc-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.rc-img:hover img{transform:scale(1.04)}
 .rc-n{position:absolute;right:8px;bottom:8px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(20,27,23,.72);color:#fff;font-size:.875rem}
 .rc-n .ic{width:16px;height:16px}
+.room-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-top:10px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.rm-picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr));gap:8px;margin:8px 0}
+.rm-pick{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;min-height:44px}
+.rm-pick input{width:20px;height:20px;min-height:0;flex:none;margin:0;accent-color:var(--forest)}.rm-pick small{display:block;font-size:.875rem;color:var(--muted)}
+.rm-pick:has(input:checked){border-color:var(--forest);box-shadow:0 0 0 2px color-mix(in srgb,var(--forest) 22%,transparent)}
+.rm-pick.no{background:#f1ede6;opacity:.85;cursor:not-allowed}
 .rc-b{display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px;flex:1}.rc-b small{font-size:.875rem}.rc-b .btn,.rc-b .pill{margin-top:auto;align-self:flex-start}
 .rg-thumbs{display:flex;gap:8px;overflow-x:auto;width:100%;padding:8px 0}
 .rg-thumbs button{flex:0 0 72px;height:54px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:none}
@@ -1173,7 +1179,7 @@ let sessionChecking = null;
 function sessionCheck() { return sessionChecking ||= (async () => { try { const { data, error } = await sb.auth.refreshSession(); if (error || !data.session) { toast('Your login has ended. Please sign in again.', 'error', 8000); await sb.auth.signOut({ scope: 'local' }); location.hash = '#/admin'; render(); return; }
     const me = await sb.rpc('my_staff'); if (me.data && me.data.other_device) replacedHere(); } catch {} finally { setTimeout(() => { sessionChecking = null; }, 5000); } })(); }
 const errText = e => { const m = (e && (e.message || e.error_description || e.error)) || ''; if (/permission denied for (table|function|sequence)|JWT expired|invalid JWT/i.test(String(m)) && location.hash.startsWith('#/admin')) { sessionCheck(); return 'Your login needed renewing, so this was not saved. Please press Save again.'; }
-  if (/ROOM_TAKEN: /.test(String(m))) return String(m).split('ROOM_TAKEN: ')[1];
+  if (/ROOM(_TAKEN|S_FULL): /.test(String(m))) return String(m).split(/ROOM(?:_TAKEN|S_FULL): /)[1];
   return /abort|timeout|timed out|failed to fetch|networkerror|load failed|network request/i.test(String(m)) ? 'The connection is slow or was lost. Please check your signal and try again.' : (m || 'Something went wrong. Please try again.'); };
 function download(name, text, type = 'text/csv;charset=utf-8') {
   const a = document.createElement('a');
@@ -1444,7 +1450,7 @@ function pageService(slug) {
       <div class="card pad" id="enquire"><h2>Ask us anything</h2><p class="muted">Send a question or ask for a quotation. ${set('reply_promise')}</p>${enquiryForm(s.id, `${s.name} enquiry`)}</div>
     </div>
     <aside class="card pad summary sticky"><span class="kicker">Pricing</span><p class="price" style="font-size:1.9rem;margin-bottom:10px">${priceText(s)}</p>
-      <dl><dt>Opening hours</dt><dd>${svcHours(s)}</dd><dt>Booking</dt><dd>${pill(s.booking_mode, MODE[s.booking_mode])}</dd><dt>Maximum guests</dt><dd>${s.max_guests}</dd>${s.stay_mode ? html`<dt>Type</dt><dd>Overnight stay</dd>` : ''}${s.time_slots ? html`<dt>${timeRange(s) ? 'Book between' : 'Start times'}</dt><dd>${timeRange(s) ? timeRange(s).join(' and ') : s.time_slots.split(',').join(', ')}</dd>` : ''}</dl>
+      <dl><dt>Opening hours</dt><dd>${svcHours(s)}</dd><dt>Booking</dt><dd>${pill(s.booking_mode, MODE[s.booking_mode])}</dd>${roomsFor(s).length ? html`<dt>Guests</dt><dd>Up to ${s.max_guests} in each room, ${roomsCap(s, roomsFor(s).map(r => r.id))} in all ${roomsFor(s).length} rooms</dd><dt>Groups</dt><dd>Book one room, several or all of them</dd>` : html`<dt>Maximum guests</dt><dd>${s.max_guests}</dd>`}${s.stay_mode ? html`<dt>Type</dt><dd>Overnight stay</dd>` : ''}${s.time_slots ? html`<dt>${timeRange(s) ? 'Book between' : 'Start times'}</dt><dd>${timeRange(s) ? timeRange(s).join(' and ') : s.time_slots.split(',').join(', ')}</dd>` : ''}</dl>
       <div class="stack"><a class="btn" style="width:100%" href="#/book?service=${s.slug}">${s.booking_mode === 'quote' ? 'Request a quotation' : 'Book this experience'}</a>
         <a class="btn wa" style="width:100%" href="${waLink(s.whatsapp_message)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} Chat on WhatsApp</a>
         <button class="btn ghost" style="width:100%" data-act="scroll-enquire">Send an enquiry</button></div>
@@ -1503,9 +1509,23 @@ const svcRules = s => String(s && s.terms || '').split(/\r?\n/).map(x => x.trim(
 const roomById = id => (S.rooms || []).find(r => r.id === id);
 const roomPics = r => [...new Set([r.image_url, ...(r.images || [])].map(safeUrl).filter(Boolean))];
 const roomsFor = s => s && s.stay_mode && s.resource === 'rooms' ? (S.rooms || []) : [];
+/* One booking can hold several rooms: c.rooms lists them and c.guests is the total. splitItem gives one line per room, which is how they are priced and saved. */
+const roomCap = (s, r) => Math.min(Number(r && r.sleeps) || s.max_guests, s.max_guests);
+const roomsCap = (s, ids) => ids.reduce((a, id) => a + roomCap(s, roomById(id)), 0);
+function splitGuests(total, caps) { let left = Math.max(0, (Number(total) || 0) - caps.length); return caps.map(c => { const more = Math.min(left, c - 1); left -= more; return 1 + more; }); }
+function splitItem(c) {
+  const s = svcById(c.sid), ids = c.rooms || []; if (!s || !ids.length) return [{ ...c, rooms: [], room: null }];
+  if (ids.length === 1) return [{ ...c, room: ids[0] }];
+  const g = splitGuests(c.guests, ids.map(id => roomCap(s, roomById(id))));
+  return ids.map((id, i) => ({ ...c, rooms: [id], room: id, guests: g[i] }));
+}
+/* Dates a room is booked for, short: 30 Dec to 1 Jan */
+const dayMon = d => parseISO(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const bookedDates = (list, id) => (list || []).filter(x => x.room === id).map(x => `${dayMon(x.from)} to ${dayMon(x.to)}`).join(', ');
+const groupMax = () => Number(String(set('group_confirm_rooms', '4')).replace(/[^0-9]/g, '')) || 4;
 function roomsShowcase(s) {
   const rooms = roomsFor(s); if (!rooms.length) return '';
-  return html`<div><h2 style="margin-top:20px">Our rooms</h2><p class="muted">Tap a photo to see the room. Choose the room you like when you book; free rooms are confirmed straight away.</p><div class="room-grid">${rooms.map(r => { const pics = roomPics(r); return html`<article class="room-card">
+  return html`<div><h2 style="margin-top:20px">Our rooms</h2><p class="muted">Tap a photo to see the room. Choose one room, several rooms or all of them when you book.</p><div class="room-grid">${rooms.map(r => { const pics = roomPics(r); return html`<article class="room-card">
     <button type="button" class="rc-img" data-act="room-pics" data-id="${r.id}" ${pics.length ? '' : 'disabled'} aria-label="View photos of ${r.name}">${pics[0] ? html`<img src="${pics[0]}" alt="" loading="lazy">` : icon('bed')}${pics.length ? html`<span class="rc-n">${icon('image')} ${pics.length} photo${pics.length === 1 ? '' : 's'}</span>` : ''}</button>
     <div class="rc-b"><b>${r.name}</b><small>${r.room_type}, sleeps ${r.sleeps}</small>${r.rate != null ? html`<small>${money(r.rate, true)} a night</small>` : ''}${r.description ? html`<small class="muted">${r.description}</small>` : ''}<a class="btn sm" href="#/book?service=${s.slug}&room=${r.id}">Book this room</a></div></article>`; })}</div></div>`;
 }
@@ -1517,7 +1537,7 @@ function roomGallery(id, i = 0) {
   openModal(`${r.name}, ${r.room_type}`, html`<img src="${pics[i]}" alt="${r.name}, photo ${i + 1} of ${pics.length}">
     ${pics.length > 1 ? html`<div class="rg-thumbs" role="group" aria-label="Photos">${pics.map((u, k) => html`<button type="button" data-act="room-pics" data-id="${r.id}" data-i="${k}" aria-label="Photo ${k + 1}" aria-current="${tf(k === i)}"><img src="${u}" alt="" loading="lazy"></button>`)}</div>` : ''}
     <div class="row between lb-cap" style="width:100%">${pics.length > 1 ? html`<button class="btn sm light" data-act="room-pics" data-id="${r.id}" data-i="${i - 1}">${icon('back')} Previous</button>` : html`<span></span>`}<span>${i + 1} of ${pics.length}${r.rate != null ? ` · ${money(r.rate, true)} a night` : ''}</span>${pics.length > 1 ? html`<button class="btn sm light" data-act="room-pics" data-id="${r.id}" data-i="${i + 1}">Next ${icon('arrow')}</button>` : html`<span></span>`}</div>
-    ${pickable ? html`<div class="row center" style="width:100%;margin-top:10px"><button class="btn gold" data-act="b-room" data-id="${r.id}" data-close="1">${B.room === r.id ? 'This room is selected' : 'Choose this room'}</button></div>` : ''}`, { cls: 'lightbox', noFocus: true });
+    ${pickable ? html`<div class="row center" style="width:100%;margin-top:10px"><button class="btn gold" data-act="b-room" data-id="${r.id}" data-close="1">${B.rooms.includes(r.id) ? 'Remove this room' : 'Choose this room'}</button></div>` : ''}`, { cls: 'lightbox', noFocus: true });
 }
 function openLightbox(i) {
   const list = galleryView.length ? galleryView : S.gallery;
@@ -1596,8 +1616,8 @@ async function submitEnquiry(f) {
 }
 
 /* Booking wizard */
-const B = { picks: [], queue: [], heard: '', country: '', cart: [], proof: null, purpose: '', t0: Date.now(), hp: '', step: 1, sid: null, pid: null, date: null, end: null, time: '', etime: '', room: null, taken: new Set(), takenKey: '', guests: '', name: '', phone: '', email: '', notes: '', consent: false, agree: false, month: null, avail: {}, availKey: '', busy: false, result: null, errors: {} };
-function resetBooking() { Object.assign(B, { quoteDone: '', quoteLogged: false, picks: [], queue: [], cart: [], proof: null, purpose: '', t0: Date.now(), hp: '', step: 1, sid: null, pid: null, date: null, end: null, time: '', etime: '', room: null, taken: new Set(), takenKey: '', guests: '', notes: '', agree: false, month: null, avail: {}, availKey: '', busy: false, result: null, errors: {} }); }
+const B = { picks: [], queue: [], heard: '', country: '', cart: [], proof: null, purpose: '', t0: Date.now(), hp: '', step: 1, sid: null, pid: null, date: null, end: null, time: '', etime: '', rooms: [], open: null, booked: [], taken: new Set(), takenKey: '', guests: '', name: '', phone: '', email: '', notes: '', consent: false, agree: false, month: null, avail: {}, availKey: '', busy: false, result: null, errors: {} };
+function resetBooking() { Object.assign(B, { quoteDone: '', quoteLogged: false, picks: [], queue: [], cart: [], proof: null, purpose: '', t0: Date.now(), hp: '', step: 1, sid: null, pid: null, date: null, end: null, time: '', etime: '', rooms: [], open: null, booked: [], taken: new Set(), takenKey: '', guests: '', notes: '', agree: false, month: null, avail: {}, availKey: '', busy: false, result: null, errors: {} }); }
 const STEPS = ['Experiences', 'Dates and guests', 'Your details', 'Review'];
 function pageBook(q) {
   if (q.service) {
@@ -1606,7 +1626,7 @@ function pageBook(q) {
     if (s && q.package && S.packages.some(p => p.id === q.package && p.service_id === s.id)) B.pid = q.package;
     if (s && isISO(q.date) && q.date >= todayISO()) { B.date = q.date; B.month = null; }
     if (q.guests && /^\d{1,4}$/.test(q.guests)) B.guests = q.guests;
-    if (s && q.room && roomsFor(s).some(r => r.id === q.room)) B.room = q.room;
+    if (s && q.room && roomsFor(s).some(r => r.id === q.room)) B.rooms = [q.room];
     history.replaceState(null, '', '#/book');
   }
   if (B.result) return bookDone();
@@ -1642,8 +1662,8 @@ function stepHtml() {
       <p class="muted">${s.stay_mode ? 'Select your check-in date, then your check-out date.' : 'Dates that are fully booked are crossed out.'}</p>
       <div id="cal">${calHtml()}</div>${fErr('date')}</div><div>
       ${tr ? timeRangeHtml(tr) : ''}${slots.length ? html`<h3 style="margin-top:14px">Start time</h3><div class="slots" role="radiogroup" aria-label="Time slot">${slots.map(t => html`<button class="opt slot" role="radio" aria-checked="${tf(t === B.time)}" data-act="b-time" data-t="${t}"><b>${t}</b></button>`)}</div>${fErr('time')}` : ''}
-      <div class="field" style="max-width:260px;margin-top:16px"><label for="b-guests">${s.stay_mode ? `Guests in this room (up to ${s.max_guests})` : `Guests (up to ${s.max_guests})`}<span class="req" aria-hidden="true">*</span></label><input id="b-guests" data-b="guests" value="${B.guests}" type="number" min="1" max="${s.max_guests}" inputmode="numeric" ${B.errors.guests ? raw('aria-invalid="true" aria-describedby="err-guests"') : ''}>${fErr('guests')}</div>
-      </div></div>${roomPicker(s)}${B.cart.length + B.queue.length < 4 ? html`<div class="add-more"><span class="small muted">${s.stay_mode ? 'Need more than one room, or something else during your stay?' : 'Want to add something else?'}</span>${s.stay_mode ? html`<button class="btn sm ghost attn" data-act="b-add-room">${icon('plus')} Add another room, same dates</button>` : ''}${B.queue.length ? '' : html`<button class="btn sm attn" data-act="b-add">${icon('plus')} Add another experience</button>`}</div>` : ''}
+      <div class="field" style="max-width:260px;margin-top:16px"><label for="b-guests"><span id="b-glabel">${guestLabel(s)}</span><span class="req" aria-hidden="true">*</span></label><input id="b-guests" data-b="guests" value="${B.guests}" type="number" min="1" max="${roomsFor(s).length ? roomsCap(s, roomsFor(s).map(r => r.id)) : s.max_guests}" inputmode="numeric" ${B.errors.guests ? raw('aria-invalid="true" aria-describedby="err-guests"') : ''}>${fErr('guests')}</div>
+      </div></div>${roomPicker(s)}${B.cart.length + B.queue.length < 4 ? html`<div class="add-more"><span class="small muted">${s.stay_mode ? 'Would you like something else during your stay?' : 'Want to add something else?'}</span>${s.stay_mode && !roomsFor(s).length ? html`<button class="btn sm ghost attn" data-act="b-add-room">${icon('plus')} Add another room, same dates</button>` : ''}${B.queue.length ? '' : html`<button class="btn sm attn" data-act="b-add">${icon('plus')} Add another experience</button>`}</div>` : ''}
       ${navBtns(B.queue.length ? `Next: ${svcById(B.queue[0])?.name || 'next experience'}` : 'Continue')}`;
   }
   if (B.step === 3) {
@@ -1674,32 +1694,48 @@ function timeRangeHtml([open, close]) {
     <div class="row tr-sel"><div class="field"><label for="b-time">From<span class="req" aria-hidden="true">*</span></label><select id="b-time" data-b="time" data-redraw="1" ${B.errors.time ? raw('aria-invalid="true"') : ''}><option value="">Choose</option>${starts.map(t => html`<option ${t === B.time ? 'selected' : ''}>${t}</option>`)}</select></div>
       <div class="field"><label for="b-etime">Until<span class="req" aria-hidden="true">*</span></label><select id="b-etime" data-b="etime" data-redraw="1" ${B.errors.time ? raw('aria-invalid="true"') : ''}><option value="">Choose</option>${ends.map(t => html`<option ${t === B.etime ? 'selected' : ''}>${t}</option>`)}</select></div></div>${fErr('time')}`;
 }
+const guestLabel = s => !roomsFor(s).length ? `Guests (up to ${s.max_guests})` : B.rooms.length ? `Guests in total (${B.rooms.length} room${B.rooms.length === 1 ? '' : 's'}, up to ${roomsCap(s, B.rooms)})` : `Guests in total (up to ${s.max_guests} in each room)`;
+/* What is free for the chosen dates: rooms already in this cart, and guests still waiting for a room, are counted too. */
+function roomsOpen(s) {
+  const rooms = roomsFor(s), dated = !!(B.date && B.end), key = dated ? B.date + '|' + B.end : '', loading = dated && (B.takenKey !== key || !!B.takenBusy);
+  if (!dated || loading) return { rooms, dated, loading, list: rooms, left: rooms.length };
+  const mine = B.cart.filter(c => roomsFor(svcById(c.sid)).length && c.date < B.end && c.end > B.date).flatMap(splitItem), ids = mine.map(c => c.room).filter(Boolean);
+  const free = rooms.filter(r => !B.taken.has(r.id) && !ids.includes(r.id)), left = Math.max(0, Math.min(free.length, (B.open ?? rooms.length) - mine.length));
+  return { rooms, dated, loading, list: left ? free : [], left };
+}
 function roomPicker(s) {
-  const rooms = roomsFor(s); if (!rooms.length) return '';
-  const dated = !!(B.date && B.end), key = dated ? B.date + '|' + B.end : '';
-  if (dated && B.takenKey !== key) loadTaken();
-  const mine = dated ? B.cart.filter(c => c.room && c.date < B.end && c.end > B.date).map(c => c.room) : [], loading = dated && (B.takenKey !== key || B.takenBusy);
-  /* Before dates: every room, so guests can pick the one they like. With dates: only rooms free for those nights. */
-  const list = dated && !loading ? rooms.filter(r => !B.taken.has(r.id) && !mine.includes(r.id)) : rooms;
-  const hidden = rooms.length - list.length;
-  const card = r => { const pics = roomPics(r), sel = B.room === r.id; return html`<article class="room-card ${sel ? 'sel' : ''}">
+  const o = roomsOpen(s), { rooms, dated, loading, list, left } = o; if (!rooms.length) return '';
+  if (dated && B.takenKey !== B.date + '|' + B.end) loadTaken();
+  /* Before dates: every room, so guests can pick the ones they like. With dates: only rooms free for those nights. */
+  const off = dated && !loading ? rooms.filter(r => B.taken.has(r.id)) : [], n = B.rooms.length, all = n > 0 && n >= left, night = B.rooms.map(roomById).filter(Boolean).reduce((a, r) => a + Number(r.rate || 0), 0);
+  const card = r => { const pics = roomPics(r), sel = B.rooms.includes(r.id); return html`<article class="room-card ${sel ? 'sel' : ''}">
       <button type="button" class="rc-img" data-act="room-pics" data-id="${r.id}" ${pics.length ? '' : 'disabled'} aria-label="View photos of ${r.name}">${pics[0] ? html`<img src="${pics[0]}" alt="" loading="lazy">` : icon('bed')}${pics.length ? html`<span class="rc-n">${icon('image')} ${pics.length} photo${pics.length === 1 ? '' : 's'}</span>` : ''}</button>
       <div class="rc-b"><b>${r.name}</b><small>${r.room_type}, sleeps ${r.sleeps}</small>${r.rate != null ? html`<small>${money(r.rate, true)} a night</small>` : ''}
-        ${loading ? html`<small class="muted">Checking</small>` : html`<button type="button" class="btn sm ${sel ? '' : 'ghost'}" role="radio" aria-checked="${tf(sel)}" data-act="b-room" data-id="${r.id}">${sel ? 'Selected' : 'Choose this room'}</button>`}</div></article>`; };
-  return html`<div class="room-pick" id="room-pick"><h3 style="margin-top:18px">Choose your room <span class="muted small" style="font-family:var(--sans)">(optional)</span></h3>
-    <p class="muted small">${dated ? (loading ? 'Checking which rooms are free for your dates.' : list.length ? `${list.length} room${list.length === 1 ? ' is' : 's are'} free for your dates${hidden ? `. ${hidden} booked room${hidden === 1 ? ' is' : 's are'} not shown` : ''}. Tap a photo to see the room.` : 'All rooms are booked for these dates. Please try other dates or chat with us on WhatsApp.') : 'Here are all our rooms. Tap a photo to see the room and choose the one you like, then pick your dates. We only show rooms that are free for your dates.'}</p>
-    <div class="room-grid" role="radiogroup" aria-label="Room">${!dated || list.length ? html`<article class="room-card any ${!B.room ? 'sel' : ''}"><div class="rc-img">${icon('bed')}</div><div class="rc-b"><b>Any free room</b><small>We choose a free room for you</small><button type="button" class="btn sm ${!B.room ? '' : 'ghost'}" role="radio" aria-checked="${tf(!B.room)}" data-act="b-room" data-id="">${!B.room ? 'Selected' : 'Choose'}</button></div></article>` : ''}
+        ${loading ? html`<small class="muted">Checking</small>` : html`<button type="button" class="btn sm ${sel ? '' : 'ghost'}" aria-pressed="${tf(sel)}" aria-label="${sel ? 'Remove' : 'Choose'} ${r.name}" data-act="b-room" data-id="${r.id}">${sel ? html`${icon('check')} Chosen` : 'Choose this room'}</button>`}</div></article>`; };
+  return html`<div class="room-pick" id="room-pick"><h3 style="margin-top:18px">Choose your rooms <span class="muted small" style="font-family:var(--sans)">(optional)</span></h3>
+    <p class="muted small">${dated ? (loading ? 'Checking which rooms are free for your dates.' : list.length ? `${left} room${left === 1 ? ' is' : 's are'} free for your dates. Choose one, several or all of them. Tap a photo to see the room.` : 'All rooms are booked for these dates. Please try other dates or chat with us on WhatsApp.') : 'Here are all our rooms. Choose one or more, then pick your dates. We only show rooms that are free for your dates.'}</p>
+    ${off.length ? html`<p class="small" style="margin:0 0 8px"><b>Booked:</b> ${off.map(r => `${r.name} (${bookedDates(B.booked, r.id)})`).join('; ')}</p>` : ''}
+    ${dated && !loading && left > 1 ? html`<div class="room-tools"><span aria-live="polite">${n ? html`<b>${n} room${n === 1 ? '' : 's'} chosen</b>, up to ${roomsCap(s, B.rooms)} guests${night ? `, ${money(night, true)} a night` : ''}` : 'No room chosen yet'}</span>
+      <span class="row">${n ? html`<button type="button" class="btn sm ghost" data-act="b-rooms-all" data-clear="1">Clear</button>` : ''}${all ? '' : html`<button type="button" class="btn sm gold" data-act="b-rooms-all">${left === rooms.length ? `Book all ${left} rooms` : left === 2 ? 'Choose both free rooms' : `Choose all ${left} free rooms`}</button>`}</span></div>` : ''}
+    ${n > groupMax() ? html`<p class="small" style="margin:8px 0 0">${icon('info')} For more than ${groupMax()} rooms, reception confirms your booking. We hold the rooms for 3 days while we contact you.</p>` : ''}
+    <div class="room-grid" role="group" aria-label="Rooms">${!dated || list.length ? html`<article class="room-card any ${!n ? 'sel' : ''}"><div class="rc-img">${icon('bed')}</div><div class="rc-b"><b>Any free room</b><small>One room, we choose it for you</small><button type="button" class="btn sm ${!n ? '' : 'ghost'}" aria-pressed="${tf(!n)}" data-act="b-room" data-id="">${!n ? 'Selected' : 'Choose'}</button></div></article>` : ''}
     ${list.map(card)}</div>${fErr('room')}</div>`;
+}
+function redrawRooms() {
+  const s = svcById(B.sid), el = $('#room-pick'); if (el && B.step === 2) el.outerHTML = String(roomPicker(s));
+  const l = $('#b-glabel'); if (l && s) l.textContent = guestLabel(s);
+  const b = $('#bsum'); if (b) b.innerHTML = String(bookSummary());
 }
 async function loadTaken() {
   const key = B.date + '|' + B.end; if (B.takenBusy === key) return;
   B.takenBusy = key;
-  const { data, error } = await sb.rpc('rooms_taken', { p_from: B.date, p_to: B.end });
+  const { data, error } = await sb.rpc('room_availability', { p_from: B.date, p_to: B.end });
   if (B.takenBusy === key) B.takenBusy = '';
-  if (error || B.date + '|' + B.end !== key) return;
-  B.taken = new Set(data || []); B.takenKey = key;
-  if (B.room && B.taken.has(B.room)) { toast(`${roomById(B.room)?.name || 'That room'} is booked for these dates. Please choose another room.`, 'error'); B.room = null; }
-  const el = $('#room-pick'); if (el && B.step === 2) { el.outerHTML = String(roomPicker(svcById(B.sid))); $('#bsum').innerHTML = String(bookSummary()); }
+  if (error || !data || B.date + '|' + B.end !== key) return;
+  B.taken = new Set(data.taken || []); B.open = data.open; B.booked = data.booked || []; B.takenKey = key;
+  const gone = B.rooms.filter(id => B.taken.has(id));
+  if (gone.length) { toast(`${gone.map(id => roomById(id)?.name || 'That room').join(', ')} ${gone.length === 1 ? 'is' : 'are'} booked for these dates and ${gone.length === 1 ? 'was' : 'were'} removed from your choice.`, 'error', 6000); B.rooms = B.rooms.filter(id => !B.taken.has(id)); }
+  redrawRooms();
 }
 function rulesBox() {
   /* One combined list: house rules plus each booked experience's rules, each rule shown once. */
@@ -1762,11 +1798,19 @@ function validateStep() {
     else if (s.stay_mode && !B.end) e.date = 'Please choose your check-out date.';
     if (timeRange(s)) { if (!B.time || !B.etime) e.time = 'Please choose the time you arrive and the time you leave.'; else if (B.etime <= B.time) e.time = 'The end time must be after the start time.'; }
     else if (s.time_slots && !B.time) e.time = 'Please choose a start time.';
-    const rm = B.room && roomById(B.room);
-    if (rm && Number(B.guests) > rm.sleeps) e.guests = `${rm.name} sleeps up to ${rm.sleeps} guests. Choose another room, or use "Add another room".`;
-    if (rm && B.taken.has(rm.id)) e.room = `${rm.name} is booked for these dates. Please choose another room.`;
-    const g = Number(B.guests);
-    if (!Number.isInteger(g) || g < 1 || g > s.max_guests) e.guests = s.stay_mode ? `Each room sleeps up to ${s.max_guests} guests. For more guests, use "Add another room".` : `Enter between 1 and ${s.max_guests} guests.`;
+    const g = Number(B.guests), n = B.rooms.length;
+    if (!Number.isInteger(g) || g < 1) e.guests = 'Enter the number of guests.';
+    else if (!roomsFor(s).length) { if (g > s.max_guests) e.guests = `Enter between 1 and ${s.max_guests} guests.`; }
+    else if (!n) { if (g > s.max_guests) e.guests = `One room sleeps up to ${s.max_guests} guests. For ${g} guests, choose at least ${Math.ceil(g / s.max_guests)} rooms below.`; }
+    else if (g < n) e.guests = `You chose ${n} rooms, so enter at least ${n} guests, or choose fewer rooms.`;
+    else if (g > roomsCap(s, B.rooms)) e.guests = `${n === 1 ? `${roomById(B.rooms[0])?.name || 'This room'} sleeps` : `These ${n} rooms sleep`} up to ${roomsCap(s, B.rooms)} guests. Choose more rooms below, or enter fewer guests.`;
+    if (roomsFor(s).length && B.date && B.end) {
+      const o = roomsOpen(s), names = B.rooms.filter(id => !o.list.some(r => r.id === id)).map(id => roomById(id)?.name).filter(Boolean);
+      if (o.loading) e.room = 'Still checking which rooms are free. Please try again in a moment.';
+      else if (!o.left) e.room = 'All rooms are booked for these dates. Please choose other dates.';
+      else if (names.length) e.room = `${names.join(', ')} ${names.length === 1 ? 'is' : 'are'} already booked for these dates. Please choose another room.`;
+      else if (n > o.left) e.room = `Only ${o.left} room${o.left === 1 ? '' : 's'} can still be booked for these dates. Please choose fewer rooms.`;
+    }
   }
   if (B.step === 3) {
     if (B.name.trim().length < 2 || !/[a-z]/i.test(B.name)) e.name = 'Please enter your full name.';
@@ -1837,7 +1881,8 @@ function estimate(s, p, guests, n, room, start) {
   return { amount: q.rate * q.qty, text: q.parts.length ? `${money(q.rate, s.stay_mode)} × ${q.parts.join(' × ')}` : `${money(q.rate, s.stay_mode)} ${q.unit}`.trim() };
 }
 function estRow(s, p) {
-  const est = estimate(s, p, B.guests, s.stay_mode && B.date && B.end ? nights(B.date, B.end) : 0, s.stay_mode && B.room ? roomById(B.room) : null, B.date);
+  if (B.rooms.length > 1 && B.date && B.end) { const x = estSum(curItem()), n = nights(B.date, B.end); if (x && x.amount != null) return html`<dt>Estimated total</dt><dd class="price">${money(x.amount, true)}</dd><dt></dt><dd class="faint small">${B.rooms.length} rooms for ${n} night${n > 1 ? 's' : ''}. We will confirm the final price.</dd>`; }
+  const est = estimate(s, p, B.guests, s.stay_mode && B.date && B.end ? nights(B.date, B.end) : 0, s.stay_mode && B.rooms[0] ? roomById(B.rooms[0]) : null, B.date);
   return est ? html`<dt>Estimated total</dt><dd class="price">${money(est.amount, s.stay_mode)}</dd><dt></dt><dd class="faint small">${est.text}. We will confirm the final price.</dd>` : html`<dt>Price</dt><dd class="price">${priceText(s)}</dd>`;
 }
 /* Cookie and privacy notice */
@@ -1987,8 +2032,8 @@ const itemEst = c => { const s = svcById(c.sid); if (!s) return null; return est
 function bookSummary() {
   const s = svcById(B.sid), p = S.packages.find(x => x.id === B.pid);
   const cur = s ? curItem() : null, fresh = Date.now() - (B.addedAt || 0) < 1500;
-  const row = (c, i, now) => { const x = estParts(c); if (!x) return ''; return html`<tr class="${now ? 'now' : fresh && i === B.cart.length - 1 ? 'new' : ''}"><td><b>${x.s.name}</b>${x.p ? html` <span class="muted">(${x.p.name})</span>` : ''}<br><span class="small muted">${c.date ? itemWhen(c) : 'Date to choose'}${c.guests ? `, ${c.guests} guest${Number(c.guests) === 1 ? '' : 's'}` : ''}${x.amount != null && x.qtyText !== '1' ? `, ${money(x.rate, x.s.stay_mode)} × ${x.qtyText}` : ''}</span></td><td class="num">${x.amount != null ? money(x.amount, x.s.stay_mode) : x.nopay ? '' : 'On request'}</td><td class="ci-x">${now ? (B.step < 3 ? html`<span class="small muted">Adding</span>` : '') : html`<button class="linkbtn" data-act="b-cart-del" data-i="${i}" aria-label="Remove ${x.s.name}">${icon('close')}</button>`}</td></tr>`; };
-  const priced = [...B.cart, ...(cur && B.date ? [cur] : [])].map(estParts).filter(Boolean), sum = priced.reduce((a, x) => a + (x.amount || 0), 0), open = priced.some(x => x.amount == null && !x.nopay);
+  const row = (c, i, now) => { const x = estSum(c); if (!x) return ''; return html`<tr class="${now ? 'now' : fresh && i === B.cart.length - 1 ? 'new' : ''}"><td><b>${x.s.name}</b>${x.p ? html` <span class="muted">(${x.p.name})</span>` : ''}<br><span class="small muted">${c.date ? itemWhen(c) : 'Date to choose'}${c.guests ? `, ${c.guests} guest${Number(c.guests) === 1 ? '' : 's'}` : ''}${x.amount != null && x.qtyText !== '1' ? `, ${money(x.rate, x.s.stay_mode)} × ${x.qtyText}` : ''}</span></td><td class="num">${x.amount != null ? money(x.amount, x.s.stay_mode) : x.nopay ? '' : 'On request'}</td><td class="ci-x">${now ? (B.step < 3 ? html`<span class="small muted">Adding</span>` : '') : html`<button class="linkbtn" data-act="b-cart-del" data-i="${i}" aria-label="Remove ${x.s.name}">${icon('close')}</button>`}</td></tr>`; };
+  const priced = [...B.cart, ...(cur && B.date ? [cur] : [])].map(estSum).filter(Boolean), sum = priced.reduce((a, x) => a + (x.amount || 0), 0), open = priced.some(x => x.amount == null && !x.nopay);
   const waiting = [...B.queue, ...B.picks], count = B.cart.length + (cur ? 1 : 0) + waiting.length;
   const allIds = [...B.cart.map(c => c.sid), ...(cur ? [cur.sid] : []), ...waiting], allFree = allIds.length > 0 && allIds.every(id => svcById(id)?.pay_at_booking === false);
   const inv = allFree ? '' : count ? html`<div class="cart-inv"><div class="ci-head"><span class="kicker">Your booking</span><span class="small muted">${count} item${count > 1 ? 's' : ''}</span></div>
@@ -2000,11 +2045,18 @@ function bookSummary() {
       <dt>${s.stay_mode ? 'Check-in' : 'Date'}</dt><dd>${B.date ? fmtDay(B.date) : 'Not chosen'}</dd>
       ${s.stay_mode ? html`<dt>Check-out</dt><dd>${B.end ? fmtDay(B.end) : 'Not chosen'}</dd>${B.date && B.end ? html`<dt>Nights</dt><dd>${nights(B.date, B.end)}</dd>` : ''}` : ''}
       ${s.time_slots ? html`<dt>Time</dt><dd>${B.time ? B.time + (B.etime ? ' to ' + B.etime : '') : 'Not chosen'}</dd>` : ''}
-      ${roomsFor(s).length ? html`<dt>Room</dt><dd>${B.room ? roomById(B.room)?.name : 'Any free room'}</dd>` : ''}
+      ${roomsFor(s).length ? html`<dt>Room${B.rooms.length > 1 ? 's' : ''}</dt><dd>${roomNames(B) || 'Any free room'}</dd>` : ''}
       <dt>Guests</dt><dd>${B.guests || 'Not set'}</dd>${s.pay_at_booking === false ? '' : estRow(s, p)}</dl>
     <p class="faint small" style="margin:8px 0 0">${s.stay_mode ? `Check-in from ${set('checkin_time', '14:00')}, check-out by ${set('checkout_time', '10:00')}. ` : ''}Prefer to talk? <a href="${waLink(s.whatsapp_message)}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>.</p>`;
 }
-const allItems = () => [...B.cart, curItem()].filter(c => c.sid);
+const allItems = () => [...B.cart, curItem()].filter(c => c.sid).flatMap(splitItem);
+const roomNames = c => (c.rooms || []).map(id => roomById(id)?.name).filter(Boolean).join(', ');
+/* One cart line with several rooms: the rooms priced one by one and added up */
+function estSum(c) {
+  const parts = splitItem(c).map(estParts); if (!parts[0]) return null;
+  if (parts.length === 1) return parts[0];
+  return { ...parts[0], qtyText: '1', amount: parts.some(x => x.amount == null) ? null : parts.reduce((a, x) => a + x.amount, 0) };
+}
 const noPay = c => svcById(c.sid)?.pay_at_booking === false;
 const itemLine = c => { const s = svcById(c.sid), p = S.packages.find(x => x.id === c.pid); return `${s ? s.name : ''}${p ? ` (${p.name})` : ''}, ${itemWhen(c)}, ${c.guests} guest${Number(c.guests) === 1 ? '' : 's'}`; };
 function estParts(c) {
@@ -2020,14 +2072,14 @@ function estParts(c) {
   }
   return { s, p, rate: q.rate, unit: q.unit, qty: q.qty, qtyText: q.parts.join(' × ') || '1', amount: q.rate * q.qty };
 }
-const itemWhen = c => `${fmtDay(c.date)}${c.end ? ` to ${fmtDay(c.end)}` : ''}${c.time ? `, ${c.time}${c.etime ? ` to ${c.etime}` : ''}` : ''}${c.room && roomById(c.room) ? `, ${roomById(c.room).name}` : ''}`;
+const itemWhen = c => `${fmtDay(c.date)}${c.end ? ` to ${fmtDay(c.end)}` : ''}${c.time ? `, ${c.time}${c.etime ? ` to ${c.etime}` : ''}` : ''}${roomNames(c) ? `, ${roomNames(c)}` : ''}`;
 function reviewQuote() {
   const rows = allItems().map(c => ({ c, x: estParts(c) })).filter(r => r.x), total = rows.reduce((a, r) => a + (r.x.amount || 0), 0), open = rows.some(r => r.x.amount == null && !r.x.nopay), allFree = rows.length && rows.every(r => r.x.nopay);
   if (allFree) return html`<div class="card pad rq"><div class="rq-head"><div><b>Booked for</b><br>${B.name}<br>${B.phone}${B.email ? html`<br>${B.email}` : ''}</div></div>
     <div class="tbl-wrap"><table class="rq-tbl"><thead><tr><th>Service</th><th>Details</th></tr></thead>
       <tbody>${rows.map(({ c, x }) => html`<tr><td><b>${x.s.name}</b></td><td>${itemWhen(c)}<br><span class="small muted">${c.guests} guest${Number(c.guests) === 1 ? '' : 's'}</span></td></tr>`)}</tbody></table></div>
     ${B.notes ? html`<p class="small" style="margin:10px 0 0;white-space:pre-line"><b>Your notes:</b> ${B.notes}</p>` : ''}</div>`;
-  return html`<div class="card pad rq"><div class="rq-head"><div><b>Prepared for</b><br>${B.name}<br>${B.phone}${B.email ? html`<br>${B.email}` : ''}</div><div><b>Date</b><br>${fmtDate(todayISO())}<br><span class="small muted">Prices valid for 14 days</span></div></div>
+  return html`<div class="card pad rq"><div class="rq-head"><div><b>Prepared for</b><br>${B.name}<br>${B.phone}${B.email ? html`<br>${B.email}` : ''}</div><div><b>Date</b><br>${fmtDate(todayISO())}<br><span class="small muted">Prices valid for 30 days</span></div></div>
     <div class="tbl-wrap"><table class="rq-tbl"><thead><tr><th>Service</th><th>Details</th><th class="num">Rate</th><th class="num">Qty</th><th class="num">Amount</th></tr></thead>
       <tbody>${rows.map(({ c, x }) => html`<tr><td><b>${x.s.name}</b>${x.p ? html`<br><span class="small muted">${x.p.name}</span>` : ''}</td><td>${itemWhen(c)}<br><span class="small muted">${c.guests} guest${Number(c.guests) === 1 ? '' : 's'}</span></td>
         <td class="num">${x.rate != null ? html`${money(x.rate, x.s.stay_mode)}${x.unit ? html`<br><span class="small muted">${x.unit}</span>` : ''}` : x.nopay ? '' : 'On request'}</td><td class="num ${x.rate != null ? '' : 'nq'}">${x.rate != null ? x.qtyText : '-'}</td><td class="num"><b>${x.amount != null ? money(x.amount, x.s.stay_mode) : x.nopay ? '' : 'On request'}</b></td></tr>`)}</tbody>
@@ -2058,7 +2110,7 @@ function printGuestQuote() {
 }
 function reviewExtras() {
   const s = svcById(B.sid);
-  return html`${B.cart.length < 4 ? html`<div class="row" style="margin:12px 0">${s && s.stay_mode ? html`<button class="btn ghost" data-act="b-add-room">${icon('plus')} Add another room for the same dates</button>` : ''}<button class="btn attn" data-act="b-add">${icon('plus')} Add another experience</button><span class="small muted">For example another room, a spa day or a dinner table.</span></div>` : html`<p class="small muted">You can book up to 5 experiences at once. For more, please contact us.</p>`}
+  return html`${B.cart.length < 4 ? html`<div class="row" style="margin:12px 0">${s && roomsFor(s).length ? html`<button class="btn ghost" data-act="b-rooms-edit">${icon('bed')} Add or change rooms</button>` : s && s.stay_mode ? html`<button class="btn ghost" data-act="b-add-room">${icon('plus')} Add another booking for the same dates</button>` : ''}<button class="btn attn" data-act="b-add">${icon('plus')} Add another experience</button><span class="small muted">For example another room, a spa day or a dinner table.</span></div>` : html`<p class="small muted">You can book up to 5 experiences at once. For more, please contact us.</p>`}
     ${allItems().every(noPay) ? '' : html`<div class="card pad" style="margin-top:8px"><h3 class="h-sm">Payment details</h3><p style="margin-bottom:6px">${set('payment_instructions')}</p>${set('bank_details') ? html`<pre class="bank">${set('bank_details')}</pre>` : ''}
       <p class="small muted">${s && s.booking_mode !== 'instant' ? 'Our team confirms your booking and any deposit with you. ' : ''}You can upload proof of payment now, or send it later on WhatsApp with your booking reference.</p>
       ${fxNote()}${onlinePayOn() || paypalOn() ? html`<p class="small"><b>Pay online:</b> after you send your request you can pay securely online${onlinePayOn() ? ` with ${set('payment_gateway_name', 'card')}` : ''}${paypalOn() ? `${onlinePayOn() ? ' or' : ''} with PayPal` : ''}.</p>` : ''}<div class="field" style="margin:0"><label for="b-proof">Proof of payment (optional)</label><input id="b-proof" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-proof><small class="help">A photo or PDF of up to 5 MB.${B.proof ? ` Selected: ${B.proof.name}` : ''}</small></div></div>`}`;
@@ -2074,18 +2126,18 @@ async function uploadProof(ref, email, file) {
   } catch { return 'Upload failed. Please send it to us on WhatsApp.'; }
 }
 async function submitBooking() {
-  const items = [...B.cart, curItem()];
-  const group = items.length > 1 ? 'G-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), x => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('') : null;
+  const items = allItems();
   B.busy = true; B.errors = {}; redrawStep();
-  const done = [], failed = [];
-  for (const it of items) {
-    const s = svcById(it.sid);
-    let data, error; try { ({ data, error } = await sb.rpc('create_booking', { p_service_id: it.sid, p_package_id: it.pid || null, p_name: B.name, p_phone: B.phone, p_email: B.email, p_guests: Number(it.guests), p_date: it.date, p_end_date: s.stay_mode ? it.end : null, p_time: it.time || null, p_notes: B.notes, p_consent: !!B.consent, p_hp: B.hp || '', p_elapsed: Date.now() - (B.t0 || 0), p_purpose: B.purpose || '', p_group: group, p_country: B.country || '', p_heard: B.heard || '', p_room_id: it.room || null, p_end_time: it.etime || null, p_terms: !!B.agree })); } catch (e) { error = e; }
-    if (error) failed.push({ name: s.name, date: it.date, msg: errText(error) });
-    else done.push({ ...data, date: it.date, end: s.stay_mode ? it.end : null, time: it.time, etime: it.etime, guests: it.guests, stay: !!s.stay_mode, nopay: s.pay_at_booking === false });
-  }
+  /* One request for everything: the database books all of it or none of it, so a room can never be half booked. */
+  let data, error; try { ({ data, error } = await sb.rpc('create_bookings', { p_items: items.map(it => ({ sid: it.sid, pid: it.pid || null, guests: Number(it.guests), date: it.date, end: svcById(it.sid).stay_mode ? it.end : null, time: it.time || null, etime: it.etime || null, room: it.room || null })), p_name: B.name, p_phone: B.phone, p_email: B.email, p_notes: B.notes, p_consent: !!B.consent, p_hp: B.hp || '', p_elapsed: Date.now() - (B.t0 || 0), p_purpose: B.purpose || '', p_country: B.country || '', p_heard: B.heard || '', p_terms: !!B.agree })); } catch (e) { error = e; }
   B.busy = false;
-  if (!done.length) { B.errors = { submit: failed.map(f => `${f.name}: ${f.msg}`).join(' ') }; B.availKey = ''; B.takenKey = ''; redrawStep(); $('#b-err')?.focus(); return; }
+  if (error || !Array.isArray(data) || !data.length) {
+    const msg = `Nothing has been booked. ${errText(error)}`, s = svcById(B.sid); B.availKey = ''; B.takenKey = '';
+    /* A room went to someone else in the meantime: back to the rooms with a fresh list */
+    if (/just been booked|fully booked|already booked/i.test(msg) && roomsFor(s).length) { B.step = 2; B.errors = { room: msg }; redrawStep(); $('#room-pick')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); toast(msg, 'error', 7000); return; }
+    B.errors = { submit: msg }; redrawStep(); $('#b-err')?.focus(); return;
+  }
+  const failed = [], done = data.map((d, i) => { const it = items[i], s = svcById(it.sid); return { ...d, date: it.date, end: s.stay_mode ? it.end : null, time: it.time, etime: it.etime, guests: it.guests, stay: !!s.stay_mode, nopay: s.pay_at_booking === false }; });
   B.result = { ...done[0], items: done, failed, email: B.email, name: B.name, proof: '' };
   try { fetch(`${SUPABASE_URL}/functions/v1/booking-alert`, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY }, body: JSON.stringify({ references: done.map(d => d.reference) }) }).catch(() => {}); } catch { /* alert is best effort */ }
   const proof = B.proof;
@@ -2101,7 +2153,7 @@ function bookDone() {
   const r = B.result, items = r.items || [r], allOk = items.every(i => i.status === 'confirmed'), stay = items.some(i => i.stay);
   const refs = items.map(i => i.reference).join(', ');
   const msg = `Hello ${set('business_name')}, my booking reference${items.length > 1 ? 's are' : ' is'} ${refs}. Name: ${r.name}.`;
-  const mine = [`My booking at ${set('business_name', 'Grand Bay Botanical Gardens & Resort (Pty) Ltd')}`, `Name: ${r.name}`, ...items.map(i => `${i.service}: ${fmtDay(i.date)}${i.end ? ` to ${fmtDay(i.end)}` : ''}${i.time ? `, ${i.time}` : ''}, ${i.guests} guest(s). Ref ${i.reference} (${STATUS[i.status] || i.status})`), `Payment reference: ${items[0].reference}`, `Questions: WhatsApp +${String(set('whatsapp')).replace(/[^0-9]/g, '')}`].join('\n');
+  const mine = [`My booking at ${set('business_name', 'Grand Bay Botanical Gardens & Resort (Pty) Ltd')}`, `Name: ${r.name}`, ...items.map(i => `${i.service}${i.room ? ` (${i.room})` : ''}: ${fmtDay(i.date)}${i.end ? ` to ${fmtDay(i.end)}` : ''}${i.time ? `, ${i.time}` : ''}, ${i.guests} guest(s). Ref ${i.reference} (${STATUS[i.status] || i.status})`), `Payment reference: ${items[0].reference}`, `Questions: WhatsApp +${String(set('whatsapp')).replace(/[^0-9]/g, '')}`].join('\n');
   return html`<section><div class="wrap" style="max-width:780px;text-align:center"><div class="success-ic">${icon('check')}</div>
     <h1 tabindex="-1" style="font-size:clamp(2.1rem,4.6vw,3.2rem)">${allOk ? 'You are booked' : 'Request received'}</h1>
     <p class="lead" style="margin-inline:auto">Thank you, ${firstName(r.name)}. ${allOk ? 'Your booking is confirmed. We look forward to welcoming you.' : 'Our team will review your request and contact you shortly.'}</p>
@@ -2123,13 +2175,13 @@ function printBookingDone() {
   const items = r.items || [r], stay = items.some(i => i.stay);
   printDoc(html`<h1>Booking ${items.every(i => i.status === 'confirmed') ? 'confirmation' : 'request'}</h1><p class="doc-no">${fmtDate(todayISO())}</p>
     <div class="doc-meta"><div><b>Guest</b><br>${r.name}<br>${r.email}</div><div></div></div>
-    <table><thead><tr><th>Reference</th><th>Experience</th><th>Date</th><th>Guests</th><th>Status</th></tr></thead><tbody>${items.map(i => html`<tr><td>${i.reference}</td><td>${i.service}</td><td>${fmtDay(i.date)}${i.end ? ` to ${fmtDay(i.end)}` : ''}${i.time ? `, ${i.time}` : ''}</td><td>${i.guests}</td><td>${STATUS[i.status]}</td></tr>`)}</tbody></table>
+    <table><thead><tr><th>Reference</th><th>Experience</th><th>Date</th><th>Guests</th><th>Status</th></tr></thead><tbody>${items.map(i => html`<tr><td>${i.reference}</td><td>${i.service}${i.room ? `, ${i.room}` : ''}</td><td>${fmtDay(i.date)}${i.end ? ` to ${fmtDay(i.end)}` : ''}${i.time ? `, ${i.time}` : ''}</td><td>${i.guests}</td><td>${STATUS[i.status]}</td></tr>`)}</tbody></table>
     ${stay ? html`<p>Check-in from ${set('checkin_time', '14:00')}, check-out by ${set('checkout_time', '10:00')}.</p>` : ''}<p>${set('welcome_note')}</p><p>${set('payment_instructions')}</p>${set('bank_details') ? html`<p style="white-space:pre-line">${set('bank_details')}</p>` : ''}`);
 }
 function downloadICS() {
   const r = B.result; if (!r) return;
   const e = s => String(s).replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
-  const ev = (B.result.items || [r]).map(i => {
+  const seen = new Set(), ev = (B.result.items || [r]).filter(i => { const k = [i.service, i.date, i.end, i.time].join('|'); return seen.has(k) ? false : seen.add(k); }).map(i => {
     const d = i.date.replace(/-/g, '');
     const st = i.time ? `DTSTART:${d}T${i.time.replace(':', '')}00` : i.stay ? `DTSTART:${d}T${set('checkin_time', '14:00').replace(':', '')}00` : `DTSTART;VALUE=DATE:${d}`;
     const en = i.time ? `DTEND:${d}T${pad(Math.min(23, Number(i.time.slice(0, 2)) + 2))}${i.time.slice(3)}00` : i.stay ? `DTEND:${(i.end || addDays(i.date, 1)).replace(/-/g, '')}T${set('checkout_time', '10:00').replace(':', '')}00` : `DTEND;VALUE=DATE:${addDays(i.date, 1).replace(/-/g, '')}`;
@@ -2224,7 +2276,7 @@ const GUEST_ACT = {
     const s = svcById(B.sid);
     if (!s.stay_mode && B.cart.some(c => c.sid === B.sid && c.date === B.date)) { toast('This experience and date is already in your booking.', 'error'); return; }
     B.cart.push(curItem()); B.addedAt = Date.now();
-    Object.assign(B, { sid: null, pid: null, date: null, end: null, time: '', etime: '', room: null, guests: '', month: s.stay_mode && B.cart.at(-1)?.date ? (d => new Date(d.getFullYear(), d.getMonth(), 1))(parseISO(B.cart.at(-1).date)) : null, avail: {}, availKey: '', step: 1, errors: {} });
+    Object.assign(B, { sid: null, pid: null, date: null, end: null, time: '', etime: '', rooms: [], guests: '', month: s.stay_mode && B.cart.at(-1)?.date ? (d => new Date(d.getFullYear(), d.getMonth(), 1))(parseISO(B.cart.at(-1).date)) : null, avail: {}, availKey: '', step: 1, errors: {} });
     redrawStep(); toast(`${s.name} added. Choose another experience or continue.`);
     const h = $('#step h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
   },
@@ -2348,7 +2400,7 @@ GUEST_ACT['b-add-room'] = () => {
   if (B.step === 2 && !validateStep()) return redrawStep(true);
   const s = svcById(B.sid);
   B.cart.push(curItem()); B.addedAt = Date.now();
-  Object.assign(B, { guests: '', room: null, step: 2, errors: {} });
+  Object.assign(B, { guests: '', rooms: [], step: 2, errors: {} });
   redrawStep(); toast(`Room added. Enter the guests for the next ${s.name.toLowerCase()} room.`);
   $('#b-guests')?.focus();
 };
@@ -2677,13 +2729,13 @@ ADM.bookings = async () => {
     <div class="tbl-wrap"><table><thead><tr><th>Reference</th><th>Customer</th><th>Experience</th><th>Date</th><th>Guests</th><th>Status</th><th>Actions</th></tr></thead><tbody id="bk-body">${bookingRows()}</tbody></table></div>`);
 };
 const redrawBookings = () => { const b = $('#bk-body'); if (b) { b.innerHTML = ser(bookingRows()); $('#bk-count').textContent = filteredBookings().length + ' booking(s)'; } };
-const BK_FIELDS = () => [
+const BK_FIELDS = fresh => [
   { k: 'service_id', l: 'Experience', t: 'select', opts: () => svcOpts(), req: true },
   { k: 'package_id', l: 'Package (optional)', t: 'select', opts: () => [{ v: '', l: 'None' }, ...A.packages.map(p => ({ v: p.id, l: `${svcName(p.service_id)}: ${p.name}${p.price != null ? ', ' + money(p.price) : ''}${p.price_note ? ' ' + p.price_note : ''}` }))], help: 'Only the packages of the chosen experience are listed, for example Room only or Room with breakfast.' },
   { k: 'customer_name', l: 'Customer name', req: true, max: 120 }, { k: 'phone', l: 'Mobile number', req: true, max: 20, help: 'Botswana mobile such as 71 234 567, or an international number with +.' },
   { k: 'email', l: 'Email', t: 'email', max: 200 }, { k: 'guests', l: 'Guests', t: 'number', min: 1, def: 1 },
   { k: 'booking_date', l: 'Date or check-in', t: 'date', req: true }, { k: 'end_date', l: 'Check-out (stays only)', t: 'date' },
-  { k: 'room_id', l: 'Room (stays only)', t: 'select', opts: () => [{ v: '', l: 'Not assigned' }, ...(A.rooms || []).filter(r => r.active).map(r => ({ v: r.id, l: `${r.name}, ${r.room_type}${r.rate != null ? ', ' + money(r.rate) + ' a night' : ''}` }))] },
+  ...(fresh ? [] : [{ k: 'room_id', l: 'Room (stays only)', t: 'select', opts: () => [{ v: '', l: 'Not assigned' }, ...(A.rooms || []).filter(r => r.active).map(r => ({ v: r.id, l: `${r.name}, ${r.room_type}${r.rate != null ? ', ' + money(r.rate) + ' a night' : ''}` }))] }]),
   { k: 'start_time', l: 'Start time', t: 'time' }, { k: 'end_time', l: 'End time (optional)', t: 'time' }, { k: 'status', l: 'Status', t: 'select', opts: () => Object.entries(STATUS).filter(([v]) => v !== 'cancelled' || can(['super_admin']) || A.bkStatus === 'cancelled').map(([v, l]) => ({ v, l })), def: 'confirmed', help: can(['super_admin']) ? '' : 'Only a Super Administrator can cancel a booking.' },
   { k: 'source', l: 'Booked via', t: 'select', opts: Object.entries(SOURCE).map(([v, l]) => ({ v, l })), def: 'phone' },
   { k: 'purpose', l: 'Purpose of visit', list: PURPOSES, max: 60 },
@@ -2694,7 +2746,7 @@ function bookingForm(b, pre = {}) {
   const v = b ? { ...b, start_time: b.start_time ? String(b.start_time).slice(0, 5) : '', end_time: b.end_time ? String(b.end_time).slice(0, 5) : '' } : { ...pre };
   A.bkStatus = b ? b.status : '';
   openModal(b ? `Edit booking ${b.reference}` : 'Add booking', html`<form data-form="bk-save" data-id="${b ? b.id : ''}" novalidate>
-    <div class="est" id="bk-est" aria-live="polite"></div><div class="form-grid">${BK_FIELDS().map(f => fieldHtml(f, v[f.k]))}
+    <div class="est" id="bk-est" aria-live="polite"></div><div class="form-grid">${BK_FIELDS(!b).flatMap(f => [fieldHtml(f, v[f.k]), !b && f.k === 'end_date' ? html`<div class="field full" id="bk-rooms" hidden></div>` : ''])}
       ${b ? html`<div class="field full"><label for="bk-why">Reason for this change<span class="req" aria-hidden="true">*</span></label><textarea id="bk-why" name="change_reason" rows="2" maxlength="500" required placeholder="For example: kitchen has no beef patties, changed to chicken burger with the guest's agreement"></textarea><small class="help">Saved in the booking history with your name.</small></div>` : ''}</div><p class="err" data-err role="alert"></p>
     <div class="row between">${b && can(['super_admin']) ? html`<button type="button" class="btn sm danger" data-act="bk-del" data-id="${b.id}">${icon('trash')} Delete</button>` : html`<span></span>`}
       <div class="row"><button type="button" class="btn ghost" data-act="modal-close">Cancel</button><button class="btn" type="submit">Save</button></div></div></form>`, { cls: 'wide' });
@@ -2703,14 +2755,53 @@ function bookingForm(b, pre = {}) {
     [...sel.options].forEach(o => { if (!o.value) return; const p = A.packages.find(x => x.id === o.value); o.hidden = o.disabled = !p || (sid && p.service_id !== sid) || (!p.active && o.value !== v.package_id); });
     if (sel.selectedOptions[0]?.disabled) { sel.value = ''; updateEstimate(bf); } };
   bf.elements.service_id?.addEventListener('change', syncPk); syncPk();
+  if (!b) { bf.dataset.pre = pre.room_id || ''; ['service_id', 'booking_date', 'end_date', 'status'].forEach(k => bf.elements[k]?.addEventListener('change', () => syncRooms(bf))); syncRooms(bf); }
   updateEstimate(bf);
 }
-async function availabilityWarning(o, prev) {
+/* New bookings: staff tick one room, several or all free rooms. Booked rooms cannot be ticked, except for a standby (waiting list) booking. */
+const chosenRooms = f => $$('input[name="rooms"]:checked', f).map(x => x.value);
+async function syncRooms(f) {
+  const box = $('#bk-rooms', f); if (!box) return;
+  const g = k => f.elements[k]?.value || '', s = A.services.find(x => x.id === g('service_id')), from = g('booking_date'), to = g('end_date'), standby = g('status') === 'standby';
+  const keep = new Set([...chosenRooms(f), ...(f.dataset.pre || '').split(',').filter(Boolean)]), tok = f.dataset.tok = String(Math.random());
+  box.hidden = !(s && s.stay_mode && s.resource === 'rooms');
+  if (box.hidden) { box.innerHTML = ''; return updateEstimate(f); }
+  if (!from || !to || to <= from) { f.dataset.pre = [...keep].join(','); box.innerHTML = String(html`<b>Rooms</b><small class="help">Choose the check-in and check-out dates to see which rooms are free.</small>`); return updateEstimate(f); }
+  const { data, error } = await sb.rpc('room_availability', { p_from: from, p_to: to });
+  if (!f.isConnected || f.dataset.tok !== tok) return;
+  if (error || !data) { box.innerHTML = String(html`<b>Rooms</b><small class="help">Could not check the rooms. ${errText(error)}</small>`); return; }
+  const taken = new Set(data.taken || []), rooms = (A.rooms || []).filter(r => r.active), free = rooms.filter(r => !taken.has(r.id)), left = Math.min(free.length, data.open), lost = rooms.filter(r => keep.has(r.id) && taken.has(r.id) && !standby);
+  delete f.dataset.pre; box.dataset.left = standby ? rooms.length : left;
+  box.innerHTML = String(html`<div class="room-tools"><span><b>Rooms</b>, ${left} of ${rooms.length} free for these nights</span><span class="row"><button type="button" class="btn xs ghost" data-act="bk-rooms-all" data-clear="1">Clear</button>${left > 1 && left === free.length ? html`<button type="button" class="btn xs" data-act="bk-rooms-all">${left === rooms.length ? `Book all ${left} rooms` : left === 2 ? 'Choose both free rooms' : `Choose all ${left} free rooms`}</button>` : ''}</span></div>
+    <div class="rm-picks" role="group" aria-label="Rooms">${rooms.map(r => { const no = taken.has(r.id) && !standby; return html`<label class="rm-pick ${no ? 'no' : ''}"><input type="checkbox" name="rooms" value="${r.id}" ${!no && keep.has(r.id) ? 'checked' : ''} ${no ? 'disabled' : ''}><span><b>${r.name}</b><small>${taken.has(r.id) ? `Booked ${bookedDates(data.booked, r.id)}` : `Sleeps ${r.sleeps}${r.rate != null ? `, ${money(r.rate)} a night` : ''}`}</small></span></label>`; })}</div>
+    ${lost.length ? html`<p class="err" style="margin:6px 0 0">${lost.map(r => r.name).join(', ')} already booked for these nights.</p>` : ''}
+    <small class="help">${left < free.length ? `${free.length - left} booking${free.length - left === 1 ? ' is' : 's are'} still waiting for a room on these nights, so only ${left} more can be booked. ` : ''}Tick one or more, or leave empty to give a room later. For the waiting list, set Status to Standby.</small>`);
+  updateEstimate(f);
+}
+/* Shares a total over the rooms in line with each room's own price, to the thebe */
+function splitAmount(total, parts) {
+  if (total == null) return parts.map(() => null);
+  const cents = Math.round(total * 100), sum = parts.reduce((a, x) => a + x, 0); let left = cents;
+  return parts.map((x, i) => { const v = i === parts.length - 1 ? left : Math.round(cents * (sum ? x / sum : 1 / parts.length)); left -= v; return v / 100; });
+}
+function roomRows(o, ids) {
+  const s = A.services.find(x => x.id === o.service_id), p = A.packages.find(x => x.id === o.package_id), n = o.end_date ? nights(o.booking_date, o.end_date) : 0, rooms = ids.map(id => A.rooms.find(r => r.id === id));
+  const g = splitGuests(o.guests, rooms.map(r => roomCap(s, r))), est = rooms.map((r, i) => estimate(s, p, g[i], n, r, o.booking_date)?.amount || 0);
+  return { g, est, rooms };
+}
+async function availabilityWarning(o, prev, standbyOk) {
   if (!['pending', 'confirmed'].includes(o.status)) return true;
   if (prev && prev.booking_date === o.booking_date && prev.service_id === o.service_id && (prev.end_date || null) === (o.end_date || null) && ['pending', 'confirmed'].includes(prev.status)) return true;
   const { data } = await sb.rpc('get_availability', { p_service_id: o.service_id, p_from: o.booking_date, p_to: o.end_date ? addDays(o.end_date, -1) : o.booking_date });
   const bad = (data || []).filter(d => d.state === 'full' || d.state === 'blocked');
   if (!bad.length) return true;
+  /* Rooms can never be booked past the number we have: the waiting list is the only way on */
+  if (A.services.find(s => s.id === o.service_id)?.resource === 'rooms' && bad.some(d => d.state === 'full')) {
+    const msg = `All rooms are already booked on ${bad.filter(d => d.state === 'full').map(d => fmtDate(d.day)).join(', ')}.`;
+    if (!standbyOk) { await confirmDialog(`${msg} Choose other dates.`, 'OK'); return false; }
+    if (!(await confirmDialog(`${msg} You can save this as a standby booking instead: it is kept on the waiting list and does not hold a room until you confirm it.`, 'Save as standby'))) return false;
+    o.status = 'standby'; return true;
+  }
   return confirmDialog(`Careful: ${bad.map(d => fmtDate(d.day) + (d.state === 'full' ? ' is already fully booked' : ' is blocked')).join(', ')} for this experience. Save anyway? This may double-book.`, 'Save anyway', true);
 }
 async function setBookingStatus(id, status) {
@@ -3139,7 +3230,7 @@ ADM.reception = async () => {
   const row = (b, btn) => html`<li class="${dueOut(b) ? 'due-out' : ''}"><div>${dueOut(b) ? html`${pill('bad', dueOut(b))}<br>` : ''}<button class="linkbtn" data-act="file-open" data-id="${b.id}"><b>${b.customer_name}</b></button><br><span class="muted small">${b.services?.name}${roomName(b) ? `, ${roomName(b)}` : ''}${b.start_time ? `, ${String(b.start_time).slice(0, 5)}` : ''}, ${b.guests} guests</span>
     ${bal(b) != null ? html`<br>${bal(b) > 0.004 ? pill('warn', `${pm(bal(b))} due`) : pill('ok', 'Paid')}` : ''}</div>${btn ? html`<button class="btn xs" data-act="${btn[0]}" data-id="${b.id}">${btn[1]}</button>` : ''}</li>`;
   const col = (title, rows, btn, empty) => html`<div class="card pad"><h2 class="h-sm">${title} <span class="muted small">${rows.length}</span></h2>${rows.length ? html`<ul class="list-plain">${rows.map(b => row(b, btn))}</ul>` : html`<p class="muted small">${empty}</p>`}</div>`;
-  fill(html`${admTop('Reception', fmtDay(d), html`<input type="date" value="${d}" data-change="rx-date" aria-label="Day" style="min-height:40px;width:auto;padding:6px 10px"><button class="btn sm ghost" data-act="walkin">${icon('plus')} Walk-in sale</button><button class="btn sm" data-act="bk-add">${icon('plus')} New booking</button>`)}
+  fill(html`${admTop('Reception', fmtDay(d), html`<input type="date" value="${d}" data-change="rx-date" aria-label="Day" style="min-height:40px;width:auto;padding:6px 10px"><button class="btn sm ghost" data-act="walkin">${icon('plus')} Walk-in sale</button><button class="btn sm ghost" data-act="rooms-new">${icon('bed')} Book rooms</button><button class="btn sm" data-act="bk-add">${icon('plus')} New booking</button>`)}
     <div class="kpis"><div class="kpi"><span>Arriving</span><b>${arrivals.length}</b></div><div class="kpi"><span>In house</span><b>${inHouse.length}</b></div><div class="kpi"><span>Leaving</span><b>${departures.length}</b></div>
       <a class="kpi" href="#/admin/payments"><span>Collected ${d === todayISO() ? 'today' : 'this day'}</span><b>${pm(paidOf(today))}</b></a><div class="kpi"><span>Balances owing</span><b>${pm(owing.reduce((a, b) => a + bal(b), 0))}</b></div></div>
     <div class="grid g3">${col('Arriving', arrivals, ['rx-checkin', 'Check in'], 'No arrivals.')}${col('In house', inHouse.filter(b => !departures.includes(b)), ['file-open', 'Open'], 'Nobody checked in.')}${col('Leaving', departures, ['rx-checkout', 'Check out'], 'No departures.')}</div>
@@ -3325,8 +3416,11 @@ function updateEstimate(form) {
   const s = A.services.find(x => x.id === g('service_id'));
   if (!s) { box.textContent = 'Choose an experience to see the price.'; return; }
   const p = A.packages.find(x => x.id === g('package_id') && x.service_id === s.id), room = s.stay_mode ? (A.rooms || []).find(r => r.id === g('room_id')) : null;
-  const n = g('booking_date') && g('end_date') ? nights(g('booking_date'), g('end_date')) : 0;
-  const est = estimate(s, p, g('guests'), n, room, g('booking_date')), tot = form.elements.total_amount;
+  const n = g('booking_date') && g('end_date') ? nights(g('booking_date'), g('end_date')) : 0, ids = s.stay_mode ? chosenRooms(form) : [];
+  let est;
+  if (ids.length > 1) { const r = roomRows({ service_id: s.id, package_id: p && p.id, guests: g('guests'), booking_date: g('booking_date'), end_date: g('end_date') }, ids); est = { amount: r.est.reduce((a, x) => a + x, 0), text: `${ids.length} rooms for ${n} night${n === 1 ? '' : 's'}` }; }
+  else est = estimate(s, p, g('guests'), n, ids.length ? A.rooms.find(r => r.id === ids[0]) : room, g('booking_date'));
+  const tot = form.elements.total_amount;
   box.innerHTML = String(est ? html`Estimated price: <b>${money(est.amount)}</b> <span class="muted small">${est.text}</span>` : html`<span class="muted">This experience has no set price. Enter the agreed price below.</span>`);
   if (est && tot && (tot.dataset.auto === '1' || tot.value === '')) { tot.value = est.amount.toFixed(2); tot.dataset.auto = '1'; }
 }
@@ -3336,7 +3430,7 @@ ADM.planner = async () => {
   const pl = A.pl ||= { start: todayISO(), span: 14 };
   if (!A.rooms) await loadRooms();
   fill(html`${admTop('Room planner', 'Click an empty night to book that room. Click a booking to open, amend, check in or check out.', html`<div class="row" role="group" aria-label="View">${[[7, 'Week'], [14, '2 weeks'], [31, 'Month']].map(([n, l]) => html`<button class="btn xs ${pl.span === n ? '' : 'ghost'}" data-act="pl-span" data-n="${n}" aria-pressed="${tf(pl.span === n)}">${l}</button>`)}</div>
-    <button class="icon-btn" data-act="pl-move" data-dir="-1" aria-label="Earlier">${icon('back')}</button><button class="btn xs ${pl.start <= todayISO() && addDays(pl.start, pl.span) > todayISO() ? '' : 'ghost'}" data-act="pl-today" aria-label="Show today">Today</button><button class="icon-btn" data-act="pl-move" data-dir="1" aria-label="Later">${icon('arrow')}</button>`)}
+    <button class="icon-btn" data-act="pl-move" data-dir="-1" aria-label="Earlier">${icon('back')}</button><button class="btn xs ${pl.start <= todayISO() && addDays(pl.start, pl.span) > todayISO() ? '' : 'ghost'}" data-act="pl-today" aria-label="Show today">Today</button><button class="icon-btn" data-act="pl-move" data-dir="1" aria-label="Later">${icon('arrow')}</button>${can(OPS) ? html`<button class="btn sm" data-act="rooms-new">${icon('plus')} Book rooms</button>` : ''}`)}
     <div id="planner" class="card pad"><div class="skel" style="height:300px"></div></div>`);
   await renderRoomsBoard('#planner', pl.start, pl.span, true);
 };
@@ -3444,6 +3538,8 @@ const MORE_ACT = {
     <p class="help">At least 10 characters with letters and numbers. Do not reuse a password from another website.</p><p class="err" data-err role="alert"></p>
     <div class="row end"><button type="button" class="btn ghost" data-act="modal-close">Cancel</button><button class="btn" type="submit">Change password</button></div></form>`),
   'room-new': b => { const s = A.services.find(x => x.resource === 'rooms' && x.stay_mode); bookingForm(null, { service_id: s ? s.id : '', room_id: b.dataset.room, booking_date: b.dataset.d, end_date: addDays(b.dataset.d, 1), guests: 2, status: 'confirmed', source: 'walk_in' }); },
+  'rooms-new': () => { const s = A.services.find(x => x.resource === 'rooms' && x.stay_mode), d = todayISO(); bookingForm(null, { service_id: s ? s.id : '', booking_date: d, end_date: addDays(d, 1), guests: 2, status: 'confirmed', source: 'walk_in' }); },
+  'bk-rooms-all': b => { const f = b.closest('form'), on = !b.dataset.clear; $$('input[name="rooms"]', f).forEach(x => { if (!x.disabled) x.checked = on; }); if (on) { const n = chosenRooms(f).length; if (Number(f.elements.guests.value) < n) f.elements.guests.value = n; } updateEstimate(f); },
   'cal-new': b => bookingForm(null, { booking_date: b.dataset.d, guests: 2, status: 'confirmed', source: 'phone' }),
   'pl-span': b => { const n = Number(b.dataset.n); A.pl.span = n; if (n === 31) { const d = parseISO(A.pl.start); A.pl.start = iso(new Date(d.getFullYear(), d.getMonth(), 1)); } else if (n === 7) A.pl.start = mondayOf(A.pl.start < todayISO() ? todayISO() : A.pl.start); else if (A.pl.start < todayISO()) A.pl.start = todayISO(); ADM.planner(); },
   'pl-move': b => { const dir = Number(b.dataset.dir); if (A.pl.span === 31) { const d = parseISO(A.pl.start); A.pl.start = iso(new Date(d.getFullYear(), d.getMonth() + dir, 1)); } else A.pl.start = addDays(A.pl.start, dir * A.pl.span); ADM.planner(); },
@@ -3910,11 +4006,16 @@ async function fileExtras() {
   const body = $('#modal .m-body'); if (!body || !A.file) return;
   const b = A.file.b, last = body.lastElementChild;
   const box = document.createElement('div');
-  box.innerHTML = String(html`${b.purpose ? html`<p class="small" style="margin:6px 0"><b>Purpose of visit:</b> ${b.purpose}</p>` : ''}${b.country ? html`<p class="small" style="margin:6px 0"><b>Travelling from:</b> ${b.country}</p>` : ''}${b.heard_from ? html`<p class="small" style="margin:6px 0"><b>Heard about us from:</b> ${b.heard_from}</p>` : ''}${b.group_ref ? html`<p class="small" style="margin:6px 0"><b>Booked together with other experiences</b> (group ${b.group_ref}).</p>` : ''}
+  box.innerHTML = String(html`${b.purpose ? html`<p class="small" style="margin:6px 0"><b>Purpose of visit:</b> ${b.purpose}</p>` : ''}${b.country ? html`<p class="small" style="margin:6px 0"><b>Travelling from:</b> ${b.country}</p>` : ''}${b.heard_from ? html`<p class="small" style="margin:6px 0"><b>Heard about us from:</b> ${b.heard_from}</p>` : ''}${b.group_ref ? html`<div id="file-group"><p class="small" style="margin:6px 0"><b>Part of a group booking</b> (${b.group_ref}).</p></div>` : ''}
     <div class="row" style="margin:10px 0"><span class="lbl">Send to the guest:</span><button class="btn xs ghost" data-act="inv-print">${icon('print')} Invoice</button><button class="btn xs ghost" data-act="inv-send" data-ch="whatsapp">${icon('whatsapp')} Invoice</button>${b.email ? html`<button class="btn xs ghost" data-act="inv-send" data-ch="email">${icon('mail')} Invoice</button>` : ''}
       ${b.status === 'confirmed' ? html`<button class="btn xs ghost" data-act="welcome-send" data-ch="whatsapp">${icon('whatsapp')} Welcome message</button>${b.email ? html`<button class="btn xs ghost" data-act="welcome-send" data-ch="email">${icon('mail')} Welcome message</button>` : ''}` : ''}</div>
     <div id="file-proofs"></div>`);
   if (last && last.classList.contains('row')) last.before(box); else body.append(box);
+  if (b.group_ref) sb.from('bookings').select('id,reference,room_id,status,total_amount,services(name)').eq('group_ref', b.group_ref).order('created_at').order('reference').then(({ data }) => {
+    const el = $('#file-group'); if (!el || !data || data.length < 2 || A.file?.b.id !== b.id) return;
+    el.innerHTML = String(html`<p class="small" style="margin:6px 0"><b>Booked together</b> (group ${b.group_ref}): ${data.length} bookings, ${pm(data.reduce((a, x) => a + (['cancelled', 'rejected'].includes(x.status) ? 0 : Number(x.total_amount || 0)), 0))} in total. Payments are recorded on each booking.</p>
+      <div class="row" style="margin-bottom:8px">${data.map(x => html`<button class="btn xs ${x.id === b.id ? '' : 'ghost'}" data-act="file-open" data-id="${x.id}">${roomName(x) || x.services?.name || x.reference}${['confirmed', 'completed'].includes(x.status) ? '' : `, ${STATUS[x.status].toLowerCase()}`}</button>`)}</div>`);
+  });
   $$('[data-act="file-receipt"]', body).forEach(btn => btn.insertAdjacentHTML('afterend', String(html`<button class="btn xs ghost" data-act="rcpt-send" data-ch="whatsapp" data-id="${btn.dataset.id}" aria-label="Send receipt by WhatsApp">${icon('whatsapp')}</button>${b.email ? html`<button class="btn xs ghost" data-act="rcpt-send" data-ch="email" data-id="${btn.dataset.id}" aria-label="Send receipt by email">${icon('mail')}</button>` : ''}`)));
   if (!can(['super_admin', 'manager', 'receptionist', 'finance'])) return;
   const { data } = await sb.from('payment_proofs').select('*').eq('booking_id', b.id).order('uploaded_at');
@@ -4156,13 +4257,17 @@ async function cancelBooking(id) {
 /* Public: room photos, choosing a room, guest reviews */
 UPD_ACT['room-pics'] = b => roomGallery(b.dataset.id, Number(b.dataset.i) || 0);
 UPD_ACT['b-room'] = b => {
-  const id = b.dataset.id || null; B.room = id; delete B.errors.room;
+  const id = b.dataset.id || '', on = id && !B.rooms.includes(id), o = roomsOpen(svcById(B.sid));
+  if (on && o.dated && !o.loading && B.rooms.length >= o.left) return toast(`Only ${o.left} room${o.left === 1 ? '' : 's'} can still be booked for these dates.`, 'error');
+  B.rooms = !id ? [] : on ? [...B.rooms, id] : B.rooms.filter(x => x !== id); delete B.errors.room;
   if (b.dataset.close) closeModal();
-  const el = $('#room-pick'); if (el) el.outerHTML = String(roomPicker(svcById(B.sid)));
-  $('#bsum').innerHTML = String(bookSummary());
-  $(`#room-pick [data-act="b-room"][data-id="${id || ''}"]`)?.focus();
-  if (id) toast(`${roomById(id)?.name} selected.`);
+  redrawRooms(); $(`#room-pick [data-act="b-room"][data-id="${id}"]`)?.focus({ preventScroll: true });
 };
+UPD_ACT['b-rooms-all'] = b => {
+  B.rooms = b.dataset.clear ? [] : roomsOpen(svcById(B.sid)).list.map(r => r.id); delete B.errors.room;
+  redrawRooms(); $('#room-pick [data-act="b-rooms-all"]')?.focus({ preventScroll: true });
+};
+UPD_ACT['b-rooms-edit'] = () => { B.errors = {}; B.step = 2; redrawStep(); $('#room-pick')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 UPD_ACT['rv-open'] = () => reviewForm();
 /* Email from the resort's own address (bookings@grandbayresortbw.com via Resend). Staff can edit before sending. */
 function composeEmail(to, subject, text) {
@@ -4408,7 +4513,7 @@ const ACT = {
   'b-back': () => {
     B.errors = {};
     if (B.step === 2 && B.cart.length) { B.queue.unshift(B.sid); Object.assign(B, B.cart.pop(), { month: null, avail: {}, availKey: '' }); }
-    else if (B.step === 2) { B.picks = [B.sid, ...B.queue].filter(Boolean); Object.assign(B, { queue: [], sid: null, pid: null, date: null, end: null, time: '', etime: '', room: null, month: null, avail: {}, availKey: '', step: 1 }); }
+    else if (B.step === 2) { B.picks = [B.sid, ...B.queue].filter(Boolean); Object.assign(B, { queue: [], sid: null, pid: null, date: null, end: null, time: '', etime: '', rooms: [], month: null, avail: {}, availKey: '', step: 1 }); }
     else B.step--;
     redrawStep(); focusStep();
   },
@@ -4492,10 +4597,10 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#nav-links')?.classList.contains('open')) { $('#nav-links').classList.remove('open'); const mb = $('.menu-btn'); mb?.setAttribute('aria-expanded', 'false'); mb?.setAttribute('aria-label', 'Open menu'); mb?.focus(); } });
 
-const curItem = () => ({ sid: B.sid, pid: B.pid, date: B.date, end: B.end, time: B.time, etime: B.etime, room: B.room, guests: B.guests });
+const curItem = () => ({ sid: B.sid, pid: B.pid, date: B.date, end: B.end, time: B.time, etime: B.etime, rooms: B.rooms.slice(), guests: B.guests });
 function nextInQueue() {
   const prevDate = B.date, prevGuests = B.guests, s = svcById(B.queue[0]);
-  Object.assign(B, { sid: B.queue.shift(), pid: null, date: prevDate && prevDate >= todayISO() ? prevDate : null, end: null, time: '', etime: '', room: null, guests: s && Number(prevGuests) <= s.max_guests ? prevGuests : '', month: null, avail: {}, availKey: '', errors: {} });
+  Object.assign(B, { sid: B.queue.shift(), pid: null, date: prevDate && prevDate >= todayISO() ? prevDate : null, end: null, time: '', etime: '', rooms: [], guests: s && Number(prevGuests) <= s.max_guests ? prevGuests : '', month: null, avail: {}, availKey: '', errors: {} });
 }
 function loginGuard() {
   try { const g = JSON.parse(localStorage.getItem('gb_login') || 'null'); if (g && Date.now() - (g.at || 0) < 864e5) return { fails: g.fails | 0, locks: g.locks | 0, until: +g.until || 0 }; } catch {}
@@ -4540,7 +4645,7 @@ const FORMS = {
   'bk-save': async f => {
     const err = $('[data-err]', f), id = f.dataset.id;
     if (!f.checkValidity()) { err.textContent = 'Please complete the required fields.'; f.reportValidity(); return; }
-    const o = collect(BK_FIELDS(), f);
+    const o = collect(BK_FIELDS(!id), f);
     if (o.end_date && o.end_date <= o.booking_date) { err.textContent = 'Check-out must be after the booking date.'; return; }
     if (o.customer_name.length < 2 || !/[a-z]/i.test(o.customer_name)) { err.textContent = 'Enter the customer name.'; f.elements.customer_name.focus(); return; }
     const ph = normPhone(o.phone); if (!ph) { err.textContent = 'Enter a valid mobile number, for example 71 234 567. Outside Botswana, start with + and your country code, for example +27 82 123 4567.'; f.elements.phone.focus(); return; }
@@ -4549,12 +4654,29 @@ const FORMS = {
     const svcB = A.services.find(s => s.id === o.service_id);
     if (svcB && svcB.stay_mode && !o.end_date) { err.textContent = 'Choose a check-out date for this stay.'; return; }
     if (!svcB || !svcB.stay_mode) o.room_id = null;
-    if (o.guests < 1 || (svcB && o.guests > svcB.max_guests)) { err.textContent = `Guests must be between 1 and ${svcB ? svcB.max_guests : 5000}.`; return; }
+    const picked = !id && svcB && svcB.resource === 'rooms' ? chosenRooms(f) : [];
+    if (!id) o.room_id = picked.length === 1 ? picked[0] : null;
+    if (picked.length > Number($('#bk-rooms', f)?.dataset.left ?? picked.length)) { err.textContent = `Only ${$('#bk-rooms', f).dataset.left} more can be booked for these nights.`; return; }
+    if (picked.length > 1) {
+      const cap = picked.reduce((a, r) => a + roomCap(svcB, A.rooms.find(x => x.id === r)), 0);
+      if (o.guests < picked.length || o.guests > cap) { err.textContent = `For these ${picked.length} rooms, enter between ${picked.length} and ${cap} guests.`; f.elements.guests.focus(); return; }
+    } else if (o.guests < 1 || (svcB && o.guests > svcB.max_guests)) { err.textContent = `Guests must be between 1 and ${svcB ? svcB.max_guests : 5000}.`; return; }
     const prevB = id ? A.bookings.find(x => x.id === id) : null;
     if (o.room_id && ['pending', 'confirmed'].includes(o.status) && (!prevB || prevB.room_id !== o.room_id || prevB.booking_date !== o.booking_date || prevB.end_date !== o.end_date || !['pending', 'confirmed'].includes(prevB.status))) { const free = await roomFree(o.room_id, o.booking_date, o.end_date, id, true); if (!free) return; if (free === 'standby') o.status = 'standby'; }
     if (o.total_amount != null && (!prevB || Number(prevB.total_amount) !== o.total_amount) && (!prevB || (prevB.items || []).length <= 1)) o.items = [{ desc: estDesc(o), qty: 1, price: o.total_amount }];
     const prev = id ? A.bookings.find(x => x.id === id) || (A.file && A.file.b.id === id ? A.file.b : null) : null;
-    if (!(await availabilityWarning(o, prev))) return;
+    if (!(await availabilityWarning(o, prev, true))) return;
+    if (picked.length > 1) {
+      const { g, est } = roomRows(o, picked), amt = splitAmount(o.total_amount, est), grp = 'G-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), x => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('');
+      const rows = picked.map((r, i) => { const x = { ...o, room_id: r, guests: g[i], total_amount: amt[i], group_ref: grp }; x.items = amt[i] == null ? [] : [{ desc: estDesc(x), qty: 1, price: amt[i] }]; return x; });
+      const btn = $('button[type=submit]', f); btn.disabled = true;
+      const res = await sb.from('bookings').insert(rows).select('*, services(name)');
+      btn.disabled = false;
+      if (res.error) { const m = `Nothing was saved. ${errText(res.error)}`; if (modal.open) err.textContent = m; else toast(m, 'error'); syncRooms(f); return; }
+      closeModal(); toast(`${rows.length} rooms booked for ${o.customer_name}.`);
+      await ADM[location.hash.split('/')[2] || 'dashboard']?.();
+      return notifyModal({ ...res.data[0], reference: res.data.map(x => x.reference).join(', '), guests: o.guests }, o.status);
+    }
     if (id) {
       const why = (f.elements.change_reason?.value || '').trim();
       if (why.length < 3) { err.textContent = 'Please give the reason for this change.'; f.elements.change_reason?.focus(); return; }
