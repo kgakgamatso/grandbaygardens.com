@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-4SYIRY3L6tfwP0mBA2p2o+LOHxsUt+6mtKO8D3I7j1w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js https://www.clarity.ms https://scripts.clarity.ms 'sha256-2p7b57O4PUBumPjMmCxqhGnr5aNI004HEPDMAHyMNHI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src https://cvopffgpgbjlokmoegld.supabase.co; connect-src https://cvopffgpgbjlokmoegld.supabase.co wss://cvopffgpgbjlokmoegld.supabase.co https://*.clarity.ms; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action https://secure.paygate.co.za; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grand Bay Botanical Gardens &amp; Resort · Fikeng, near Gaborone</title>
 <meta name="description" content="Garden celebrations, spa days, guided hikes, poolside afternoons and dining at Grand Bay Botanical Gardens &amp; Resort in Fikeng, 25 km from Gaborone, Botswana. Book online or chat on WhatsApp.">
@@ -2736,10 +2736,10 @@ const BK_FIELDS = fresh => [
   { k: 'email', l: 'Email', t: 'email', max: 200 }, { k: 'guests', l: 'Guests', t: 'number', min: 1, def: 1 },
   { k: 'booking_date', l: 'Date or check-in', t: 'date', req: true }, { k: 'end_date', l: 'Check-out (stays only)', t: 'date' },
   ...(fresh ? [] : [{ k: 'room_id', l: 'Room (stays only)', t: 'select', opts: () => [{ v: '', l: 'Not assigned' }, ...(A.rooms || []).filter(r => r.active).map(r => ({ v: r.id, l: `${r.name}, ${r.room_type}${r.rate != null ? ', ' + money(r.rate) + ' a night' : ''}` }))] }]),
-  { k: 'start_time', l: 'Start time', t: 'time' }, { k: 'end_time', l: 'End time (optional)', t: 'time' }, { k: 'status', l: 'Status', t: 'select', opts: () => Object.entries(STATUS).filter(([v]) => v !== 'cancelled' || can(['super_admin']) || A.bkStatus === 'cancelled').map(([v, l]) => ({ v, l })), def: 'confirmed', help: can(['super_admin']) ? '' : 'Only a Super Administrator can cancel a booking.' },
+  { k: 'start_time', l: 'Start time', t: 'time' }, { k: 'end_time', l: 'End time (optional)', t: 'time' }, { k: 'status', l: 'Status', t: 'select', opts: () => Object.entries(STATUS).filter(([v]) => v !== 'cancelled' || can(['super_admin']) || A.bkStatus === 'cancelled').map(([v, l]) => ({ v, l })), def: 'confirmed' },
   { k: 'source', l: 'Booked via', t: 'select', opts: Object.entries(SOURCE).map(([v, l]) => ({ v, l })), def: 'phone' },
   { k: 'purpose', l: 'Purpose of visit', list: PURPOSES, max: 60 },
-  { k: 'total_amount', l: 'Agreed price (Pula)', t: 'money', help: 'Filled in from the estimate. Change it if you agreed a different price.' },
+  { k: 'total_amount', l: 'Agreed price (Pula)', t: 'money' },
   { k: 'marketing_consent', l: 'Customer agreed to marketing', t: 'bool' },
   { k: 'notes', l: 'Customer requirements', t: 'textarea', rows: 3, full: true, max: 2000 }, { k: 'admin_notes', l: 'Staff notes', t: 'textarea', rows: 3, full: true, max: 4000 }];
 function bookingForm(b, pre = {}) {
@@ -2775,7 +2775,7 @@ async function syncRooms(f) {
   box.innerHTML = String(html`<div class="room-tools"><span><b>Rooms</b>, ${left} of ${rooms.length} free for these nights</span><span class="row"><button type="button" class="btn xs ghost" data-act="bk-rooms-all" data-clear="1">Clear</button>${left > 1 ? html`<button type="button" class="btn xs" data-act="bk-rooms-all">${left === rooms.length ? `Block book all ${left} rooms` : `Block book the ${left} free rooms`}</button>` : ''}</span></div>
     <div class="rm-picks" role="group" aria-label="Rooms">${rooms.map(r => { const no = taken.has(r.id) && !standby; return html`<label class="rm-pick ${no ? 'no' : ''}"><input type="checkbox" name="rooms" value="${r.id}" ${taken.has(r.id) ? raw('data-booked="1"') : ''} ${!no && keep.has(r.id) ? 'checked' : ''} ${no ? 'disabled' : ''}><span><b>${r.name}</b><small>${taken.has(r.id) ? `Booked ${bookedDates(data.booked, r.id)}` : `Sleeps ${r.sleeps}${r.rate != null ? `, ${money(r.rate)} a night` : ''}`}</small></span></label>`; })}</div>
     ${lost.length ? html`<p class="err" style="margin:6px 0 0">${lost.map(r => r.name).join(', ')} already booked for these nights.</p>` : ''}
-    <small class="help">${left < free.length ? `${free.length - left} booking${free.length - left === 1 ? ' is' : 's are'} still waiting for a room on these nights, so only ${left} more can be booked. ` : ''}Tick one or more, or leave empty to give a room later. For the waiting list, set Status to Standby.</small>`);
+    <small class="help">${left < free.length ? `${free.length - left} booking${free.length - left === 1 ? ' is' : 's are'} still waiting for a room on these nights, so only ${left} more can be booked. ` : ''}Tick one or more, or leave empty to give a room later.</small>`);
   updateEstimate(f);
 }
 /* Shares a total over the rooms in line with each room's own price, to the thebe */
